@@ -15,11 +15,15 @@ Simple Inkscape Scripting makes available the following Python functions:
 * `more_text(msg, [base])`
 * `image(fname, ul, [embed])`
 * `clone(obj)`
-* `group([obj1, obj2, …])`
+* `group([obj, …])`
 * `inkex_object(iobj)`
 
-In the above, `center`, `ul`, `lr`, `pt1`, `pt2`, `pt`, and `base` are (*x*, *y*) coordinates, expressed as 2-tuples.  `r`, `rx`, `ry`, `rt`, `rb`, `ang`, `angt`, `angb`, `ang1`, `ang2`, `round`, `random`, and `curve` are floating-point numbers.  `sides` is an integer.  Each `elt` is either a string or a floating-point number.  `msg`, `fname`, `arc_type`, and `ctype` are strings, but `arc_type` must be either `arc`, `slice`, or `chord`, and `ctype` must be either `polyline` or `orthogonal`.  `embed` is a Boolean.  `obj`, `obj1`, and `obj2` are objects returned from any of the object-creation functions listed above.  `iobj` is an arbitrary object created using Inkscape's core API.
+**Notation**: Parentheses indicate a tuple.  Square brackets indicate an optional parameter.  Ellipses indicate optional repetition.
 
-Each function also accepts a `transform` string argument and a `conn_avoid` Boolean argument.  Any trailing *key=value* arguments update the object's style.  Underscores in *key* are converted to dashes.
+**Return types**: All functions return a Simple Inkscape Scripting object.
+
+**Argument types**: `center`, `ul`, `lr`, `pt1`, `pt2`, `pt`, and `base` are (*x*, *y*) coordinates, expressed as 2-tuples.  `r`, `rx`, `ry`, `rt`, `rb`, `ang`, `angt`, `angb`, `ang1`, `ang2`, `round`, `random`, and `curve` are floating-point numbers.  `sides` is an integer.  Each `elt` is either a string or a floating-point number.  `msg`, `fname`, `arc_type`, and `ctype` are strings, but `arc_type` must be either `arc`, `slice`, or `chord`, and `ctype` must be either `polyline` or `orthogonal`.  `embed` is a Boolean.  `obj`, `obj1`, and `obj2` are objects returned from any of the functions listed above.  `iobj` is an arbitrary object created using Inkscape's core API.
+
+**Common arguments**: Each function also accepts a `transform` string argument and a `conn_avoid` Boolean argument.  Any trailing *key=value* arguments update the object's style.  Underscores in *key* are converted to dashes.
 
 See the [main wiki page](https://github.com/spakin/SimpInkScr/wiki) for more detailed documentation.
