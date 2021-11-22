@@ -1,10 +1,7 @@
-Simple Inkscape Scripting documentation
-=======================================
-
 Although any valid Python code can be entered into Simple Inkscape Scripting's *Python code* field or included in the file named by *Python file*, the intention is that such code largely will comprise calls to the object-creation functions described below.  A terser, [quick-reference guide](https://github.com/spakin/SimpInkScr/wiki/Quick-reference) is also available.
 
 Shape API
----------
+=========
 
 All of the following functions return a Simple Inkscape Scripting object, which can be passed to the `connector` and `group` functions.
 
@@ -80,7 +77,7 @@ Return a linked clone of an object.  Modifications made in the Inkscape GUI to t
 r2 = clone(r1, transform='translate(200, 0)')`
 
 Transformations
----------------
+===============
 
 All of the functions presented under [Shape API](#shape-api) accept an additional `transform` parameter.  `transform` takes a string representing an [SVG transform](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/transform) (`rotate`, `scale`, etc.) and applies that transform to the object.
 
@@ -100,7 +97,7 @@ for i in range(5):
 The above draws the shapes using coordinates near the origin then applies a transform to shift them to (100, 200).  The transform also skews all the shapes to the right by 15°.
 
 Connector avoidance
--------------------
+===================
 
 All of the functions presented under [Shape API](#shape-api) accept an additional `conn_avoid` parameter.  `conn_avoid` takes a Boolean argument.  If `True`, connectors created with `connector` will route around the shape.  If `False` (the default), connectors will ignore the shape and route through it.
 
@@ -113,7 +110,7 @@ circle((225, 225), 25, fill='red', conn_avoid=True)
 ```
 
 Styles
-------
+======
 
 Trailing *key=value* arguments passed to any of the functions presented under [Shape API](#shape-api) are treated as style parameters.  Use `_` instead of `-` in *key*.  For example, write `stroke_width=2` to represent the SVG style `stroke-width:2`.)
 
@@ -137,7 +134,7 @@ for d in range(200, 20, -20):
 In the above, the stroke style is set once and inherited by all of the rectangles, which specify only a fill color.
 
 Groups
-------
+======
 
 Due to how "generate extensions" work, Inkscape always places the output of Simple Inkscape Scripting within a group.  It is possible to specify additional levels of grouping using
 
@@ -164,7 +161,7 @@ for i in range(8):
 The preceding example draws regular polygons of an increasing number of sides.  All polygons with an even number of sides are grouped together, and all polygons with an odd number of sides are grouped together.  (Because all Simple Inkscape Scripting output is put in a single top-level group, you will need to ungroup once to access the separate even/odd-side groups.)
 
 Additional convenience features
--------------------------------
+===============================
 
 The document's width and height are provided in pre-defined variables:
 
@@ -181,7 +178,7 @@ from random import *
 Hence, programs can invoke functions such as `cos(rad)` and `uniform(a, b)` and constants such as `pi` without having to import any packages or prefix those names with their package name.
 
 Advanced usage
---------------
+==============
 
 Because the Python code is invoked from within an Inkscape [`GenerateExtension`](https://inkscape-extensions-guide.readthedocs.io/en/latest/inkex-modules.html#inkex.extensions.GenerateExtension) object's `generate` method, it is possible to invoke functions from Inkscape's [core API](https://inkscape-extensions-guide.readthedocs.io/en/latest/inkex-core.html).  For example, the document as a whole can be read and modified via `self.svg`, just as in a conventionally developed generate extension.
 
