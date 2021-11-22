@@ -1,4 +1,4 @@
-Simple Inkscape Scripting provides the following Python functions:
+Simple Inkscape Scripting makes available the following Python functions:
 
 * `circle(center, r)`
 * `ellipse(center, rx, ry)`

@@ -1,7 +1,7 @@
 Simple Inkscape Scripting documentation
 =======================================
 
-Although any valid Python code can be entered into Simple Inkscape Scripting's *Python code* field or included in the file named by *Python file*, the intention is that such code largely will comprise calls to the object-creation functions described below.
+Although any valid Python code can be entered into Simple Inkscape Scripting's *Python code* field or included in the file named by *Python file*, the intention is that such code largely will comprise calls to the object-creation functions described below.  A terser, [quick-reference guide](https://github.com/spakin/SimpInkScr/wiki/Quick-reference) is also available.
 
 Shape API
 ---------
