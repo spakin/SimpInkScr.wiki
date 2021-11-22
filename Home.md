@@ -104,7 +104,8 @@ text('Simple Inkscape Scripting', (0, height), font_size='36pt')
 
 Append to a previous piece of text (created with `text` or `more_text`), possibly changing the style.  The starting coordinates `(x, y)` are optional and can be used, e.g., to begin a new line.  *Example*:
 ```Python
-text('Hello, ', (width/2, height/2), font_size='24pt', text_anchor='middle') more_text('Inkscape', font_weight='bold', fill='#800000'); more_text('!!!')
+text('Hello, ', (width/2, height/2), font_size='24pt', text_anchor='middle') more_text('Inkscape', font_weight='bold', fill='#800000')
+more_text('!!!')
 ```
 
 * `image(fname, (x, y), embed)`
@@ -234,5 +235,6 @@ Objects created directly using Inkscape's core API should be made available to S
 
 *Example*:
 ```Python
-c = inkex.Circle(cx="200", cy="200", r="50"); inkex_object(c)
+c = inkex.Circle(cx="200", cy="200", r="50")
+inkex_object(c)
 ```
