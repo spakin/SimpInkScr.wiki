@@ -1,74 +1,86 @@
 Although any valid Python code can be entered into Simple Inkscape Scripting's *Python code* field or included in the file named by *Python file*, the intention is that such code largely will comprise calls to the object-creation functions described below.  A terser, [quick-reference guide](https://github.com/spakin/SimpInkScr/wiki/Quick-reference) is also available.
 
-Shape API
-=========
+Shapes
+======
 
 All of the following functions return a Simple Inkscape Scripting object, which can be passed to the `connector` and `group` functions.
 
-* `circle((cx, cy), r)`
+## Circles and ellipses
+
+**Function**: `circle((cx, cy), r)`
 
 Draw a circle with center `(cx, cy)` and radius `r`.  *Example*:
 ```Python
 circle((width/2, height/2), 50)
 ```
 
-* `ellipse((cx. cy), rx, ry)`
+**Function**: `ellipse((cx. cy), rx, ry)`
 
 Draw an ellipse with center `(cx, cy)` and radii `rx` and `ry`.  *Example*:
 ```Python
 ellipse((width/2, height/2), 75, 50)
 ```
 
-* `rect((x1, y1), (x2, y2))`
+## Rectangles
+
+**Function**: `rect((x1, y1), (x2, y2))`
 
 Draw a rectangle from `(x1, y1)` to `(x2, y2)`.  *Example*:
 ```Python
 rect((width/2 - 50, height/2 - 30), (width/2 + 50, height/2 + 30))
 ```
 
-* `line((x1, y1), (x2, y2))`
+## Lines
+
+**Function:**: `line((x1, y1), (x2, y2))`
 
 Draw a line from `(x1, y1)` to `(x2, y2)`.  *Example*:
 ```Python
 line((width, 0), (0, height))
 ```
 
-* `polyline((x1, y1), (x2, y2), …, (xn, yn))`
+**Function**: `polyline((x1, y1), (x2, y2), …, (xn, yn))`
 
 Draw a polyline (open polygon) from the given coordinates.  *Example*:
 ```Python
 polyline((0, 300), (150, 0), (300, 300), (150, 200))
 ```
 
-* `polygon((x1, y1), (x2, y2), …, (xn, yn))`
+## Polygons
+
+**Function**: `polygon((x1, y1), (x2, y2), …, (xn, yn))`
 
 Draw an arbitrary polygon from the given coordinates.  *Example*:
 ```Python
 polygon((0, 300), (150, 0), (300, 300), (150, 200), fill='none')
 ```
 
-* `regular_polygon(sides, (cx, cy), r, ang, round, random)`
+**Function**: `regular_polygon(sides, (cx, cy), r, ang, round, random)`
 
 Draw a `sides`-sided regular polygon centered at `(cx, cy)` with radius `r`.  All of the remaining arguments are optional.  `ang` is the initial angle in radians and default to −𝜋/2 (upwards).  `round` specifies how much to round the corners and defaults to `0.0` (sharp).  `random` adds an amount of randomness to all vertex coordinates (default `0.0`).  *Example*:
 ```Python
 regular_polygon(5, (100, 100), 80)
 ```
 
-* `star(sides, (cx, cy), (rt, rb), (angt, angb), round, random)`
+**Function**: `star(sides, (cx, cy), (rt, rb), (angt, angb), round, random)`
 
 Draw a `sides`-sided star centered at `(cx, cy)` with tip radius `rt` and base radius `rb`.  All of the remaining arguments are optional.  `angt` and `angb` are the tip and base angles in radians and default to angles that do not skew the star and that point it upwards.  `round` specifies how much to round the corners and defaults to `0.0` (sharp).  `random` adds an amount of randomness to all vertex coordinates (default `0.0`).  *Example*:
 ```Python
 star(5, (100, 100), (80, 30))
 ```
 
-* `arc((cx. cy), rx, ry, ang1, ang2, [arc_type])`
+## Arcs
+
+**Function**: `arc((cx. cy), rx, ry, ang1, ang2, [arc_type])`
 
 Draw an arc as a segment of an ellipse with center `(cx, cy)` and radii `rx` and `ry`, ranging clockwise from angle `ang1` to angle `ang2`.  If `arc_type` is `arc`, draw an ordinary arc; if `slice`, draw a pie slice; if `chord`, draw an arc with the endpoints connected with a straight line.  *Example*:
 ```Python
 arc((width/2, height/2), 100, 100, pi/5, 9*pi/5, 'slice', fill='yellow', stroke_width=2)
 ```
 
-* `path(elt, …)`
+## Paths
+
+**Function**: `path(elt, …)`
 
 Draw a path from a list of path commands (strings) and arguments (floats) or a list of `PathCommand`s from [`inkex.paths`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.paths.html).  *Example*:
 ```Python
@@ -84,7 +96,9 @@ path(Move(226, 34),
      ZoneClose())
 ```
 
-* `connector(obj1, obj2, ctype, curve)`
+## Connectors
+
+**Function**: `connector(obj1, obj2, ctype, curve)`
 
 Draw a path that routes automatically between two Simple Inkscape Scripting objects.  (All functions in the shape API return such an object.)  `ctype` specifies the connector type and must be either `polyline` (any angle, the default) or `orthogonal` (only 90° bends).  `curve` specifies the curvature amount (default `0`).  *Example*:
 ```Python
@@ -93,14 +107,16 @@ c = circle((200, 200), 25)
 connector(r, c, ctype='orthogonal', curve=15)
 ```
 
-* `text(msg, (x, y))`
+## Text
+
+**Function**: `text(msg, (x, y))`
 
 Draw a piece of text starting at `(x, y)`.  *Example*:
 ```Python
 text('Simple Inkscape Scripting', (0, height), font_size='36pt')
 ```
 
-* `more_text(msg, (x, y))`
+**Function**: `more_text(msg, (x, y))`
 
 Append to a previous piece of text (created with `text` or `more_text`), possibly changing the style.  The starting coordinates `(x, y)` are optional and can be used, e.g., to begin a new line.  *Example*:
 ```Python
@@ -109,14 +125,21 @@ more_text('Inkscape', font_weight='bold', fill='#800000')
 more_text('!!!')
 ```
 
-* `image(fname, (x, y), embed)`
+## Images
+
+**Function**: `image(fname, (x, y), embed)`
 
 Include an image.  `fname` is the name of the file to include.  A variety of image formats are supported, but only PNG, JPEG, and SVG are guaranteed to be supported by all SVG viewers.  The upper-left corner of the image will lie at coordinates `(x, y)`.  If `embed` is `True` (the default), the image data will be embedded in the SVG file.  This results in a larger SVG file, but it can be viewed without access to the original image file.  If `embed` is `False`, the SVG file will merely reference the named file.  This results in a smaller SVG file, but it requires access to the image file.  If the image file is moved or deleted, it will no longer appear in the SVG file.  `fname` can be a URL.  In this case, `embed` must be set to `False`.  *Example*:
 ```Python
 image('https://media.inkscape.org/static/images/inkscape-logo.png', (0, 0), embed=False)
 ```
 
-* `clone(obj)`
+Clones
+======
+
+It is possible to clone a shape just like Inkscape's *Edit* → *Clone* → *Create Clone* feature.
+
+**Function**: `clone(obj)`
 
 Return a linked clone of an object.  Modifications made in the Inkscape GUI to the original object propagate to all clones.  (This applies only to certain modifications such as rotations, style properties, and path control-point locations.)  *Example*:
 ```Python
@@ -131,7 +154,7 @@ All of the functions presented under [Shape API](#shape-api) accept an additiona
 
 A shortcut for applying the same transformation to multiple objects is to invoke
 
-* `transform(t)`
+**Function**: `transform(t)`
 
 This sets the default transformation to the string `t`.  Objects specifying a `transform` parameter will prepend their transformations to the default (i.e., apply them afterwards).
 
@@ -164,7 +187,7 @@ Trailing *key=value* arguments passed to any of the functions presented under [S
 
 A shortcut for applying the same style to multiple objects is to invoke
 
-* `style(key=value, …)`
+**Function**: `style(key=value, …)`
 
 This augments the default style with the given parameters.  Use a value of `None` to remove the default value for *key*.  Objects specifying *key=value* style parameters override any default value for the corresponding key.  Here, too, a value of `None` cancels the effect of a previously assigned key.
 
@@ -186,7 +209,7 @@ Groups
 
 Due to how "generate extensions" work, Inkscape always places the output of Simple Inkscape Scripting within a group.  It is possible to specify additional levels of grouping using
 
-* `group(objs)`
+**Function**: `group(objs)`
 
 where *objs* is a list of initial objects in the group and is allowed to be empty.  Like all of the objects in the [shape API](#shape-api), `group` accepts optional `transform`, `conn_avoid`, and *key=value* style parameters.
 
@@ -232,7 +255,7 @@ Because the Python code is invoked from within an Inkscape [`GenerateExtension`]
 
 Objects created directly using Inkscape's core API should be made available to Simple Inkscape Scripting by passing them to the `inkex_object` function:
 
-* `inkex_object(iobj)`
+**Function**: `inkex_object(iobj)`
 
 *Example*:
 ```Python
