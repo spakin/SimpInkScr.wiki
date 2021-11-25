@@ -213,7 +213,11 @@ Due to how "generate extensions" work, Inkscape always places the output of Simp
 
 where *objs* is a list of initial objects in the group and is allowed to be empty.  Like all of the objects in the [shape API](#shape-api), `group` accepts optional `transform`, `conn_avoid`, and *key=value* style parameters.
 
-Additional objects can be added to a group one-by-one by invoking the `add` method on the object returned by a call to `group` and passing it an object to add.  Groups are themselves objects and can be added to other groups.
+Additional objects can be added to a group one-by-one by invoking the `add` method on the object returned by a call to `group` and passing it an object to add:
+
+**Method**: `add(obj)`
+
+Groups are themselves objects and can be added to other groups.
 
 *Example*:
 ```Python
