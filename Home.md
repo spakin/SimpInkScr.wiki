@@ -23,9 +23,9 @@ ellipse((width/2, height/2), 75, 50)
 
 ## Rectangles
 
-**Function**: `rect((x1, y1), (x2, y2))`
+**Function**: `rect((x1, y1), (x2, y2), [round])`
 
-Draw a rectangle from `(x1, y1)` to `(x2, y2)`.  *Example*:
+Draw a rectangle from `(x1, y1)` to `(x2, y2)`.  If `round` is provided, produce a rounded rectangle.  `round` can be either a tuple, specifying separate *x* and *y* radii, or a number, specifying a single radius to use in both the *x* and *y* directions.  *Example*:
 ```Python
 rect((width/2 - 50, height/2 - 30), (width/2 + 50, height/2 + 30))
 ```

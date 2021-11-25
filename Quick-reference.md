@@ -2,7 +2,7 @@ Simple Inkscape Scripting makes available the following Python functions for cre
 
 * `circle(center, r)`
 * `ellipse(center, rx, ry)`
-* `rect(ul, lr)`
+* `rect(ul, lr. [round])`
 * `line(pt1, pt2)`
 * `polyline(pt, …)`
 * `polygon(pt, …)`
@@ -28,7 +28,7 @@ The extension further makes available the following functions:
 
 **Notation**: Parentheses indicate a tuple.  Square brackets indicate an optional parameter.  Ellipses indicate optional repetition.
 
-**Argument types**: `center`, `ul`, `lr`, `pt1`, `pt2`, `pt`, and `base` are (*x*, *y*) coordinates, expressed as 2-tuples.  `r`, `rx`, `ry`, `rt`, `rb`, `ang`, `angt`, `angb`, `ang1`, `ang2`, `round`, `random`, and `curve` are floating-point numbers.  `sides` is an integer.  Each `elt` and each `val` is either a string or a floating-point number.  `key`, `tr`, `msg`, `name`, `fname`, `arc_type`, and `ctype` are strings, but `arc_type` must be either `arc`, `slice`, or `chord`, and `ctype` must be either `polyline` or `orthogonal`.  `embed` is a Boolean.  `obj`, `obj1`, and `obj2` are objects returned from any of the functions listed above.  `iobj` is an arbitrary object created using Inkscape's core API.
+**Argument types**: `center`, `ul`, `lr`, `pt1`, `pt2`, `pt`, and `base` are (*x*, *y*) coordinates, expressed as 2-tuples.  `r`, `rx`, `ry`, `rt`, `rb`, `ang`, `angt`, `angb`, `ang1`, `ang2`, `round`, `random`, and `curve` are floating-point numbers, although `round` can also be a tuple of two floating-point numbers as an argument to `rect`.  `sides` is an integer.  Each `elt` and each `val` is either a string or a floating-point number.  `key`, `tr`, `msg`, `name`, `fname`, `arc_type`, and `ctype` are strings, but `arc_type` must be either `arc`, `slice`, or `chord`, and `ctype` must be either `polyline` or `orthogonal`.  `embed` is a Boolean.  `obj`, `obj1`, and `obj2` are objects returned from any of the functions listed above.  `iobj` is an arbitrary object created using Inkscape's core API.
 
 **Common arguments**: Each function also accepts a `transform` string argument and a `conn_avoid` Boolean argument.  Any trailing *key=value* arguments update the object's style.  Underscores in *key* are converted to dashes.
 
