@@ -109,9 +109,9 @@ connector(r, c, ctype='orthogonal', curve=15)
 
 ## Text
 
-**Function**: `text(msg, (x, y))`
+**Function**: `text(msg, (x, y), obj)`
 
-Draw a piece of text starting at `(x, y)`.  *Example*:
+Draw a piece of text starting at coordinates `(x, y)`.  The text can be aligned to a path by passing in a path object as the optional `obj` argument.  *Example*:
 ```Python
 text('Simple Inkscape Scripting', (0, height), font_size='36pt')
 ```

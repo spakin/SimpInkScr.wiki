@@ -11,7 +11,7 @@ Simple Inkscape Scripting makes available the following Python functions for cre
 * `arc(center, rx, ry, ang1, ang2, [arc_type])`
 * `path(elt, …)`
 * `connector(obj1, obj2, [ctype], [curve])`
-* `text(msg, base)`
+* `text(msg, base, [obj])`
 * `more_text(msg, [base])`
 * `image(fname, ul, [embed])`
 * `clone(obj)`
