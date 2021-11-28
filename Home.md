@@ -281,9 +281,11 @@ Simple Inkscape Scripting provides a simplified means of applying SVG filters to
 
 In Simple Inkscript Scripting, a filter is created with the `filter_effect` function:
 
-**Function**: `filter_effect(name)`
+**Function**: `filter_effect(name, pt1, pt2, filter_units, primitive_units)`
 
-`name` is an optional name for the effect.  Trailing *key=value* arguments are treated as style parameters.  Use `_` instead of `-` in *key*.  For example, write `color_interpolation_filters='sRGB'` to represent the SVG style `color-interpolation-filters:sRGB`.  Default styles specified using the `style` function (see [Styles](#styles)) are ignored.
+All arguments are optional.  `name` is a human-readable name for the effect that is displayed in Inkscape's filter editor.  `pt1` and `pt2` are tuples indicating the upper-left and lower-right corners of a rectangle to which the filter applies.  `filter_units` alters the coordinate system used by `pt1` and `pt2` and must be either `objectBoundingBox` (the default) or `userSpaceOnUse`.  With `objectBoundingBox` coordinates, `(0, 0)` represents the upper-left corner of the shape, and `(1, 1)` represents the lower-right corner of the target shape.  `primitive_units` alters the coordinate system used by filter primitives.  It must also be either `objectBoundingBox` or `userSpaceOnUse` (the default).
+
+Trailing *key=value* arguments are treated as style parameters.  Use `_` instead of `-` in *key*.  For example, write `color_interpolation_filters='sRGB'` to represent the SVG style `color-interpolation-filters:sRGB`.  Default styles specified using the `style` function (see [Styles](#styles)) are ignored.
 
 The function returns a filter object that provides the following method:
 
@@ -303,7 +305,7 @@ The remaining arguments specify the parameters as defined in the Filter Effects 
 
 *Example*:
 ```Python
-blur = filter_effect('make-blurry')
+blur = filter_effect('Make Blurry')
 blur.add('GaussianBlur', stdDeviation=10, edgeMode='duplicate')
 circle((width/2, height/2), 100, fill='yellow', stroke='black',
        stroke_width=5, filter=blur)
@@ -312,7 +314,7 @@ The preceding example defines `blur` as a filter that applies an SVG Gaussian-bl
 
 *Example*:
 ```Python
-in_out = filter_effect('in-and-out')
+in_out = filter_effect('In and Out')
 in_out.add('GaussianBlur', src1='SourceAlpha', stdDeviation=4)
 ofs = in_out.add('Offset', dx=5, dy=5)
 in_out.add('Composite', src1='SourceGraphic', src2=ofs, operator='xor')
