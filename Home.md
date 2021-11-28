@@ -183,7 +183,7 @@ circle((225, 225), 25, fill='red', conn_avoid=True)
 Styles
 ======
 
-Trailing *key=value* arguments passed to any of the functions presented under [Shape API](#shape-api) are treated as style parameters.  Use `_` instead of `-` in *key*.  For example, write `stroke_width=2` to represent the SVG style `stroke-width:2`.)
+Trailing *key=value* arguments passed to any of the functions presented under [Shape API](#shape-api) are treated as style parameters.  Use `_` instead of `-` in *key*.  For example, write `stroke_width=2` to represent the SVG style `stroke-width:2`.
 
 A shortcut for applying the same style to multiple objects is to invoke
 
@@ -283,7 +283,9 @@ In Simple Inkscript Scripting, a filter is created with the `filter_effect` func
 
 **Function**: `filter_effect(name)`
 
-`name` is an optional name for the effect.  The function returns a filter object that provides the following method:
+`name` is an optional name for the effect.  Trailing *key=value* arguments are treated as style parameters.  Use `_` instead of `-` in *key*.  For example, write `color_interpolation_filters='sRGB'` to represent the SVG style `color-interpolation-filters:sRGB`.  Default styles specified using the `style` function (see [Styles](#styles)) are ignored.
+
+The function returns a filter object that provides the following method:
 
 **Method**: `add(ftype, key=val, …)`
 
