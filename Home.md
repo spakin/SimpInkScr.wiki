@@ -382,7 +382,15 @@ Simple Inkscape Scripting exposes the document's raw SVG structure via a variabl
 
 **Variable**: `svg_root` (type [`inkex.SvgDocumentElement`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.elements._svg.html))
 
-From this, it is possible to perform a variety of queries of or transformations on the document as a whole.
+From this, it is possible to perform a variety of queries of or transformations on the document as a whole.  The following is a simple example:
+
+*Example*:
+```Python
+svg_root.set('width', '148mm')
+svg_root.set('height', '210mm')
+svg_root.namedview.set('showgrid', 'false')
+```
+This sets the page size to A5 paper and hides the grid.  As a more advanced example, consider the following:
 
 *Example*:
 ```Python
