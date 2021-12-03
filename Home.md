@@ -273,10 +273,13 @@ Additional convenience features
 
 The document's width and height are provided in pre-defined variables:
 
-* `width`
-* `height`
+**Variable**: `width` (type `float`)
+
+**Variable**: `height` (type `float`)
 
 `print` is redefined to invoke `inkex.utils.debug`, which presents its output within a dialog box after the script completes.  Consequently, it accepts only a single string argument, unlike ordinary `print`.
+
+**Function**: `print(s)`
 
 Because they are likely to be used quite frequently for drawing repetitive objects, Simple Inkscape Scripting imports Python's [`math`](https://docs.python.org/3/library/math.html) and [`random`](https://docs.python.org/3/library/random.html) packages into the program's namespace with
 ```Python
@@ -374,3 +377,28 @@ Objects created directly using Inkscape's core API should be made available to S
 c = inkex.Circle(cx="200", cy="200", r="50")
 inkex_object(c)
 ```
+
+Simple Inkscape Scripting exposes the document's raw SVG structure via a variable:
+
+**Variable**: `svg_root` (type [`inkex.SvgDocumentElement`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.elements._svg.html))
+
+From this, it is possible to perform a variety of queries of or transformations on the document as a whole.
+
+*Example*:
+```Python
+t = svg_root.metadata.xpath('rdf:RDF/cc:Work/dc:title')
+if len(t) > 0:
+    t[0].text = 'Demonstration of advanced Simple Inkscape Scripting usage'
+else:
+    print('No existing title element')
+```
+
+The preceding example performs an [XPath](https://en.wikipedia.org/wiki/XPath) search for the XML fragment
+```XML
+    <rdf:RDF>
+      <cc:Work>
+        <dc:title></dc:title>
+      </cc:Work>
+    </rdf:RDF>
+```
+within a `<metadata>`…`</metadata>` block.  If found, it inserts the text "Demonstration of advanced Simple Inkscape Scripting usage" between `<dc:title>` and `</dc:title>`.  This should be visible in the Inkscape GUI via *File* → *Document Properties…* → *Metadata*, in the Title field.  (I've found you may need to save and reload the file for Title to update in the GUI.)
