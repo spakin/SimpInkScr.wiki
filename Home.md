@@ -403,10 +403,10 @@ else:
 
 The preceding example performs an [XPath](https://en.wikipedia.org/wiki/XPath) search for the XML fragment
 ```XML
-    <rdf:RDF>
-      <cc:Work>
-        <dc:title></dc:title>
-      </cc:Work>
-    </rdf:RDF>
+<rdf:RDF>
+  <cc:Work>
+    <dc:title></dc:title>
+  </cc:Work>
+</rdf:RDF>
 ```
 within a `<metadata>`…`</metadata>` block.  If found, it inserts the text "Demonstration of advanced Simple Inkscape Scripting usage" between `<dc:title>` and `</dc:title>`.  This should be visible in the Inkscape GUI via *File* → *Document Properties…* → *Metadata*, in the Title field.  (I've found you may need to save and reload the file for Title to update in the GUI.)
