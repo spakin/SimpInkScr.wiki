@@ -16,6 +16,7 @@ Simple Inkscape Scripting makes available the following Python functions for cre
 * `image(fname, ul, [embed])`
 * `clone(obj)`
 * `group([obj, …])`
+* `layer(name, [obj, …])`
 * `inkex_object(iobj)`
 
 Each of the above functions returns a Simple Inkscape Scripting object.
