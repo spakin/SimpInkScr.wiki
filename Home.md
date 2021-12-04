@@ -302,9 +302,9 @@ The document's width and height are provided in pre-defined variables:
 
 **Variable**: `height` (type `float`)
 
-`print` is redefined to invoke `inkex.utils.debug`, which presents its output within a dialog box after the script completes.  Consequently, it accepts only a single string argument, unlike ordinary `print`.
+`print` is redefined to invoke `inkex.utils.debug`, which presents its output within a dialog box after the script completes.  It does not accept any optional arguments (e.g., `sep` and `end`) but otherwise mimics Python's `print` function.
 
-**Function**: `print(s)`
+**Function**: `print(s, …)`
 
 Because they are likely to be used quite frequently for drawing repetitive objects, Simple Inkscape Scripting imports Python's [`math`](https://docs.python.org/3/library/math.html) and [`random`](https://docs.python.org/3/library/random.html) packages into the program's namespace with
 ```Python
