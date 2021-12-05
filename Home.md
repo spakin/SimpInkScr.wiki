@@ -150,7 +150,7 @@ r2 = clone(r1, transform='translate(200, 0)')
 Transformations
 ===============
 
-All of the functions presented under [Shape API](#shape-api) accept an additional `transform` parameter.  `transform` takes a string representing an [SVG transform](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/transform) (`rotate`, `scale`, etc.) and applies that transform to the object.
+All of the functions presented under [Shape API](#shape-api) accept an additional `transform` parameter.  `transform` takes either a string representing an [SVG transform](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/transform) (`rotate`, `scale`, etc.) or a [`Transform`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html#inkex.transforms.Transform) object and applies that transform to the object.
 
 A shortcut for applying the same transformation to multiple objects is to invoke
 
@@ -165,7 +165,18 @@ for i in range(5):
     rect((i*100 + 10, 10), (i*100 + 40, 40))
     circle((i*100 + 75, 25), 15)
 ```
-The above draws the shapes using coordinates near the origin then applies a transform to shift them to (100, 200).  The transform also skews all the shapes to the right by 15°.
+The above draws the shapes using coordinates near the origin then applies a transform to shift them to (100, 200).  The transform also skews all the shapes to the right by 15°.  The following is an equivalent formulation using `Transform` objects:
+
+*Example*:
+```Python
+tr = Transform()
+tr.add_skewx(-15)
+tr.add_translate(100, 200)
+transform(tr)
+for i in range(5):
+    rect((i*100 + 10, 10), (i*100 + 40, 40))
+    circle((i*100 + 75, 25), 15)
+```
 
 Connector avoidance
 ===================
@@ -306,11 +317,12 @@ The document's width and height are provided in pre-defined variables:
 
 **Function**: `print(s, …)`
 
-Because they are likely to be used quite frequently for drawing repetitive objects, Simple Inkscape Scripting imports Python's [`math`](https://docs.python.org/3/library/math.html) and [`random`](https://docs.python.org/3/library/random.html) packages and `inkex`'s [`paths`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.paths.html) package into the program's namespace with
+Because they are likely to be used quite frequently for drawing repetitive objects, Simple Inkscape Scripting imports Python's [`math`](https://docs.python.org/3/library/math.html) and [`random`](https://docs.python.org/3/library/random.html) packages and `inkex`'s [`paths`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.paths.html) package and [`transforms.Transform`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html) object into the program's namespace with
 ```Python
 from math import *
 from random import *
 from inkex.paths import *
+from inkex.transforms import Transform
 ```
 Hence, programs can invoke functions such as `cos(rad)` and `uniform(a, b)`, constants such as `pi`, and path-element constructors such as `Move` and `Line` without having to import any packages or prefix those names with their package name.
 
