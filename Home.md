@@ -306,12 +306,13 @@ The document's width and height are provided in pre-defined variables:
 
 **Function**: `print(s, …)`
 
-Because they are likely to be used quite frequently for drawing repetitive objects, Simple Inkscape Scripting imports Python's [`math`](https://docs.python.org/3/library/math.html) and [`random`](https://docs.python.org/3/library/random.html) packages into the program's namespace with
+Because they are likely to be used quite frequently for drawing repetitive objects, Simple Inkscape Scripting imports Python's [`math`](https://docs.python.org/3/library/math.html) and [`random`](https://docs.python.org/3/library/random.html) packages and `inkex`'s [`paths`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.paths.html) package into the program's namespace with
 ```Python
 from math import *
 from random import *
+from inkex.paths import *
 ```
-Hence, programs can invoke functions such as `cos(rad)` and `uniform(a, b)` and constants such as `pi` without having to import any packages or prefix those names with their package name.
+Hence, programs can invoke functions such as `cos(rad)` and `uniform(a, b)`, constants such as `pi`, and path-element constructors such as `Move` and `Line` without having to import any packages or prefix those names with their package name.
 
 All of the shapes created by functions described in the [Shapes](#shapes) section support the following method:
 
