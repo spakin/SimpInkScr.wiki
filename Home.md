@@ -7,23 +7,23 @@ All of the following functions return a Simple Inkscape Scripting object, which 
 
 ## Circles and ellipses
 
-**Function**: `circle((cx, cy), r)`
+**Function**: `circle((cx, cy), radius)`
 
-Draw a circle with center `(cx, cy)` and radius `r`.  *Example*:
+Draw a circle with center `(cx, cy)` and radius `radius`.  *Example*:
 ```Python
 circle((width/2, height/2), 50)
 ```
 
-**Function**: `ellipse((cx. cy), rx, ry)`
+**Function**: `ellipse((cx. cy), (rx, ry))`
 
 Draw an ellipse with center `(cx, cy)` and radii `rx` and `ry`.  *Example*:
 ```Python
-ellipse((width/2, height/2), 75, 50)
+ellipse((width/2, height/2), (75, 50))
 ```
 
 ## Rectangles
 
-**Function**: `rect((x1, y1), (x2, y2), [round])`
+**Function**: `rect((x1, y1), (x2, y2), round)`
 
 Draw a rectangle from `(x1, y1)` to `(x2, y2)`.  If `round` is provided, produce a rounded rectangle.  `round` can be either a tuple, specifying separate *x* and *y* radii, or a number, specifying a single radius to use in both the *x* and *y* directions.  *Example*:
 ```Python
@@ -39,25 +39,25 @@ Draw a line from `(x1, y1)` to `(x2, y2)`.  *Example*:
 line((width, 0), (0, height))
 ```
 
-**Function**: `polyline((x1, y1), (x2, y2), …, (xn, yn))`
+**Function**: `polyline([(x1, y1), (x2, y2), …, (xn, yn)])`
 
 Draw a polyline (open polygon) from the given coordinates.  *Example*:
 ```Python
-polyline((0, 300), (150, 0), (300, 300), (150, 200))
+polyline([(0, 300), (150, 0), (300, 300), (150, 200)])
 ```
 
 ## Polygons
 
-**Function**: `polygon((x1, y1), (x2, y2), …, (xn, yn))`
+**Function**: `polygon([(x1, y1), (x2, y2), …, (xn, yn)])`
 
 Draw an arbitrary polygon from the given coordinates.  *Example*:
 ```Python
-polygon((0, 300), (150, 0), (300, 300), (150, 200), fill='none')
+polygon([(0, 300), (150, 0), (300, 300), (150, 200)])
 ```
 
-**Function**: `regular_polygon(sides, (cx, cy), r, ang, round, random)`
+**Function**: `regular_polygon(sides, (cx, cy), radius, angle, round, random)`
 
-Draw a `sides`-sided regular polygon centered at `(cx, cy)` with radius `r`.  All of the remaining arguments are optional.  `ang` is the initial angle in radians and default to −𝜋/2 (upwards).  `round` specifies how much to round the corners and defaults to `0.0` (sharp).  `random` adds an amount of randomness to all vertex coordinates (default `0.0`).  *Example*:
+Draw a `sides`-sided regular polygon centered at `(cx, cy)` with radius `radius`.  All of the remaining arguments are optional.  `angle` is the initial angle in radians and default to −𝜋/2 (upwards).  `round` specifies how much to round the corners and defaults to `0.0` (sharp).  `random` adds an amount of randomness to all vertex coordinates (default `0.0`).  *Example*:
 ```Python
 regular_polygon(5, (100, 100), 80)
 ```
@@ -71,29 +71,30 @@ star(5, (100, 100), (80, 30))
 
 ## Arcs
 
-**Function**: `arc((cx. cy), rx, ry, ang1, ang2, [arc_type])`
+**Function**: `arc((cx. cy), (rx, ry), (ang1, ang2), arc_type)`
 
-Draw an arc as a segment of an ellipse with center `(cx, cy)` and radii `rx` and `ry`, ranging clockwise from angle `ang1` to angle `ang2`.  If `arc_type` is `arc`, draw an ordinary arc; if `slice`, draw a pie slice; if `chord`, draw an arc with the endpoints connected with a straight line.  *Example*:
+Draw an arc as a segment of an ellipse with center `(cx, cy)` and radii `rx` and `ry`, ranging clockwise from angle `ang1` to angle `ang2`.  A scalar can be provided instead of `(rx, ry)`, in which case the same value is used for both the *x* and *y* directions.  If the optional `arc_type` argument is `arc` (the default), draw an ordinary arc; if `slice`, draw a pie slice; if `chord`, draw an arc with the endpoints connected with a straight line.  *Example*:
 ```Python
-arc((width/2, height/2), 100, 100, pi/5, 9*pi/5, 'slice', fill='yellow', stroke_width=2)
+arc((width/2, height/2), 100, (pi/5, 9*pi/5), 'slice', fill='yellow', stroke_width=2)
 ```
 
 ## Paths
 
-**Function**: `path(elt, …)`
+**Function**: `path([elt, …])`
 
 Draw a path from a list of path commands (strings) and arguments (floats) or a list of `PathCommand`s from [`inkex.paths`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.paths.html).  *Example*:
 ```Python
-path('M', 226, 34, 'V', 237, 'L', 32, 185, 'C', 32, 185, 45, -9, 226, 34, 'Z')
+path(['M', 226, 34, 'V', 237, 'L', 32, 185, 'C', 32, 185, 45, -9, 226, 34, 'Z'])
 ```
 or equivalently,
+
+*Example*:
 ```Python
-from inkex.paths import *
-path(Move(226, 34),
-     Vert(237),
-     Line(32, 185),
-     Curve(32, 185, 45, -9, 226, 34),
-     ZoneClose())
+path([Move(226, 34),
+      Vert(237),
+      Line(32, 185),
+      Curve(32, 185, 45, -9, 226, 34),
+      ZoneClose()])
 ```
 
 ## Connectors
@@ -220,13 +221,13 @@ Groups
 
 Due to how "generate extensions" work, Inkscape always places the output of Simple Inkscape Scripting within a group.  It is possible to specify additional levels of grouping using
 
-**Function**: `group(objs)`
+**Function**: `group([obj, …])`
 
-where `objs` is a list of initial objects in the group and is allowed to be empty.  Like all of the objects in the [shape API](#shape-api), `group` accepts optional `transform`, `conn_avoid`, and *key=value* style parameters.
+where `[obj, …]` is a list of initial objects in the group and is allowed to be omitted/empty.  Like all of the objects in the [shape API](#shape-api), `group` accepts optional `transform`, `conn_avoid`, and *key=value* style parameters.
 
-Additional objects can be added to a group one-by-one by invoking the `add` method on the object returned by a call to `group` and passing it an object to add:
+Additional objects can later be added to a group by invoking the `add` method on the object returned by a call to `group` and passing it either a single object or a list of objects to add:
 
-**Method**: `add(obj)`
+**Method**: `add(obj)` or `add([obj, …])`
 
 Groups are themselves objects and can be added to other groups.
 
@@ -251,13 +252,13 @@ Layers
 
 An Inkscape layer is really just a specially designated group.  Simple Inkscape Scripting provides the following function for creating layers:
 
-**Function**: `layer(name, objs)`
+**Function**: `layer(name, [obj, …])`
 
-where `name` is the name of the new layer and `objs` is a list of initial objects to move to the layer.  `objs` is allowed to be empty.
+where `name` is the name of the new layer and `[obj, …]` is a list of initial objects to move to the layer and can be omitted/empty.
 
-Additional objects can be added to a layer one-by-one by invoking the `add` method on the object returned by a call to `layer` and passing it an object to add:
+Additional objects can be added to a layer by invoking the `add` method on an object returned by a call to `layer` and passing it one or more objects to add:
 
-**Method**: `add(obj)`
+**Method**: `add(obj)` or `add([obj, …])`
 
 *Example*:
 ```Python
@@ -278,9 +279,9 @@ One can define a gradient pattern in Simple Inkscape Scripting with the followin
 
 **Function**: `linear_gradient(pt1, pt2, repeat, gradient_units, template)`
 
-**Function**: `radial_gradient(center, r, focus, fr, repeat, gradient_units, template)`
+**Function**: `radial_gradient(center, radius, focus, fr, repeat, gradient_units, template)`
 
-All arguments are optional.  For a linear gradient, `pt1` and `pt2` specify the starting and ending points, each an (*x*, *y*) tuple.  For a radial gradient, `center` specifies the center of the final circle as an (*x*, *y*) coordinate, and `r` specifies its radius.  Less commonly used are `focus` and `fr`, which specify the center and radius of the initial circle.
+All arguments are optional.  For a linear gradient, `pt1` and `pt2` specify the starting and ending points, each an (*x*, *y*) tuple.  For a radial gradient, `center` specifies the center of the final circle as an (*x*, *y*) coordinate, and `radius` specifies its radius.  Less commonly used are `focus` and `fr`, which specify the center and radius of the initial circle.
 
 `repeat` specifies how the pattern should repeat if the starting and ending points/radii don't cover an entire shape.  It should be one of the values defined in Inkscape's GUI: `none` (the default) pads the remaining space with the final color; `direct` repeats the pattern until the remaining space is filled; and `reflected` repeats the pattern forward and backward until the remaining space is filled.
 
@@ -337,7 +338,7 @@ This returns an [`inkex.transforms.BoundingBox`](https://inkscape.gitlab.io/exte
 pts = []
 for i in range(100):
     pts.append((uniform(width/4, width*3/4), uniform(height/4, height*3/4)))
-scribble = polyline(*pts, stroke='#008000', stroke_width=2)
+scribble = polyline(pts, stroke='#008000', stroke_width=2)
 bb = scribble.bounding_box()
 rect(bb.minimum, bb.maximum, stroke='#ff4040', stroke_width=4)
 ```
@@ -351,9 +352,9 @@ Most users will not need the features described here, but they provide additiona
 Filter effects
 --------------
 
-Simple Inkscape Scripting provides a simplified means of applying SVG filters to objects.  Even so, their usage requires understanding of a number of concepts.  These are described in detail in the W3C working draft, "[Filter Effects Module Level 1](https://www.w3.org/TR/filter-effects-1/#FilterElement)".  In essence, a *filter element* comprises a number of *filter primitives* organized in a directed acyclic graph (DAG).  The input to a filter primitive defaults to the previously added primitive but can be specified explicitly or can be a special string such as "SourceGraphic" to refer to the source object.
+Simple Inkscape Scripting provides a simplified means of applying SVG filters to objects.  Even so, their usage requires understanding of a number of concepts.  These are described in detail in the W3C working draft, "[Filter Effects Module Level 1](https://www.w3.org/TR/filter-effects-1/#FilterElement)".  In essence, a *filter element* comprises a number of *filter primitives* organized in a directed acyclic graph (DAG).  The input to a filter primitive defaults to the previously added primitive but can be specified explicitly or can be a special string such as `SourceGraphic` to refer to the source object.
 
-In Simple Inkscript Scripting, a filter is created with the `filter_effect` function:
+In Simple Inkscape Scripting, a filter is created with the `filter_effect` function:
 
 **Function**: `filter_effect(name, pt1, pt2, filter_units, primitive_units)`
 
