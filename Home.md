@@ -192,6 +192,26 @@ connector(r1, r2, ctype='orthogonal', curve=100)
 circle((225, 225), 25, fill='red', conn_avoid=True)
 ```
 
+Clipping paths
+==============
+
+All of the functions presented under [Shape API](#shape-api) accept an
+additional `clip_path` parameter, which specifies an object to use as
+a clipping path.  This object must have been created using the
+following function:
+
+**Function**: `clip_path(obj, clip_units)`
+
+`obj` is an object created using any of the [Shape API](#shape-api) functions and that defines the shape of the clipping path.  `obj` ceases being visible once passed to `clip_path`.  The optional `clip_units` parameter must be either `userSpaceOnUse` (the default) or `objectBoundingBox` and specifies whether the coordinates used in `obj` should represent absolute coordinates or coordinates relative to the target object's bounding box, scaled to (0, 0)–(1, 1).
+
+*Example*:
+```Python
+c = circle((200, 200), 225)
+cp = clip_path(c)
+rect((0, 0), (400, 400), clip_path=cp, stroke_width=20, fill='#ffcc00')
+```
+The preceding example clips a rectangle to a circular clipping path.  The first line defines a circle, `c`.  The second line converts `c` to a clipping path, `cp`.  The third line draws a rectangle, specifying `cp` as its clipping path.  As a result, only parts of the rectangle that lie within `c` are visible.
+
 Styles
 ======
 
