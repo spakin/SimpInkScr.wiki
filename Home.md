@@ -198,7 +198,7 @@ Clipping paths
 All of the functions presented under [Shape API](#shape-api) accept an
 additional `clip_path` parameter, which specifies an object to use as
 a clipping path.  This object must have been created using the
-following function:
+following function, also called `clip_path`:
 
 **Function**: `clip_path(obj, clip_units)`
 
@@ -210,7 +210,7 @@ c = circle((200, 200), 225)
 cp = clip_path(c)
 rect((0, 0), (400, 400), clip_path=cp, stroke_width=20, fill='#ffcc00')
 ```
-The preceding example clips a rectangle to a circular clipping path.  The first line defines a circle, `c`.  The second line converts `c` to a clipping path, `cp`.  The third line draws a rectangle, specifying `cp` as its clipping path.  As a result, only parts of the rectangle that lie within `c` are visible.
+The preceding example clips a rectangle to a circular clipping path.  The first line defines a circle, `c`.  The second line converts `c` to a clipping path, `cp`.  The third line draws a rectangle, specifying `cp` as its clipping path.  As a result, only the parts of the rectangle that lie within `c` are visible.
 
 Styles
 ======
