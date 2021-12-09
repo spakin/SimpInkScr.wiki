@@ -166,7 +166,7 @@ for i in range(5):
     rect((i*100 + 10, 10), (i*100 + 40, 40))
     circle((i*100 + 75, 25), 15)
 ```
-The above draws the shapes using coordinates near the origin then applies a transform to shift them to (100, 200).  The transform also skews all the shapes to the right by 15°.  The following is an equivalent formulation using `Transform` objects:
+The above first specifies that all future shapes be skewed to the right by 15° and moved 100 units to the right and 200 units down.  It then draws a number of shapes, which will have those transformations applied to them.  The following is an equivalent formulation using `Transform` objects:
 
 *Example*:
 ```Python
@@ -178,6 +178,43 @@ for i in range(5):
     rect((i*100 + 10, 10), (i*100 + 40, 40))
     circle((i*100 + 75, 25), 15)
 ```
+
+Once an object is created, its transformation can be read and modified via the object's `transform` property:
+
+**Property**: `transform` (type [`inkex.Transform`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html))
+
+One limitation is that modifications to `transform` have no effect on an object once it is made into a clipping path (see [Clipping paths](#clipping-paths)).
+
+For convenience, a string assigned to `transform` will be converted automatically to an [`inkex.Transform`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html).  The following examples present equivalent means for drawing a rectangle around the origin then rotating it by 30° and translating it to the center of the page:
+
+*Example* (providing a string for the `transform` argument):
+```Python
+rect((-200, -200), (200, 200), fill='#d7f4ee',
+     transform='translate(%g, %g) rotate(30)' % (width/2, height/2))
+```
+
+*Example* (assigning a string to the `transform` property):
+```Python
+r = rect((-200, -200), (200, 200), fill='#d7f4ee')
+r.transform = 'translate(%g, %g) rotate(30)' % (width/2, height/2)
+```
+
+*Example* (invoking methods on the `transform` property):
+```Python
+r = rect((-200, -200), (200, 200), fill='#d7f4ee')
+r.transform.add_translate(width/2, height/2)
+r.transform.add_rotate(30)
+```
+Note that transformations are applied left-to-right.  Therefore, even though the above invokes `add_translate` before `add_rotate`, the effect is first to rotate the rectangle then translate it.
+
+*Example* (assigning inkex.Transforms to the `transform` property):
+```Python
+r = rect((-200, -200), (200, 200), fill='#d7f4ee')
+r.transform = inkex.Transform('rotate(30)') * r.transform
+r.transform = inkex.Transform('translate(%g, %g)' % (width/2, height/2)) * r.transform
+```
+With explicit use of the `*` operator, transformations can be specified in the order they will be applied, as in the above.
+
 
 Connector avoidance
 ===================
