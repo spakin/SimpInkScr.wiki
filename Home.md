@@ -1,3 +1,5 @@
+Simple Inkscape Scripting is an extension for the [Inkscape](https://inkscape.org/) vector-graphics application that facilitates scripting of graphical objects in Python.  Once created, these objects can be manipulated in Inkscape's GUI like any other objects.
+
 Although any valid Python code can be entered into Simple Inkscape Scripting's *Python code* field or included in the file named by *Python file*, the intention is that such code largely will comprise calls to the functions described on the following pages.  A terser, [[quick reference guide|Quick reference]] is also available.
 
 # Contents
@@ -6,3 +8,43 @@ Although any valid Python code can be entered into Simple Inkscape Scripting's *
 * [[Object collections]] (groups and layers)
 * [[Other features]] (gradients and miscellaneous convenience features)
 * [[Advanced usage]] (filter effects and arbitrary SVG objects)
+* [List of examples](https://github.com/spakin/SimpInkScr/tree/master/examples)
+
+# Whetting your appetite
+
+The following example fills the page with smiley faces of slightly varying size, color, and rotation.  It showcases a number of Simple Inkscape Scripting features, including circles, paths, groups, styles, and transforms:
+```Python
+def make_smiley(fill_color='yellow'):
+    'Return a smiley face of a given color.'
+    head = circle((0, 0), 25, stroke='black', fill=fill_color)
+    r_eye = circle((-9.2, -9.8), 5.4)
+    l_eye = circle((9.2, -9.8), 5.4)
+    mouth = path([Move(16.2, 4.2),
+                  Curve(17.6, 10.3, 9.0, 19.4, 0.2, 19.4),
+                  Curve(-9.0, 19.4, -17.8, 10.2, -16.2, 4.2),
+                  Curve(-8.7, 9.4, 6.3, 9.4, 16.2, 4.2),
+                  ZoneClose()])
+    smiley = group([head, r_eye, l_eye, mouth])
+    return smiley
+
+# Draw a grid of slightly different smiley faces.
+style(stroke='none', fill='black')
+y = 30
+while y < height - 30:
+    x = 30
+    while x < width - 30:
+        smiley = make_smiley('#%02x%02x00' % (randint(225, 255), randint(225, 255)))
+        xform = inkex.Transform()
+        xform.add_translate(x, y)
+        xform.add_scale(uniform(0.8, 1.1))
+        xform.add_rotate(uniform(-10, 10))
+        smiley.transform = xform
+        x += 60
+    y += 60
+```
+
+The result looks like the following:
+
+![smileys](https://user-images.githubusercontent.com/650041/146130712-5db2b5af-7a4a-4799-95aa-328c1d369f31.png)
+
+As you can imagine, drawing such repetitive images by hand would be extremely tedious.
