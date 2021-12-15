@@ -29,18 +29,14 @@ def make_smiley(fill_color='yellow'):
 
 # Draw a grid of slightly different smiley faces.
 style(stroke='none', fill='black')
-y = 30
-while y < height - 30:
-    x = 30
-    while x < width - 30:
+for y in range(30, int(height) - 30, 60):
+    for x in range(30, int(width) - 30, 60):
         smiley = make_smiley('#%02x%02x00' % (randint(225, 255), randint(225, 255)))
         xform = inkex.Transform()
         xform.add_translate(x, y)
         xform.add_scale(uniform(0.8, 1.1))
         xform.add_rotate(uniform(-10, 10))
         smiley.transform = xform
-        x += 60
-    y += 60
 ```
 
 The result looks like the following:
