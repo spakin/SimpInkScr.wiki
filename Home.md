@@ -350,8 +350,6 @@ l2.add(c2)
 
 The preceding code draws a red circle on the default layer then creates a new layer called "My new layer" and adds a blue circle to it.
 
-A current limitation of Simple Inkscape Scripting's implementation of layers is that no groups can be added to a layer.  This limitation may be lifted in a future release of Simple Inkscape Scripting.
-
 Gradients
 =========
 
