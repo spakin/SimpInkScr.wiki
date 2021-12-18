@@ -1,4 +1,4 @@
-The features described below support applying effects to Simple Inkscape Scripting shapes.
+The features described below apply effects to Simple Inkscape Scripting shapes.
 
 Gradients
 =========
@@ -63,7 +63,7 @@ blue_arrowhead = marker(arrowhead, (1, 2), fill='blue')
 line((120, 40), (20, 40), stroke='blue', stroke_width=4, stroke_linecap='round', marker_end=blue_arrowhead)
 ```
 
-The preceding example first defines a right-facing arrowhead shape with its upper-left corner at (0, 0), its point at (4, 2), its lower-left corner at (0, 4), and the center of its bowl at (1, 2).  It is drawn with the "best practice" of setting its fill and stroke colors to `None` to enable multiple markers of different colors to reuse the same basic shape.  (In SVG,
+The preceding example first defines a right-facing arrowhead shape with its upper-left corner at (0, 0), its point at (4, 2), its lower-left corner at (0, 4), and the center of its bowl at (1, 2).  It is drawn with the "best practice" of setting its fill and stroke colors to `None` to enable multiple markers of different colors to reuse the same basic shape.  (In SVG, shape styles override marker styles.  Setting shape styles to `None` allows the marker styles to take effect.)
 
 The second stanza constructs a marker from the arrowhead shape, colors it orange, and indicates that a line or curve should connect to the arrowhead at (1, 2), the center of its bowl.  It then draws an orange line using that marker as its end marker.
 
