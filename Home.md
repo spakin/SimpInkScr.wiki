@@ -6,6 +6,7 @@ Although any valid Python code can be entered into Simple Inkscape Scripting's *
 * [[Shape construction]] (circles, rectangles, text, paths, …)
 * [[Common arguments]] (transformations, connector avoidance, clipping paths, and styles)
 * [[Object collections]] (groups and layers)
+* [[Animation]] (changing object properties over time)
 * [[Other features]] (gradients and miscellaneous convenience features)
 * [[Advanced usage]] (filter effects and arbitrary SVG objects)
 * [List of examples](https://github.com/spakin/SimpInkScr/tree/master/examples)
