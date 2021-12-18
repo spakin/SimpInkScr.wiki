@@ -6,11 +6,10 @@ Although any valid Python code can be entered into Simple Inkscape Scripting's *
 * [[Shape construction]] (circles, rectangles, text, paths, …)
 * [[Common arguments]] (transformations, connector avoidance, clipping paths, and styles)
 * [[Object collections]] (groups and layers)
-* [[Gradients]] (linear and radial gradient patterns)
-* [[Markers]] (beginning, middle, and ending markers such as arrowheads)
+* [[Effects]] (gradients, markers, and filters)
 * [[Animation]] (changing object properties over time)
 * [[Other features]] (miscellaneous convenience features)
-* [[Advanced usage]] (filter effects and arbitrary SVG objects)
+* [[Advanced usage]] (low-level SVG access)
 * [List of examples](https://github.com/spakin/SimpInkScr/tree/master/examples)
 
 # Whetting your appetite
