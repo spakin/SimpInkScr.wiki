@@ -27,6 +27,8 @@ for i in range(8):
     else:
         odds.add(p)
 ```
+![group](https://user-images.githubusercontent.com/650041/146659432-15e9c3aa-b179-418c-be65-e2e5fc75b440.png)
+
 The preceding code draws regular polygons of an increasing number of sides.  All polygons with an even number of sides are grouped together, and all polygons with an odd number of sides are grouped together.  (Because all Simple Inkscape Scripting output is put in a single top-level group, you will need to ungroup once to access the separate even/odd-side groups.)
 
 Layers
@@ -49,5 +51,6 @@ l2 = layer('My new layer')
 c2 = circle((width/2, height/4), 100, fill='blue')
 l2.add(c2)
 ```
+![layer](https://user-images.githubusercontent.com/650041/146659433-7bfbba88-70f7-4ff3-b9e1-c16d77929542.png)
 
 The preceding code draws a red circle on the default layer then creates a new layer called "My new layer" and adds a blue circle to it.

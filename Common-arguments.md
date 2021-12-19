@@ -129,6 +129,6 @@ for d in range(200, 20, -20):
     shade = '#%02x%02x%02x' % (gray, gray, gray)
     rect((cx - d, cy - d), (cx + d, cy + d), fill=shade)
 ```
-![style](https://user-images.githubusercontent.com/650041/146659329-aec89685-1cd1-49b2-93e3-96b93cdda404.png)
+![style](https://user-images.githubusercontent.com/650041/146659366-a78f70a8-16da-441e-96fa-9222fd21f0cf.png)
 
 In the above, the stroke style is set once and inherited by all of the rectangles, which specify only a fill color.
