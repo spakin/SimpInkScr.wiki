@@ -16,6 +16,8 @@ for i in range(5):
     rect((i*100 + 10, 10), (i*100 + 40, 40))
     circle((i*100 + 75, 25), 15)
 ```
+![transform-command](https://user-images.githubusercontent.com/650041/146659206-08237854-dd88-420a-b974-ba3b8b489093.png)
+
 The above first specifies that all future shapes be skewed to the right by 15° and moved 100 units to the right and 200 units down.  It then draws a number of shapes, which will have those transformations applied to them.  The following is an equivalent formulation using `Transform` objects:
 
 *Example*:
@@ -42,6 +44,7 @@ For convenience, a string assigned to `transform` will be converted automaticall
 rect((-200, -200), (200, 200), fill='#d7f4ee',
      transform='translate(%g, %g) rotate(30)' % (width/2, height/2))
 ```
+![transform-property](https://user-images.githubusercontent.com/650041/146659262-f4add0f1-5c4c-44d2-a45c-9cde43cfac3e.png)
 
 *Example* (assigning a string to the `transform` property):
 ```Python
@@ -78,6 +81,7 @@ r2 = rect((200, 400), (250, 450), fill='#fff6d5')
 connector(r1, r2, ctype='orthogonal', curve=100)
 circle((225, 225), 25, fill='red', conn_avoid=True)
 ```
+![conn_avoid](https://user-images.githubusercontent.com/650041/146659297-7b059515-9294-4d53-9a5c-1a0e6768389a.png)
 
 Clipping paths
 ==============
@@ -97,6 +101,8 @@ c = circle((200, 200), 225)
 cp = clip_path(c)
 rect((0, 0), (400, 400), clip_path=cp, stroke_width=20, fill='#ffcc00')
 ```
+![clip_path](https://user-images.githubusercontent.com/650041/146659328-515f674b-1e80-4cfa-9750-2e02ed59adf2.png)
+
 The preceding example clips a rectangle to a circular clipping path.  The first line defines a circle, `c`.  The second line converts `c` to a clipping path, `cp`.  The third line draws a rectangle, specifying `cp` as its clipping path.  As a result, only the parts of the rectangle that lie within `c` are visible.
 
 For convenience, a shape function's `clip_path` parameter can accept a shape object that was *not* constructed using the `clip_path` function.  In this case, the `clip_path` function will be invoked implicitly and with default arguments.
@@ -123,4 +129,6 @@ for d in range(200, 20, -20):
     shade = '#%02x%02x%02x' % (gray, gray, gray)
     rect((cx - d, cy - d), (cx + d, cy + d), fill=shade)
 ```
+![style](https://user-images.githubusercontent.com/650041/146659329-aec89685-1cd1-49b2-93e3-96b93cdda404.png)
+
 In the above, the stroke style is set once and inherited by all of the rectangles, which specify only a fill color.

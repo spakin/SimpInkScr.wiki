@@ -149,7 +149,7 @@ Draw a piece of text starting at coordinates `(x, y)`.  The text can be aligned 
 ```Python
 text('Simple Inkscape Scripting', (0, height), font_size='36pt')
 ```
-![text](https://user-images.githubusercontent.com/650041/146658786-3a31f13c-d94f-4d60-932a-8d5fa399a2ae.png)
+![text](https://user-images.githubusercontent.com/650041/146659205-04349bed-ac27-4b9f-b403-f86cdcb32f7a.png)
 
 **Function**: `more_text(msg, (x, y))`
 
@@ -161,7 +161,7 @@ text('Hello, ', (width/2, height/2), font_size='24pt', text_anchor='middle')
 more_text('Inkscape', font_weight='bold', fill='#800000')
 more_text('!!!')
 ```
-![more_text](https://user-images.githubusercontent.com/650041/146658778-a514eba1-5d15-44b1-a731-2fd5e47b3708.png)
+![more_text](https://user-images.githubusercontent.com/650041/146659204-a868446b-bdbb-4cec-b6a7-2c9feb3c77be.png)
 
 ## Images
 
