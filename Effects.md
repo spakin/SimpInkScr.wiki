@@ -29,8 +29,10 @@ grad = linear_gradient((0, 0), (0, 1))
 for i in range(5):
     r, g, b = randint(0, 255), randint(0, 255), randint(0, 255)
     grad.add_stop(i/4.0, '#%02X%02X%02X' % (r, g, b))
-ellipse((200, 150), 200, 150, fill=grad)
+ellipse((200, 150), (200, 150), fill=grad)
 ```
+![linear_gradient](https://user-images.githubusercontent.com/650041/146659633-3ba57c1b-92ad-4a08-87ff-8dfad23586d0.png)
+
 The preceding code defines a gradient that transitions among five random colors from top to bottom.  It then creates an ellipse filled with that gradient.
 
 Markers
@@ -62,6 +64,7 @@ line((20, 20), (120, 20), stroke='orange', stroke_width=4, stroke_linecap='round
 blue_arrowhead = marker(arrowhead, (1, 2), fill='blue')
 line((120, 40), (20, 40), stroke='blue', stroke_width=4, stroke_linecap='round', marker_end=blue_arrowhead)
 ```
+![marker](https://user-images.githubusercontent.com/650041/146659618-13ad342a-2e39-46f8-8550-1b88c85bbade.png)
 
 The preceding example first defines a right-facing arrowhead shape with its upper-left corner at (0, 0), its point at (4, 2), its lower-left corner at (0, 4), and the center of its bowl at (1, 2).  It is drawn with the "best practice" of setting its fill and stroke colors to `None` to enable multiple markers of different colors to reuse the same basic shape.  (In SVG, shape styles override marker styles.  Setting shape styles to `None` allows the marker styles to take effect.)
 
@@ -105,6 +108,8 @@ blur.add('GaussianBlur', stdDeviation=10, edgeMode='duplicate')
 circle((width/2, height/2), 100, fill='yellow', stroke='black',
        stroke_width=5, filter=blur)
 ```
+![filter-blur](https://user-images.githubusercontent.com/650041/146659616-4ae96227-91d0-4a8e-9451-4e6d1096ed7f.png)
+
 The preceding example defines `blur` as a filter that applies an SVG Gaussian-blur primitive then applies this to a yellow circle.
 
 *Example*:
@@ -120,4 +125,6 @@ rect(((width - edge)/2, (height - edge)/2),
      fill='#a02c2c', stroke='black', stroke_width=5,
      filter=in_out)
 ```
+![filter-in-out](https://user-images.githubusercontent.com/650041/146659673-476e02c1-d08e-4f3e-a1fd-5740119e6075.png)
+
 The preceding example mimics Inkscape's *Filters* → *Shadows and Glows* → *In and Out* filter.  Note that the third line does not specify a source so it applies its primitive, `Offset`, to the result of the previous primitive.  It also assigns a name, `ofs`, to the returned object, and this is used as a source to the `Composite` primitive in the subsequent line.
