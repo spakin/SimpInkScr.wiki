@@ -9,6 +9,49 @@ The document's width and height are provided in pre-defined variables:
 
 **Variable**: `height` (type `float`)
 
+Unit conversions
+================
+
+SVG works in nominal "pixel" units.  Because it is sometimes more convenient to work in absolute units, Simple Inkscape Scripting predefines the following conversion constants:
+
+| Unit   | Value    |
+| :----- | -------: |
+| `px`   |  1.00000 |
+| `mm`   |  3.77953 |
+| `cm`   | 37.79528 |
+| `pt`   |  1.33333 |
+| `inch` | 96.00000 |
+
+(`inch` is used instead of `in` because `in` is a Python keyword.)
+
+Using those constants, one can write `17*mm` to represent 17 millimeters or `3.5*inch` to represent 3½ inches.  The following example extensively uses constants to draw a metric ruler that spans the width of the page:
+
+*Example*:
+```Python
+# Define various parameters for rendering a ruler.
+ruler_ht = 2.5*cm
+short_ht = 4*mm
+tall_ht = 7*mm
+margin = 5*mm
+font_size = 10*pt
+n_ticks = (width - 2*margin)/mm
+n_ticks = int(n_ticks/10)*10 + 1
+
+# Draw a ruler with labeled tick marks.
+rect((0, 0), (width, ruler_ht), stroke_width=2, fill='#fff6d5')
+for i in range(0, n_ticks):
+    pos = i*mm + margin
+    if i%5 == 0:
+        line((pos, 0), (pos, tall_ht))
+    else:
+        line((pos, 0), (pos, short_ht))
+    if i%10 == 0:
+        text(str(i//10), (pos, tall_ht + font_size),
+             font_family='DejaVu Sans, Calibri, sans-serif',
+             font_height=font_size, text_anchor='middle')
+```
+![ruler](https://user-images.githubusercontent.com/650041/146691313-b34c4516-dfe2-4aeb-9d9d-6856eb0c141d.png)
+
 Debug output
 ============
 
