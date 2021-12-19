@@ -50,3 +50,4 @@ Objects created directly using Inkscape's core API can be made available to Simp
 c = inkex.Circle(cx="200", cy="200", r="50")
 inkex_object(c)
 ```
+![inkex_object](https://user-images.githubusercontent.com/650041/146660180-175ac7bb-2c8e-4df2-bd6a-144fe97ba5e5.png)
