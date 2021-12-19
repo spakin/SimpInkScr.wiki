@@ -32,4 +32,6 @@ scribble = polyline(pts, stroke='#008000', stroke_width=2)
 bb = scribble.bounding_box()
 rect(bb.minimum, bb.maximum, stroke='#ff4040', stroke_width=4)
 ```
+![bounding_box](https://user-images.githubusercontent.com/650041/146660134-41be913d-3cad-404d-b96c-e80f7e1e1d45.png)
+
 The preceding code draws a random polyline with 100 segments in green.  It then computes the polyline's bounding box and renders it as a red rectangle.
