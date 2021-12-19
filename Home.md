@@ -8,7 +8,7 @@ Although any valid Python code can be entered into Simple Inkscape Scripting's *
 * [[Object collections]] (groups and layers)
 * [[Effects]] (gradients, markers, and filters)
 * [[Animation]] (changing object properties over time)
-* [[Other features]] (miscellaneous convenience features)
+* [[Other features]] (miscellaneous Simple Inkscape Scripting features)
 * [[Advanced usage]] (low-level SVG access)
 * [List of examples](https://github.com/spakin/SimpInkScr/tree/master/examples)
 
