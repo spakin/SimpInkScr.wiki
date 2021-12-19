@@ -50,7 +50,9 @@ for i in range(0, n_ticks):
              font_family='DejaVu Sans, Calibri, sans-serif',
              font_height=font_size, text_anchor='middle')
 ```
-![ruler](https://user-images.githubusercontent.com/650041/146691313-b34c4516-dfe2-4aeb-9d9d-6856eb0c141d.png)
+<img src="https://user-images.githubusercontent.com/650041/146691313-b34c4516-dfe2-4aeb-9d9d-6856eb0c141d.png" width="1063" height="100" />
+
+GitHub may have resized the image shown above.  Run the code in Inkscape to view it at its unscaled size.  Right-clicking on the image and selecting *Open image in new tab* may also work.
 
 Debug output
 ============
