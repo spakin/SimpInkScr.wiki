@@ -113,3 +113,16 @@ hyperlink([house, roof], 'https://www.pakin.org/', title='My home page')
 [![hyperlink](https://user-images.githubusercontent.com/650041/146669090-7f31d293-e50d-4f52-b478-e89af761d9b6.png)](https://www.pakin.org/)
 
 The preceding example creates a hyperlink that wraps a picture of a house.
+
+Undoing prior operations
+========================
+
+The following features are unlikely to be of general use but are documented here just in case some user finds them handy.  (They are used internally by Simple Inkscape Scripting, which is why they exist.)
+
+**Method**: `ungroup()` or `ungroup(obj)` or `ungroup([obj, …])`
+
+This method on an object returned by [[`group`|Object collections#groups]] releases an object or a list of objects from the group and returns it/them to the document's top level.  The first form releases all objects from the group.  In this case or any case in which the group is empty after an `ungroup` invocation, the group itself is deleted.
+
+**Method**: `remove()`
+
+Invoking `remove` on any [[shape object|Shape construction]] removes the object from the set of objects to be displayed in the document.

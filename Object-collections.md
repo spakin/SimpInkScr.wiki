@@ -5,7 +5,7 @@ Due to how "generate extensions" work, Inkscape always places the output of Simp
 
 **Function**: `group([obj, …])`
 
-where `[obj, …]` is a list of initial objects in the group and is allowed to be omitted/empty.  Like all of the objects in the [shape API](#shape-api), `group` accepts optional `transform`, `conn_avoid`, and *key=value* style parameters.
+where `[obj, …]` is a list of initial objects in the group and is allowed to be omitted/empty.  Like all of the objects in the [[shape API|Shape construction]], `group` accepts optional `transform`, `conn_avoid`, and *key=value* style parameters.
 
 Additional objects can later be added to a group by invoking the `add` method on the object returned by a call to `group` and passing it either a single object or a list of objects to add:
 
