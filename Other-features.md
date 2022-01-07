@@ -121,7 +121,7 @@ The following method on all [[shape objects|Shape construction]] is the Simple I
 
 **Method**: `to_path(all_curves)`
 
-`all_curves` is an optional Boolean that defaults to `False`.  When `True`, the generated path will be composed exclusively of cubic Bézier curves as opposed to lines, arcs, and quadratic Bézier curves.  Move and closepath commands will still be present.
+`all_curves` is an optional Boolean that defaults to `False`.  When `True`, the generated path will comprise exclusively cubic Bézier curves as opposed to lines, arcs, and quadratic Bézier curves.  Move and closepath commands will still be present.
 
 *Example*:
 ```Python
@@ -129,7 +129,7 @@ c = circle((100, 100), 25, stroke='brown', stroke_width=5)
 ```
 ![to-path](https://user-images.githubusercontent.com/650041/148496860-0195d0d9-c68a-4136-bbe1-5b922b87985c.png)
 
-The above is an ordinary circle.  The generated SVG code looks represents it with a `<circle>`:
+The above is an ordinary circle.  The generated SVG code represents it with a `<circle>`:
 ```SVG
 <circle cx="100" cy="100" r="25" style="stroke:brown;fill:none;stroke-width:5" id="simp-ink-scr-747526-1" />
 ```
