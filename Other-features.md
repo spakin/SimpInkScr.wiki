@@ -125,7 +125,7 @@ The following method on all [[shape objects|Shape construction]] is the Simple I
 
 *Example*:
 ```Python
-c = circle((100, 100), 25, stroke='brown', stroke_width=5)
+circle((100, 100), 25, stroke='brown', stroke_width=5)
 ```
 ![to-path](https://user-images.githubusercontent.com/650041/148496860-0195d0d9-c68a-4136-bbe1-5b922b87985c.png)
 
@@ -137,8 +137,7 @@ We can convert the circle to a path with the `to_path` method:
 
 *Example*:
 ```Python
-c = circle((100, 100), 25, stroke='brown', stroke_width=5)
-c = c.to_path()
+circle((100, 100), 25, stroke='brown', stroke_width=5).to_path()
 ```
 ![to-path](https://user-images.githubusercontent.com/650041/148496860-0195d0d9-c68a-4136-bbe1-5b922b87985c.png)
 
@@ -151,8 +150,7 @@ Note the use of the `a` (relative-movement elliptical arc curve) path command in
 
 *Example*:
 ```Python
-c = circle((100, 100), 25, stroke='brown', stroke_width=5)
-c = c.to_path(all_curves=True)
+circle((100, 100), 25, stroke='brown', stroke_width=5).to_path(all_curves=True)
 ```
 ![to-path](https://user-images.githubusercontent.com/650041/148496860-0195d0d9-c68a-4136-bbe1-5b922b87985c.png)
 
