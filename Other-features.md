@@ -161,6 +161,8 @@ This time, the generated SVG `<path>` comprises primarily `C` (cubic Bézier cur
 <path d="M 100 75 C 89.8884 75 80.7725 81.0911 76.903 90.4329 C 73.0335 99.7748 75.1724 110.528 82.3223 117.678 C 89.4723 124.828 100.225 126.967 109.567 123.097 C 118.909 119.227 125 110.112 125 100 C 125 93.3696 122.366 87.0107 117.678 82.3223 C 112.989 77.6339 106.63 75 100 75 C 100 75 100 75 100 75" style="stroke:brown;fill:none;stroke-width:5" id="simp-ink-scr-150094-3" />
 ```
 
+Unfortunately, at the time of this writing (Inkscape 1.1.1 and inkex 1.1.0), text objects cannot be converted to paths.  Attempts to do so will produce an `A path must contain at least one path element` error message.
+
 Undoing prior operations
 ========================
 
