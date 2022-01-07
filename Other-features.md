@@ -114,6 +114,53 @@ hyperlink([house, roof], 'https://www.pakin.org/', title='My home page')
 
 The preceding example creates a hyperlink that wraps a picture of a house.
 
+Converting shapes to paths
+==========================
+
+The following method on all [[shape objects|Shape construction]] is the Simple Inkscape Scripting equivalent of Inkscape's *Path* → *Object to Path* menu option:
+
+**Method**: `to_path(all_curves)`
+
+`all_curves` is an optional Boolean that defaults to `False`.  When `True`, the generated path will be composed exclusively of cubic Bézier curves as opposed to lines, arcs, and quadratic Bézier curves.  Move and closepath commands will still be present.
+
+*Example*:
+```Python
+c = circle((100, 100), 25, stroke='brown', stroke_width=5)
+```
+![to-path](https://user-images.githubusercontent.com/650041/148496860-0195d0d9-c68a-4136-bbe1-5b922b87985c.png)
+
+The above is an ordinary circle.  The generated SVG code looks represents it with a `<circle>`:
+```SVG
+<circle cx="100" cy="100" r="25" style="stroke:brown;fill:none;stroke-width:5" id="simp-ink-scr-747526-1" />
+```
+We can convert the circle to a path with the `to_path` method:
+
+*Example*:
+```Python
+c = circle((100, 100), 25, stroke='brown', stroke_width=5)
+c = c.to_path()
+```
+![to-path](https://user-images.githubusercontent.com/650041/148496860-0195d0d9-c68a-4136-bbe1-5b922b87985c.png)
+
+Now, the circle is represented with an SVG `<path>` instead of an SVG `<circle>`:
+```SVG
+<path d="M 100.0 75.0 a 25.0 25.0 0 1 0 25.0 25.0 a 25.0 25.0 0 0 0 -25.0 -25.0 z" style="stroke:brown;fill:none;stroke-width:5" id="simp-ink-scr-173264-2" />
+```
+
+Note the use of the `a` (relative-movement elliptical arc curve) path command in the preceding SVG.  Finally, we pass `to_path` its optional `all_curves` argument:
+
+*Example*:
+```Python
+c = circle((100, 100), 25, stroke='brown', stroke_width=5)
+c = c.to_path(all_curves=True)
+```
+![to-path](https://user-images.githubusercontent.com/650041/148496860-0195d0d9-c68a-4136-bbe1-5b922b87985c.png)
+
+This time, the generated SVG `<path>` comprises primarily `C` (cubic Bézier curve) path commands:
+```SVG
+<path d="M 100 75 C 89.8884 75 80.7725 81.0911 76.903 90.4329 C 73.0335 99.7748 75.1724 110.528 82.3223 117.678 C 89.4723 124.828 100.225 126.967 109.567 123.097 C 118.909 119.227 125 110.112 125 100 C 125 93.3696 122.366 87.0107 117.678 82.3223 C 112.989 77.6339 106.63 75 100 75 C 100 75 100 75 100 75" style="stroke:brown;fill:none;stroke-width:5" id="simp-ink-scr-150094-3" />
+```
+
 Undoing prior operations
 ========================
 
