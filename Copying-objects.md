@@ -32,7 +32,7 @@ r2 = clone(r1, transform='translate(200, 0)')
 
 The following method is defined on all shape objects.  It converts the object to an object definition, essentially a template that can be cloned and transformed:
 
-**Method** `to_def()`
+**Method**: `to_def()`
 
 After `to_def` is invoked on a shape, the shape is no longer rendered in the image.  However, clones *are* rendered.  Typical usage is to define a base shape at the origin, unrotated, and drawn in a "natural" size then to transform clones of the object.
 
