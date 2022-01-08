@@ -58,9 +58,9 @@ Simple Inkscape Scripting supports the complementary operation as well: retrievi
 
 *Example*:
 ```Python
-cmds = 'M 61 196 C 125 132 128 263 192 196 253 132 263 263 320 200 384 128 384 256 448 195 515 131 512 256 576 192'
-p1 = path(cmds, stroke='purple', stroke_width=4)
-p2 = path(cmds, stroke='magenta', stroke_width=4)
+p1 = path('M 61 196 C 125 132 128 263 192 196 253 132 263 263 320 200 384 128 384 256 448 195 515 131 512 256 576 192',
+          stroke='purple', stroke_width=4)
+p2 = duplicate(p1, stroke='magenta')
 obj = p2.get_inkex_object()
 obj.set('d', obj.path.rotate(15, inkex.Vector2d(61, 196)))
 ```
