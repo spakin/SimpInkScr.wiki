@@ -41,7 +41,7 @@ within a `<metadata>`…`</metadata>` block.  If found, it inserts the text "Dem
 Arbitrary SVG objects
 =====================
 
-Objects created directly using Inkscape's core API can be made available to Simple Inkscape Scripting by passing them to the `inkex_object` function:
+Objects created directly using Inkscape's [`inkex` API](https://inkscape.gitlab.io/extensions/documentation/) can be made available to Simple Inkscape Scripting by passing them to the `inkex_object` function:
 
 **Function**: `inkex_object(iobj)`
 
@@ -51,3 +51,19 @@ c = inkex.Circle(cx="200", cy="200", r="50")
 inkex_object(c)
 ```
 ![inkex_object](https://user-images.githubusercontent.com/650041/146660180-175ac7bb-2c8e-4df2-bd6a-144fe97ba5e5.png)
+
+Simple Inkscape Scripting supports the complementary operation as well: retrieving the `inkex` object that underlies any of the objects created using Simple Inkscape Scripting's [[shape API|Shape construction]]:
+
+**Method**: `get_inkex_object()`
+
+*Example*:
+```Python
+cmds = 'M 61 196 C 125 132 128 263 192 196 253 132 263 263 320 200 384 128 384 256 448 195 515 131 512 256 576 192'
+p1 = path(cmds, stroke='purple', stroke_width=4)
+p2 = path(cmds, stroke='magenta', stroke_width=4)
+obj = p2.get_inkex_object()
+obj.set('d', obj.path.rotate(15, inkex.Vector2d(61, 196)))
+```
+![get_inkex_object](https://user-images.githubusercontent.com/650041/148629510-016a6486-1671-47a8-9c63-c267cc61fa80.png)
+
+The preceding example draws two identical wavy paths, one purple and one magenta.  It extracts the [`inkex.PathElement`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.elements._polygons.html#inkex.elements._polygons.PathElement) from the latter and invokes [`rotate`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.paths.html#inkex.paths.Path.rotate) on its `path` member.  Doing so modifies all of the path commands—in contrast to attaching a rotation transform to an unmodified path.
