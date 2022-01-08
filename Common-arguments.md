@@ -1,7 +1,7 @@
 Transformations
 ===============
 
-All of the functions presented under [[Shape construction]] accept an additional `transform` parameter.  `transform` takes either a string representing an [SVG transform](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/transform) (`rotate`, `scale`, etc.) or a [`Transform`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html#inkex.transforms.Transform) object and applies that transform to the object.
+All of the functions presented under [[Shape construction]] and [[Copying objects]] accept an additional `transform` parameter.  `transform` takes either a string representing an [SVG transform](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/transform) (`rotate`, `scale`, etc.) or a [`Transform`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html#inkex.transforms.Transform) object and applies that transform to the object.
 
 A shortcut for applying the same transformation to multiple objects is to invoke
 
@@ -72,7 +72,7 @@ With explicit use of the `*` operator, transformations can be specified in the o
 Connector avoidance
 ===================
 
-All of the functions presented under [[Shape construction]] accept an additional `conn_avoid` parameter.  `conn_avoid` takes a Boolean argument.  If `True`, connectors created with `connector` will route around the shape.  If `False` (the default), connectors will ignore the shape and route through it.
+All of the functions presented under [[Shape construction]] and [[Copying objects]] accept an additional `conn_avoid` parameter.  `conn_avoid` takes a Boolean argument.  If `True`, connectors created with `connector` will route around the shape.  If `False` (the default), connectors will ignore the shape and route through it.
 
 *Example*:
 ```Python
@@ -86,14 +86,14 @@ circle((225, 225), 25, fill='red', conn_avoid=True)
 Clipping paths
 ==============
 
-All of the functions presented under [[Shape construction]] accept an
+All of the functions presented under [[Shape construction]] and [[Copying objects]] accept an
 additional `clip_path` parameter, which specifies an object to use as
 a clipping path.  This object is normally created using the
 following function, also called `clip_path`:
 
 **Function**: `clip_path(obj, clip_units)`
 
-`obj` is an object created using any of the [[Shape construction]] functions and that defines the shape of the clipping path.  `obj` ceases being visible once passed to `clip_path`.  The optional `clip_units` parameter must be either `userSpaceOnUse` (the default) or `objectBoundingBox` and specifies whether the coordinates used in `obj` should represent absolute coordinates or coordinates relative to the target object's bounding box, scaled to (0, 0)–(1, 1).
+`obj` is an object created using any of the [[Shape construction]] and [[Copying objects]] functions and that defines the shape of the clipping path.  `obj` ceases being visible once passed to `clip_path`.  The optional `clip_units` parameter must be either `userSpaceOnUse` (the default) or `objectBoundingBox` and specifies whether the coordinates used in `obj` should represent absolute coordinates or coordinates relative to the target object's bounding box, scaled to (0, 0)–(1, 1).
 
 *Example*:
 ```Python
@@ -110,7 +110,7 @@ For convenience, a shape function's `clip_path` parameter can accept a shape obj
 Styles
 ======
 
-Trailing *key=value* arguments passed to any of the functions presented under [[Shape construction]] are treated as style parameters.  Use `_` instead of `-` in *key*.  For example, write `stroke_width=2` to represent the SVG style `stroke-width:2`.
+Trailing *key=value* arguments passed to any of the functions presented under [[Shape construction]] and [[Copying objects]] are treated as style parameters.  Use `_` instead of `-` in *key*.  For example, write `stroke_width=2` to represent the SVG style `stroke-width:2`.
 
 A shortcut for applying the same style to multiple objects is to invoke
 

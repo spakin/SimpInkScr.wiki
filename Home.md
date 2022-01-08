@@ -6,6 +6,7 @@ Although any valid Python code can be entered into Simple Inkscape Scripting's *
 * [[Shape construction]] (circles, rectangles, text, paths, …)
 * [[Common arguments]] (transformations, connector avoidance, clipping paths, and styles)
 * [[Object collections]] (groups and layers)
+* [[Copying objects]] (linked and unlinked replicas of a shape)
 * [[Effects]] (gradients, markers, and filters)
 * [[Animation]] (changing object properties over time)
 * [[Other features]] (miscellaneous Simple Inkscape Scripting features)
