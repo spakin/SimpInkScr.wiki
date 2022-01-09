@@ -3,7 +3,7 @@ Transformations
 
 All of the functions presented under [[Shape construction]] and [[Copying objects]] accept an additional `transform` parameter.  `transform` takes either a string representing an [SVG transform](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/transform) (`rotate`, `scale`, etc.) or a [`Transform`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html#inkex.transforms.Transform) object and applies that transform to the object.
 
-Once an object is created, its transformation can be read and modified via the object's `transform` property:
+Once a shape object is created, its transformation can be read and modified via the object's `transform` property:
 
 **Property**: `transform` (type [`inkex.Transform`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html))
 
@@ -95,3 +95,70 @@ polyline([(64,128), (320,64), (384,128), (640, 64)],
 ![style-args](https://user-images.githubusercontent.com/650041/148668879-86a6cd05-bd34-43a2-9a69-e054b52f40fa.png)
 
 Simple Inkscape Scripting is smart about converting Python data types to strings, which are the required type for SVG attributes.  For example, in the preceding code, `32` is converted automatically to the SVG string `"32"`, and the list `[32, 32, 64, 32]` is converted automatically to the SVG string `"32 32 64 32"`.
+
+Once a shape object is created, its style can be read and modified via the following method:
+
+**Method**: `style(key=value, …)`
+
+The *key=value* arguments are as one would pass to a shape-creation function.  `style` returns the shape's current style as a Python `dict`.  Passing no arguments to `style` is also allowed and is useful for reading a shape's style without modifying it.
+
+The following examples present equivalent means of applying a style to a shape object:
+
+*Example* (specifying the complete style when creating the object):
+```Python
+polygon([(16, 16), (16, 112), (64, 80), (112, 112), (112, 16), (64, 48)],
+        fill='#c8377a', stroke_width=3)
+```
+![style-method](https://user-images.githubusercontent.com/650041/148693372-797246cc-de4c-4d65-8252-7c67c7c7e557.png)
+
+*Example* (specifying the complete style after creating the object):
+```Python
+p = polygon([(16, 16), (16, 112), (64, 80), (112, 112), (112, 16), (64, 48)])
+p.style(fill='#c8377a', stroke_width=3)
+```
+
+*Example* (specifying the style in multiple steps after creating the object):
+```Python
+p = polygon([(16, 16), (16, 112), (64, 80), (112, 112), (112, 16), (64, 48)])
+p.style(fill='#c8377a')
+p.style(stroke_width=3)
+```
+
+The `style` method can be used to copy a style from one object to another:
+
+*Example* (copying a style):
+```Python
+# First object
+down = -3*pi/2
+a = arc((75, 75), 50, (down + pi/5, down - pi/5), arc_type='chord',
+        stroke='#677821', fill='#abc837', stroke_width=3)
+
+# Second object, which copies the first object's style
+path([Move(224, 112),
+      Curve(176,64, 192,32, 256,32),
+      Curve(320,32, 336,64, 288,112),
+      ZoneClose()],
+     **a.style())
+```
+![style-copy](https://user-images.githubusercontent.com/650041/148694339-0f687d9d-0d1d-4d83-8247-344fc9c9d048.png)
+
+Because the `style` method returns a `dict`, it is easy to alter the style before applying it:
+
+*Example* (copying and modifying a style):
+```Python
+# First object
+down = -3*pi/2
+a = arc((75, 75), 50, (down + pi/5, down - pi/5), arc_type='chord',
+        stroke='#677821', fill='#abc837', stroke_width=3)
+
+# Second object, which copies the first object's style but triples the
+# stroke width
+sty = a.style()
+sty['stroke_width'] *= 3
+path([Move(224, 112),
+      Curve(176,64, 192,32, 256,32),
+      Curve(320,32, 336,64, 288,112),
+      ZoneClose()],
+     **sty)
+```
+![style-modify](https://user-images.githubusercontent.com/650041/148694459-34165384-d0bb-465d-80fd-65fa8a1719e6.png)
