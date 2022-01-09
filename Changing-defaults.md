@@ -52,3 +52,54 @@ for d in range(200, 20, -20):
 ![style](https://user-images.githubusercontent.com/650041/146659366-a78f70a8-16da-441e-96fa-9222fd21f0cf.png)
 
 In the above, the stroke style is set once and inherited by all of the rectangles, which specify only a fill color.
+
+Saving and restoring
+====================
+
+The current default style and transformation can be saved with
+
+**Function**: `push_defaults()`
+
+and restored with
+
+**Function**: `pop_defaults()`
+
+Saving and restoring styles and transformations can be especially useful within user-defined functions.  Without `push_defaults` and `pop_defaults`, the function propagates any changes to the default style and transformation to the caller, which may not be desirable; or it forgoes the use of  the `style` and `transform` functions, leading to styles and/or transformations having to be repeated explicitly for each shape drawn.  With `push_defaults` and `pop_defaults`, a user-defined function can take the following form:
+
+```Python
+def my_helper_function():
+    push_defaults()
+    style(…)
+    # Draw lots of objects in the preceding style.
+    ⋮
+    pop_defaults()
+```
+
+`push_defaults`/`pop_defaults` pairs can be nested, as in the following example.
+
+*Example*:
+```Python
+circle((100, 100), 25)   # Thin, black stroke, no fill
+
+push_defaults()
+style(fill='#d7eef4')    # Faint cyan fill
+circle((200, 100), 25)
+
+push_defaults()
+style(stroke_width=5)    # Thick stroke
+circle((300, 100), 25)
+
+push_defaults()
+style(stroke='#216778')  # Dark cyan stroke
+circle((400, 100), 25)
+
+pop_defaults()           # Undo dark cyan stroke
+circle((500, 100), 25)
+
+pop_defaults()           # Undo thick stroke
+circle((600, 100), 25)
+
+pop_defaults()           # Undo faint cyan fill
+circle((700, 100), 25)
+```
+![push-pop-style](https://user-images.githubusercontent.com/650041/148669091-ecf31ecf-ed32-44bb-acc0-649382ec93c6.png)
