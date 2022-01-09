@@ -82,3 +82,14 @@ Styles
 ======
 
 Trailing *key=value* arguments passed to any of the functions presented under [[Shape construction]] and [[Copying objects]] are treated as style parameters.  Use `_` instead of `-` in *key*.  For example, write `stroke_width=2` to represent the SVG style `stroke-width:2`.
+
+*Example*:
+```Python
+polyline([(64,128), (320,64), (384,128), (640, 64)],
+         stroke='#005544',
+         stroke_width=32,
+         stroke_linecap='round',
+         stroke_linejoin='round',
+         stroke_dasharray='32 32 64 32')
+```
+![style-args](https://user-images.githubusercontent.com/650041/148668879-86a6cd05-bd34-43a2-9a69-e054b52f40fa.png)
