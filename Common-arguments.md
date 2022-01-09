@@ -90,6 +90,6 @@ polyline([(64,128), (320,64), (384,128), (640, 64)],
          stroke_width=32,
          stroke_linecap='round',
          stroke_linejoin='round',
-         stroke_dasharray='32 32 64 32')
+         stroke_dasharray=[32, 32, 64, 32])
 ```
 ![style-args](https://user-images.githubusercontent.com/650041/148668879-86a6cd05-bd34-43a2-9a69-e054b52f40fa.png)
