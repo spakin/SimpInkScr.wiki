@@ -94,4 +94,4 @@ polyline([(64,128), (320,64), (384,128), (640, 64)],
 ```
 ![style-args](https://user-images.githubusercontent.com/650041/148668879-86a6cd05-bd34-43a2-9a69-e054b52f40fa.png)
 
-Simple Inkscape Scripting is smart about converting Python data types to strings, which are the required type for SVG attributes.  For example, in the preceding code, `32` is converted automatically to the string `'32'`, and the list `[32, 32, 64, 32]` is converted automatically to the string `32 32 64 32`.
+Simple Inkscape Scripting is smart about converting Python data types to strings, which are the required type for SVG attributes.  For example, in the preceding code, `32` is converted automatically to the SVG string `"32"`, and the list `[32, 32, 64, 32]` is converted automatically to the SVG string `"32 32 64 32"`.
