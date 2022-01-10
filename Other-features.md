@@ -168,7 +168,7 @@ The following features are unlikely to be of general use but are documented here
 
 **Method**: `ungroup()` or `ungroup(obj)` or `ungroup([obj, …])`
 
-This method on a [[group|Object collections#groups]] releases an object or a list of objects from the group and returns it/them to the document's top level.  The first form releases all objects from the group.  In this case or any case in which the group is empty after an `ungroup` invocation, the group itself is deleted.
+This method on a [[group|Object collections#groups]] releases an object or a list of objects from the group and returns it/them to the document's top level.  The first form releases all objects from the group and is analogous to Inkscape's *Object* → *Ungroup* operation.  The second and third forms release a subset of objects from the group and are analogous to Inkscape's *Object* → *Pop Selected Objects out of Group* operation.  In any case in which the group is empty after an `ungroup` invocation, the group itself is deleted.
 
 **Method**: `remove()`
 

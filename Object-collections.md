@@ -1,7 +1,7 @@
 Groups
 ======
 
-Due to how "generate extensions" work, Inkscape always places the output of Simple Inkscape Scripting within a group.  It is possible to specify additional levels of grouping using
+Objects can be grouped together with
 
 **Function**: `group([obj, …])`
 
@@ -29,7 +29,7 @@ for i in range(8):
 ```
 ![group](https://user-images.githubusercontent.com/650041/146659432-15e9c3aa-b179-418c-be65-e2e5fc75b440.png)
 
-The preceding code draws regular polygons of an increasing number of sides.  All polygons with an even number of sides are grouped together, and all polygons with an odd number of sides are grouped together.  (Because all Simple Inkscape Scripting output is put in a single top-level group, you will need to ungroup once to access the separate even/odd-side groups.)
+The preceding code draws regular polygons of an increasing number of sides.  All polygons with an even number of sides are grouped together, and all polygons with an odd number of sides are grouped together.
 
 Layers
 ======
