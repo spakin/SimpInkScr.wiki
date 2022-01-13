@@ -132,7 +132,7 @@ The preceding example mimics Inkscape's *Filters* → *Shadows and Glows* → *I
 Live Path Effects
 =================
 
-Live path effects (LPEs) are an Inkscape-specific feature (i.e., not part of standard SVG) for altering paths in a variety of interesting ways.  The "live" in the name indicates that these effects are dynamic; if the underlying path is modified, the LPE will automatically adapt.
+Live path effects (LPEs) are an Inkscape-specific feature (i.e., not part of standard SVG) for altering paths in a variety of interesting ways.  The "live" in the name indicates that these effects are dynamic; if the underlying path is modified, the LPE will adapt automatically.
 
 One creates an LPE in Simple Inkscape Scripting using the `path_effect` function:
 
