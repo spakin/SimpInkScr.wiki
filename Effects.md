@@ -128,3 +128,53 @@ rect(((width - edge)/2, (height - edge)/2),
 ![filter-in-out](https://user-images.githubusercontent.com/650041/146659673-476e02c1-d08e-4f3e-a1fd-5740119e6075.png)
 
 The preceding example mimics Inkscape's *Filters* → *Shadows and Glows* → *In and Out* filter.  Note that the third line does not specify a source so it applies its primitive, `Offset`, to the result of the previous primitive.  It also assigns a name, `ofs`, to the returned object, and this is used as a source to the `Composite` primitive in the subsequent line.
+
+Live Path Effects
+=================
+
+Live path effects (LPEs) are an Inkscape-specific feature (i.e., not part of standard SVG) for altering paths in a variety of interesting ways.  The "live" in the name indicates that these effects are dynamic; if the underlying path is modified, the LPE will automatically adapt.
+
+One creates an LPE in Simple Inkscape Scripting using the `path_effect` function:
+
+**Function**: `path_effect(name, key=value, …)`
+
+`name` is required.  *key=value* pairs are optional.
+
+I am unaware of any documentation of the available LPE names and the keys and values they accept.  Hence, I would recommend applying an LPE to a path in the Inkscape GUI (*Path* → *Path Effects*), saving the file to a Simple Inkscape Scripting script (*File* → *Save a Copy…* then select `Simple Inkscape Scripting (*.py)` from the pull-down menu), and incorporating the result into your own script.  Only *key=value* pairs that differ from the default need to be specified.  For example, applying the *Show handles* LPE with the default arguments produces code like
+```Python
+path_effect920 = path_effect('show_handles',
+                             handles=True,
+                             is_visible=True,
+                             lpeversion=1,
+                             nodes=True,
+                             original_d=False,
+                             original_path=True,
+                             scale_nodes_and_handles=10,
+                             show_center_node=False)
+```
+But because these are all default arguments, the function call can be shortened manually to just
+```Python
+path_effect920 = path_effect('show_handles')
+```
+(and preferably assigning it to a nicer-named variable).
+
+Once a path effect is created, it can be applied to a path with
+
+**Method**: `apply_path_effect(lpe)`
+
+where `lpe` is a path effect created with `path_effect` or a list of such path effects to apply in sequence.
+
+*Example*:
+
+```Python
+roughen = path_effect('rough_hatches',
+                      do_bend=False,
+                      fat_output=False,
+                      dist_rdm=[0, 1])
+e = ellipse((150, 100), (150, 100), stroke='#7f2aff', stroke_width=2)
+p = e.to_path()
+p.apply_path_effect(roughen)
+```
+![path-effect](https://user-images.githubusercontent.com/650041/149278314-cef91e0c-4772-43e7-9c96-ea692b484d77.png)
+
+The preceding code instantiates the *Roughen* LPE with a few non-default arguments and assigns it to a variable called `roughen`.  The code then creates an ellipse, `e`, to which to apply the LPE.  Because `apply_path_effect` is defined only on paths, the code first converts `e` to a path, `p`, by invoking `e`'s `to_path` method.  (See [[Converting shapes to paths|Other features#Converting shapes to paths]].)  Finally, `apply_path_effect` is invoked on `p` to apply the `roughen` path effect.

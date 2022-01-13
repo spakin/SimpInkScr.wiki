@@ -8,7 +8,7 @@ Although any valid Python code can be entered into Simple Inkscape Scripting's *
 * [[Changing defaults]] (applying the same transformations and styles to multiple shapes)
 * [[Object collections]] (groups and layers)
 * [[Copying objects]] (linked and unlinked replicas of a shape)
-* [[Effects]] (gradients, markers, and filters)
+* [[Effects]] (gradients, markers, filters, and live path effects)
 * [[Animation]] (changing object properties over time)
 * [[Other features]] (miscellaneous Simple Inkscape Scripting features)
 * [[Advanced usage]] (low-level SVG access)
