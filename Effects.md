@@ -129,6 +129,8 @@ rect(((width - edge)/2, (height - edge)/2),
 
 The preceding example mimics Inkscape's *Filters* → *Shadows and Glows* → *In and Out* filter.  Note that the third line does not specify a source so it applies its primitive, `Offset`, to the result of the previous primitive.  It also assigns a name, `ofs`, to the returned object, and this is used as a source to the `Composite` primitive in the subsequent line.
 
+An easy way to replicate Inkscape's built-in filters is to apply the desired filter to an object in the GUI, saving the file to a Simple Inkscape Scripting script (see [[Inkscape to Python code|Running#Inkscape to Python code]]), and incorporating the result into your own script.  This is especially helpful when applying multiple filters to the same effect because it lets Inkscape perform the tedious task of merging multiple filters into a single filter.  (In SVG, only one filter can be applied to a given shape object.)
+
 Live Path Effects
 =================
 
