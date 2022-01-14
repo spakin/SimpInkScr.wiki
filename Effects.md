@@ -140,7 +140,7 @@ One creates an LPE in Simple Inkscape Scripting using the `path_effect` function
 
 `name` is required.  *key=value* pairs are optional.
 
-I am unaware of any documentation of the available LPE names and the keys and values they accept.  Hence, I would recommend applying an LPE to a path in the Inkscape GUI (*Path* → *Path Effects*), saving the file to a Simple Inkscape Scripting script (*File* → *Save a Copy…* then select `Simple Inkscape Scripting (*.py)` from the pull-down menu), and incorporating the result into your own script.  Only *key=value* pairs that differ from the default need to be specified.  For example, applying the *Show handles* LPE with the default arguments produces code like
+I am unaware of any documentation of the available LPE names and the keys and values they accept.  Hence, I would recommend applying an LPE to a path in the Inkscape GUI (*Path* → *Path Effects*), saving the file to a Simple Inkscape Scripting script (see [[Inkscape to Python code|Running#Inkscape to Python code]]), and incorporating the result into your own script.  Only *key=value* pairs that differ from the default need to be specified.  For example, applying the *Show handles* LPE with the default arguments produces code like
 ```Python
 path_effect920 = path_effect('show_handles',
                              handles=True,
