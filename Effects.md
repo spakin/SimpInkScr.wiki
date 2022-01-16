@@ -190,7 +190,10 @@ But because these are all default arguments, the function call can be shortened 
 ```Python
 path_effect920 = path_effect('show_handles')
 ```
-(and preferably assigning it to a nicer-named variable).
+(and preferably assigning it to a nicer-named variable).  The larger, generated code can serve as a reference for parameter names and data types.  For example, it is easy to infer from the larger code that invoking *Show handles* with nodes drawn but not handles involves adding back the `handles` argument and setting it to `False`:
+```Python
+path_effect920 = path_effect('show_handles', handles=False)
+```
 
 Once a path effect is created, it can be applied to a path with
 
