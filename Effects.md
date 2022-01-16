@@ -211,4 +211,4 @@ p.apply_path_effect(roughen)
 ```
 ![path-effect](https://user-images.githubusercontent.com/650041/149278314-cef91e0c-4772-43e7-9c96-ea692b484d77.png)
 
-The preceding code instantiates the *Roughen* LPE with a few non-default arguments and assigns it to a variable called `roughen`.  The code then creates an ellipse, `e`, to which to apply the LPE.  Because `apply_path_effect` is defined only on paths, the code first converts `e` to a path, `p`, by invoking `e`'s `to_path` method.  (See [[Converting shapes to paths|Other features#Converting shapes to paths]].)  Finally, `apply_path_effect` is invoked on `p` to apply the `roughen` path effect.
+The preceding code instantiates the *Roughen* LPE with a few non-default arguments and assigns it to a variable called `roughen`.  The code then creates an ellipse, `e`, to which to apply the LPE.  Because `apply_path_effect` is defined only on paths, the code first converts `e` to a path, `p`, by invoking `e`'s `to_path` method.  (See [[Converting shapes to paths|Path operations#Converting shapes to paths]].)  Finally, `apply_path_effect` is invoked on `p` to apply the `roughen` path effect.
