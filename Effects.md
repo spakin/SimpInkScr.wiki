@@ -112,22 +112,54 @@ circle((width/2, height/2), 100, fill='yellow', stroke='black',
 
 The preceding example defines `blur` as a filter that applies an SVG Gaussian-blur primitive then applies this to a yellow circle.
 
+Objects returned by the `add` method themselves provide an `add` method with the same signature as above.  This is needed for primitives such as [`<feDiffuseLighting>`](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feDiffuseLighting) and [`<feSpecularLighting>`](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feSpecularLighting), which can contain [`<fePointLight>`](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/fePointLight), [`<feDistantLight>`](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feDistantLight), and [`<feSpotLight>`](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feSpotLight) elements and [`<feComponentTransfer>` ](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feComponentTransfer), which can contain [`<feFuncR>`](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feFuncR), [`<feFuncG>`](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feFuncG), [`<feFuncB>`](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feFuncB), and [`<feFuncA>`](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feFuncA) elements.
+
+Here's the definition of a more complex filter effect:
+
 *Example*:
 ```Python
-in_out = filter_effect('In and Out')
-in_out.add('GaussianBlur', src1='SourceAlpha', stdDeviation=4)
-ofs = in_out.add('Offset', dx=5, dy=5)
-in_out.add('Composite', src1='SourceGraphic', src2=ofs, operator='xor')
+# Reproduce Inkscape's Matte Jelly filter.
+jelly = filter_effect(name='Matte Jelly',
+                      pt1=(-0.098, -0.147),
+                      pt2=(1.098, 1.147),
+                      color_interpolation_filters='sRGB')
+color = jelly.add('ColorMatrix',
+                  src1='SourceGraphic',
+                  values=[1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0.85, 0])
+blur = jelly.add('GaussianBlur',
+                 src1='SourceAlpha',
+                 stdDeviation=7)
+specular = jelly.add('SpecularLighting',
+                     src1=blur,
+                     specularExponent=25,
+                     specularConstant=0.9,
+                     surfaceScale=5,
+                     lighting_color='white')
+specular.add('DistantLight',
+             elevation=60,
+             azimuth=225)
+composite = jelly.add('Composite',
+                      src1=specular,
+                      src2='SourceGraphic',
+                      k2=1,
+                      k3=1,
+                      operator='arithmetic')
+jelly.add('Composite',
+          src1=composite,
+          src2=color,
+          operator='atop')
 
-edge = 300
-rect(((width - edge)/2, (height - edge)/2),
-     ((width + edge)/2, (height + edge)/2),
-     fill='#a02c2c', stroke='black', stroke_width=5,
-     filter=in_out)
+# Apply Matte Jelly to a rectangle with a hole in it.
+path([Move(0, 0), Line(0, 128), Line(192, 128), Line(192, 0), Line(0, 0), ZoneClose(),
+      Move(32, 32), Line(160, 32), Line(160, 96), Line(32, 96), Line(32, 32), ZoneClose()],
+     stroke='#004455',
+     fill='#0088aa',
+     stroke_width=4,
+     filter=jelly)
 ```
-![filter-in-out](https://user-images.githubusercontent.com/650041/146659673-476e02c1-d08e-4f3e-a1fd-5740119e6075.png)
+![matte-jelly](https://user-images.githubusercontent.com/650041/149645055-3e29c0c0-32b1-43fa-ac9b-423a7dc95fe5.png)
 
-The preceding example mimics Inkscape's *Filters* → *Shadows and Glows* → *In and Out* filter.  Note that the third line does not specify a source so it applies its primitive, `Offset`, to the result of the previous primitive.  It also assigns a name, `ofs`, to the returned object, and this is used as a source to the `Composite` primitive in the subsequent line.
+The preceding example mimics Inkscape's *Filters* → *Bevels* → *Matte Jelly…* filter.  It starts by creating a filter-effect variable called `jelly` then `add`s a number of filter-primitives variables—called `color`, `blur`, `specular`, and `composite` in the code—to it.  Of note is the `specular` variable, representing an [`<feSpecularLighting>`](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feSpecularLighting) primitive, which itself contains an [`<feDistantList>`](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feDistantLight) primitive.
 
 An easy way to replicate Inkscape's built-in filters is to apply the desired filter to an object in the GUI, saving the file to a Simple Inkscape Scripting script (see [[Inkscape to Python code|Running#Inkscape to Python code]]), and incorporating the result into your own script.  This is especially helpful when applying multiple filters to the same effect because it lets Inkscape perform the tedious task of merging multiple filters into a single filter.  (In SVG, only one filter can be applied to a given shape object.)
 
