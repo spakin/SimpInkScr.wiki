@@ -38,6 +38,17 @@ The preceding example performs an [XPath](https://en.wikipedia.org/wiki/XPath) s
 ```
 within a `<metadata>`…`</metadata>` block.  If found, it inserts the text "Demonstration of advanced Simple Inkscape Scripting usage" between `<dc:title>` and `</dc:title>`.  This should be visible in the Inkscape GUI via *File* → *Document Properties…* → *Metadata*, in the Title field.  (I've found you may need to save and reload the file for Title to update in the GUI.)
 
+A common application of `svg_root` is to iterate over all shapes the user has selected in the Inkscape GUI and perform some operation on them:
+
+*Example*:
+```Python
+for iobj in svg_root.selected:
+    obj = inkex_object(iobj)
+    obj.rotate(uniform(-45, 45), 'center')
+```
+
+The preceding example uses `inkex_object`, described below, to convert each selected shape to a Simple Inkscape Scripting object then invokes the object's `rotate` method to rotate the shape by a random angle from −45° to +45°.
+
 Arbitrary SVG objects
 =====================
 

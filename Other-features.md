@@ -177,6 +177,102 @@ hyperlink([house, roof], 'https://www.pakin.org/', title='My home page')
 
 The preceding example creates a hyperlink that wraps a picture of a house.
 
+Stacking order
+==============
+
+Simple Inkscape Scripting stacks shape objects from back to front.  That is, more recently created objects within a layer or level of grouping are drawn on top of less recently created objects in the same layer/group.  If Simple Inkscape Scripting is used to modify an existing diagram (using, e.g., with `svg_root.selection`—see [[Direct SVG access|Advanced usage#Direct SVG access]]) or in the rare cases in which it is more convenient to draw objects in a different order from their target [Z-order](https://en.wikipedia.org/wiki/Z-order), the following shape-object method can be used:
+
+**Method**: `z_order(target, n)`
+
+`n` is an optional integer.  `target` must be one of the following strings:
+
+* `top`.  Raise the object above all of its siblings.  Equivalent to Inkscape's *Object* → *Raise to Top*.
+
+* `bottom`.  Lower the object below all of its siblings.  Equivalent to Inkscape's *Object* → *Lower to Bottom*.
+
+* `raise`.  Raise the object above its next-higher sibling.  Equivalent to Inkscape's *Object* → *Raise*.  If `n` is specified, repeat this operation `n` times.
+
+* `lower`.  Lower the object below its next-lower sibling.  Equivalent to Inkscape's *Object* → *Lower*.  If `n` is specified, repeat this operation `n` times.
+
+* `to`.  Make the object the *n*th lowest of its siblings.  Specifying `n` is required in this case.  If `n` is negative, make the object the (−*n*)th highest of its siblings.
+
+As examples of the above we start with the following base image of five stacked rectangles, with beige on the bottom, maroon, medium slate blue, and medium sea green in the middle, and tan on top:
+
+*Example*:
+```Python
+boxes = []
+ul = inkex.Vector2d()
+for c in ['beige', 'maroon', 'mediumslateblue', 'mediumseagreen', 'tan']:
+    boxes.append(rect(ul, ul + (100, 60), fill=c, opacity=0.9))
+    ul += (10, 10)
+```
+![z-order-orig](https://user-images.githubusercontent.com/650041/149678998-04ebaf86-5871-4625-ba93-b6f50c5a671a.png)
+
+By invoking the `z_order` method we can hoist the bottom rectangle to the top:
+
+*Example*:
+```Python
+boxes = []
+ul = inkex.Vector2d()
+for c in ['beige', 'maroon', 'mediumslateblue', 'mediumseagreen', 'tan']:
+    boxes.append(rect(ul, ul + (100, 60), fill=c, opacity=0.9))
+    ul += (10, 10)
+boxes[0].z_order('top')
+```
+![z-order-0-top](https://user-images.githubusercontent.com/650041/149679030-940f99fb-aa54-4995-a4f9-19550d50c733.png)
+
+We can lower the top rectangle to the bottom:
+
+*Example*:
+```Python
+boxes = []
+ul = inkex.Vector2d()
+for c in ['beige', 'maroon', 'mediumslateblue', 'mediumseagreen', 'tan']:
+    boxes.append(rect(ul, ul + (100, 60), fill=c, opacity=0.9))
+    ul += (10, 10)
+boxes[-1].z_order('bottom')
+```
+![z-order-4-bottom](https://user-images.githubusercontent.com/650041/149679082-388d636c-6900-4dd2-9214-68d18fabdf70.png)
+
+We can raise the medium slate blue rectangle by one position:
+
+*Example*:
+```Python
+boxes = []
+ul = inkex.Vector2d()
+for c in ['beige', 'maroon', 'mediumslateblue', 'mediumseagreen', 'tan']:
+    boxes.append(rect(ul, ul + (100, 60), fill=c, opacity=0.9))
+    ul += (10, 10)
+boxes[2].z_order('raise')
+```
+![z-order-2-raise](https://user-images.githubusercontent.com/650041/149679124-9fd43a67-3adc-485f-8550-42da450c40ff.png)
+
+We can lower the medium sea green rectangle by two positions:
+
+*Example*:
+```Python
+boxes = []
+ul = inkex.Vector2d()
+for c in ['beige', 'maroon', 'mediumslateblue', 'mediumseagreen', 'tan']:
+    boxes.append(rect(ul, ul + (100, 60), fill=c, opacity=0.9))
+    ul += (10, 10)
+boxes[3].z_order('lower', 2)
+```
+![z-order-3-lower-2](https://user-images.githubusercontent.com/650041/149679190-eb5d8820-e794-4ab9-811f-4be0ca1285af.png)
+
+We can put the maroon rectangle in position 3 so that three other rectangles are beneath it:
+
+*Example*:
+```Python
+boxes = []
+ul = inkex.Vector2d()
+for c in ['beige', 'maroon', 'mediumslateblue', 'mediumseagreen', 'tan']:
+    boxes.append(rect(ul, ul + (100, 60), fill=c, opacity=0.9))
+    ul += (10, 10)
+boxes[1].z_order('to', 3)
+```
+![z-order-1-to-3](https://user-images.githubusercontent.com/650041/149679281-3707ff98-091d-40b7-b00c-afb5d1c30469.png)
+
 Undoing prior operations
 ========================
 
