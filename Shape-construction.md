@@ -90,7 +90,7 @@ star(5, (100, 100), (80, 30))
 
 ## Arcs
 
-**Function**: `arc((cx. cy), (rx, ry), (ang1, ang2), arc_type)`
+**Function**: `arc((cx, cy), (rx, ry), (ang1, ang2), arc_type)`
 
 Draw an arc as a segment of an ellipse with center `(cx, cy)` and radii `rx` and `ry`, ranging clockwise from angle `ang1` to angle `ang2`.  A scalar can be provided instead of `(rx, ry)`, in which case the same value is used for both the *x* and *y* directions.  If the optional `arc_type` argument is `arc` (the default), draw an ordinary arc; if `slice`, draw a pie slice; if `chord`, draw an arc with the endpoints connected with a straight line.
 

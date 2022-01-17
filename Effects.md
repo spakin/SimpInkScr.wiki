@@ -87,7 +87,7 @@ Trailing *key=value* arguments are treated as style parameters.  Use `_` instead
 
 The function returns a filter object that provides the following method:
 
-**Method**: `add(ftype, key=val, …)`
+**Method**: `add(ftype, key=value, …)`
 
 The `add` method adds a filter primitive to the filter and returns a primitive object.  `ftype` is one of the predefined SVG filter primitives minus the `fe` prefix: `Composite`, `GaussianBlur`, `Flood`, etc.  Primitives that require sub-primitives (e.g., `Merge`, which requires `MergeNode`s) are not yet supported.
 
