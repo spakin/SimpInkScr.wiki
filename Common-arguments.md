@@ -49,7 +49,7 @@ Once a shape object is created, its transformation can be modified using the fol
 
 **Method**: `rotate(angle, anchor, first)`
 
-**Method**: `scale(factor, first)`
+**Method**: `scale(factor, anchor, first)`
 
 **Method**: `skew((sx, sy), first)`
 
@@ -114,7 +114,7 @@ red.rotate(30, 'll')
 ```
 ![xform-rot-ll](https://user-images.githubusercontent.com/650041/149634984-36683b2b-213c-494a-84c8-36cecd06b873.png)
 
-The `scale` method multiplies the shape's size by a given factor, `factor`.  If `factor` is a 2-tuple, it scales horizontally and vertically by different factors.
+The `scale` method multiplies the shape's size by a given factor, `factor`.  If `factor` is a 2-tuple, it scales horizontally and vertically by different factors.  `scale` can scale around an anchor point, `anchor`, which is defined identically to that in the `rotate` method.
 
 *Example* (uniform scaling):
 ```Python
@@ -131,6 +131,14 @@ red = rect((0, 0), (80, 50), fill='#ff5555')
 red.scale((0.75, 1.5))
 ```
 ![xform-scale-xy](https://user-images.githubusercontent.com/650041/149635226-e46f5b36-bbbd-411c-8ce1-fdd09240d47e.png)
+
+*Example* (uniform scaling relative to the shape's upper-right corner):
+```Python
+blue = rect((90, 0), (170, 50), fill='#55ddff')
+red = rect((0, 0), (80, 50), fill='#ff5555')
+red.scale(1.5, 'ur')
+```
+![xform-scale-unif-ur](https://user-images.githubusercontent.com/650041/149847445-1aa4a3ac-07c1-4abe-972a-1cef71a7a34f.png)
 
 The `skew` method skews the shape by a given number of degrees along the *x* axis and a given number of degrees along the *y* axis.
 
