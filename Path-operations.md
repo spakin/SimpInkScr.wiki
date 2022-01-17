@@ -27,7 +27,6 @@ We can convert the circle to a path with the `to_path` method:
 ```Python
 circle((100, 100), 25, stroke='brown', stroke_width=5).to_path()
 ```
-![to-path](https://user-images.githubusercontent.com/650041/148496860-0195d0d9-c68a-4136-bbe1-5b922b87985c.png)
 
 Now, the circle is represented with an SVG `<path>` instead of an SVG `<circle>`:
 ```SVG
@@ -42,8 +41,6 @@ Note the use of the `a` (relative-movement elliptical arc curve) path command in
 ```Python
 circle((100, 100), 25, stroke='brown', stroke_width=5).to_path(all_curves=True)
 ```
-![to-path](https://user-images.githubusercontent.com/650041/148496860-0195d0d9-c68a-4136-bbe1-5b922b87985c.png)
-
 This time, the generated SVG `<path>` comprises primarily `C` (cubic Bézier curve) path commands:
 ```SVG
 <path
