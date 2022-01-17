@@ -36,7 +36,7 @@ rect((width/2 - 50, height/2 - 30), (width/2 + 50, height/2 + 30))
 
 ## Lines
 
-**Function:**: `line((x1, y1), (x2, y2))`
+**Function**: `line((x1, y1), (x2, y2))`
 
 Draw a line from `(x1, y1)` to `(x2, y2)`.
 
