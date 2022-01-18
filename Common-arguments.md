@@ -51,7 +51,7 @@ Once a shape object is created, its transformation can be modified using the fol
 
 **Method**: `scale(factor, anchor, first)`
 
-**Method**: `skew((sx, sy), first)`
+**Method**: `skew((sx, sy), anchor, first)`
 
 We demonstrate usage of these methods using the following base shapes:
 
@@ -62,9 +62,21 @@ red = rect((0, 0), (80, 50), fill='#ff5555')
 ```
 ![xform-base](https://user-images.githubusercontent.com/650041/149634565-e6c28d6c-646b-475f-9606-48bcb85c140b.png)
 
-Dashed lines were added to the above to serve as a reference point for transformations.
+Dashed lines were added to the above to serve as a visual reference point for the transformations.
 
-All of the transformation methods take an optional `first` parameter that, if `True`, causes the transformation to be applied *before* all existing transformations.  In the default, `False`, case, the transformation is applied *after* all existing transformations.
+`rotate`, `scale`, and `skew` each take an optional `anchor` argument that specifies the point around which the object rotates, scales, or skews.  `anchor` can be either an (*x*, *y*) coordinate or one of the following strings:
+
+* `c` or `center`.  Transform around the shape's center.
+* `ul`.  Transform around the shape's upper-left corner.
+* `ur`.  Transform around the shape's upper-right corner.
+* `ll`.  Transform around the shape's lower-left corner.
+* `lr`.  Transform around the shape's lower-right corner.
+
+All such positions are computed using the shape's bounding box.  Note that at the time of this writing, Inkscape does not compute proper bounding boxes for text objects.
+
+`anchor` defaults to `(0, 0)`.
+
+All four transformation methods take an optional `first` parameter that, if `True`, causes the transformation to be applied *before* all existing transformations.  In the default, `False`, case, the transformation is applied *after* all existing transformations.
 
 The `translate` method moves the shape `x` units to the right and `y` units down.
 
@@ -76,17 +88,7 @@ red.translate((50, 30))
 ```
 ![xform-xlate](https://user-images.githubusercontent.com/650041/149634644-118a9773-7556-480a-ae57-7344c06fcdc5.png)
 
-The `rotate` method rotates the shape clockwise by a given number of degrees.  The optional `anchor` argument specifies the point around which the object rotates.  It can be either an (*x*, *y*) coordinate or one of the following strings:
-
-* `c` or `center`.  Rotate around the shape's center.
-* `ul`.  Rotate around the shape's upper-left corner.
-* `ur`.  Rotate around the shape's upper-right corner.
-* `ll`.  Rotate around the shape's lower-left corner.
-* `lr`.  Rotate around the shape's lower-right corner.
-
-All such positions are computed using the shape's bounding box.  Note that at the time of this writing, Inkscape does not compute proper bounding boxes for text objects.
-
-`anchor` defaults to `(0, 0)`.
+The `rotate` method rotates the shape clockwise by a given number of degrees.
 
 *Example* (rotation around the origin):
 ```Python
@@ -114,7 +116,7 @@ red.rotate(30, 'll')
 ```
 ![xform-rot-ll](https://user-images.githubusercontent.com/650041/149634984-36683b2b-213c-494a-84c8-36cecd06b873.png)
 
-The `scale` method multiplies the shape's size by a given factor, `factor`.  If `factor` is a 2-tuple, it scales horizontally and vertically by different factors.  `scale` can scale around an anchor point, `anchor`, which is defined identically to that in the `rotate` method.
+The `scale` method multiplies the shape's size by a given factor, `factor`.  If `factor` is a 2-tuple, it scales horizontally and vertically by different factors.
 
 *Example* (uniform scaling):
 ```Python
@@ -157,6 +159,14 @@ red = rect((0, 0), (80, 50), fill='#ff5555')
 red.skew((0, 10))
 ```
 ![xform-skew-y](https://user-images.githubusercontent.com/650041/149635380-a1ae880f-b231-4c13-a5d8-51ef62a173a6.png)
+
+*Example* (skew *y* only, with the skewing anchored at the shape's lower-right corner):
+```Python
+blue = rect((90, 0), (170, 50), fill='#55ddff')
+red = rect((0, 0), (80, 50), fill='#ff5555')
+red.skew((0, 10), 'lr')
+```
+![xform-skew-y-lr](https://user-images.githubusercontent.com/650041/149849219-febadf7f-0aa6-44ec-be8e-3cc0f102197f.png)
 
 An alternative to the `translate`, `rotate`, `scale`, and `skew` method is the following property, which can be both read and assigned:
 
