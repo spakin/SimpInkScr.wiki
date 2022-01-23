@@ -1,0 +1,291 @@
+In addition to adding new objects to an image, Simple Inkscape Scripting provides a few mechanisms for modifying existing objects, even those not created using Simple Inkscape Scripting.
+
+Acquiring lists of shapes
+=========================
+
+The following two functions return lists of shapes appearing in the image, including shapes not created using Simple Inkscape Scripting.
+
+**Function** `all_shapes()`
+
+This function returns a list of all shapes in the image as Simple Inkscape Scripting objects.
+
+**Function** `selected_shapes()`
+
+This function returns a list of all selected shapes in the image as Simple Inkscape Scripting objects.
+
+For both `all_shapes` and `selected_shapes`, groups count as shapes, but layers do not.
+
+*Example*:
+```Python
+for obj in selected_shapes():
+    obj.rotate(uniform(-45, 45), 'center', first=True)
+```
+
+The preceding example rotates each selected shape around its center by a random angle from −45° to +45°.
+
+The following property on all Simple Inkscape Scripting shape objects can be used to filter the lists returned by `all_shapes` and `selected_shapes`:
+
+**Property**: `tag` (type `str`)
+
+`tag` returns the underlying SVG element's tag.  For example, an ellipse's tag is `ellipse`; a rectangle's tag is `rect`; a group's tag is `g`; and a clone of any element is `use`.  Most Inkscape-specific shapes such as regular polygons, stars, and spirals have a tag of `path`; 3‑D boxes comprise multiple `path` elements.
+
+Applying shape transformations
+==============================
+
+A shape object's transformation can be modified using the following methods:
+
+**Method**: `translate((x, y), first)`
+
+**Method**: `rotate(angle, anchor, first)`
+
+**Method**: `scale(factor, anchor, first)`
+
+**Method**: `skew((sx, sy), anchor, first)`
+
+We demonstrate usage of these methods using the following base shapes:
+
+*Example*:
+```Python
+blue = rect((90, 0), (170, 50), fill='#55ddff')
+red = rect((0, 0), (80, 50), fill='#ff5555')
+```
+![xform-base](https://user-images.githubusercontent.com/650041/149634565-e6c28d6c-646b-475f-9606-48bcb85c140b.png)
+
+Dashed lines were added to the above to serve as a visual reference point for the transformations.
+
+`rotate`, `scale`, and `skew` each take an optional `anchor` argument that specifies the point around which the object rotates, scales, or skews.  `anchor` can be either an (*x*, *y*) coordinate or one of the following strings:
+
+* `c` or `center`.  Transform around the shape's center.
+* `ul`.  Transform around the shape's upper-left corner.
+* `ur`.  Transform around the shape's upper-right corner.
+* `ll`.  Transform around the shape's lower-left corner.
+* `lr`.  Transform around the shape's lower-right corner.
+
+All such positions are computed using the shape's bounding box.  Note that at the time of this writing, Inkscape does not compute proper bounding boxes for text objects.
+
+`anchor` defaults to `(0, 0)`.
+
+All four transformation methods take an optional `first` parameter that, if `True`, causes the transformation to be applied *before* all existing transformations.  In the default, `False`, case, the transformation is applied *after* all existing transformations.
+
+The `translate` method moves the shape `x` units to the right and `y` units down.
+
+*Example*:
+```Python
+blue = rect((90, 0), (170, 50), fill='#55ddff')
+red = rect((0, 0), (80, 50), fill='#ff5555')
+red.translate((50, 30))
+```
+![xform-xlate](https://user-images.githubusercontent.com/650041/149634644-118a9773-7556-480a-ae57-7344c06fcdc5.png)
+
+The `rotate` method rotates the shape clockwise by a given number of degrees.
+
+*Example* (rotation around the origin):
+```Python
+blue = rect((90, 0), (170, 50), fill='#55ddff')
+red = rect((0, 0), (80, 50), fill='#ff5555')
+red.rotate(30)
+```
+![xform-rot-o](https://user-images.githubusercontent.com/650041/149634692-f5c1f89a-cdd1-4208-afad-4f11d39d17db.png)
+
+*Example* (rotation around an arbitrary point):
+```Python
+blue = rect((90, 0), (170, 50), fill='#55ddff')
+red = rect((0, 0), (80, 50), fill='#ff5555')
+red.rotate(30, (85, 25))
+```
+![xform-rot-pt](https://user-images.githubusercontent.com/650041/149634820-3c1751dd-105f-4f74-9f4c-d6ef7dfdf654.png)
+
+A dot was added to the above to label the center of rotation.
+
+*Example* (rotation around the shape's lower-left corner):
+```Python
+blue = rect((90, 0), (170, 50), fill='#55ddff')
+red = rect((0, 0), (80, 50), fill='#ff5555')
+red.rotate(30, 'll')
+```
+![xform-rot-ll](https://user-images.githubusercontent.com/650041/149634984-36683b2b-213c-494a-84c8-36cecd06b873.png)
+
+The `scale` method multiplies the shape's size by a given factor, `factor`.  If `factor` is a 2-tuple, it scales horizontally and vertically by different factors.
+
+*Example* (uniform scaling):
+```Python
+blue = rect((90, 0), (170, 50), fill='#55ddff')
+red = rect((0, 0), (80, 50), fill='#ff5555')
+red.scale(1.5)
+```
+![xform-scale-unif](https://user-images.githubusercontent.com/650041/149635174-eb97816d-c8d4-460b-be68-c9d4a357a77d.png)
+
+*Example* (nonuniform scaling):
+```Python
+blue = rect((90, 0), (170, 50), fill='#55ddff')
+red = rect((0, 0), (80, 50), fill='#ff5555')
+red.scale((0.75, 1.5))
+```
+![xform-scale-xy](https://user-images.githubusercontent.com/650041/149635226-e46f5b36-bbbd-411c-8ce1-fdd09240d47e.png)
+
+*Example* (uniform scaling relative to the shape's upper-right corner):
+```Python
+blue = rect((90, 0), (170, 50), fill='#55ddff')
+red = rect((0, 0), (80, 50), fill='#ff5555')
+red.scale(1.5, 'ur')
+```
+![xform-scale-unif-ur](https://user-images.githubusercontent.com/650041/149847445-1aa4a3ac-07c1-4abe-972a-1cef71a7a34f.png)
+
+The `skew` method skews the shape by a given number of degrees along the *x* axis and a given number of degrees along the *y* axis.
+
+*Example* (skew *x* only):
+```Python
+blue = rect((90, 0), (170, 50), fill='#55ddff')
+red = rect((0, 0), (80, 50), fill='#ff5555')
+red.skew((10, 0))
+```
+![xform-skew-x](https://user-images.githubusercontent.com/650041/149635344-64029612-cb3d-4584-9f35-e58754e06d67.png)
+
+*Example* (skew *y* only):
+```Python
+blue = rect((90, 0), (170, 50), fill='#55ddff')
+red = rect((0, 0), (80, 50), fill='#ff5555')
+red.skew((0, 10))
+```
+![xform-skew-y](https://user-images.githubusercontent.com/650041/149635380-a1ae880f-b231-4c13-a5d8-51ef62a173a6.png)
+
+*Example* (skew *y* only, with the skewing anchored at the shape's lower-right corner):
+```Python
+blue = rect((90, 0), (170, 50), fill='#55ddff')
+red = rect((0, 0), (80, 50), fill='#ff5555')
+red.skew((0, 10), 'lr')
+```
+![xform-skew-y-lr](https://user-images.githubusercontent.com/650041/149849219-febadf7f-0aa6-44ec-be8e-3cc0f102197f.png)
+
+An alternative to the `translate`, `rotate`, `scale`, and `skew` method is the following property, which can be both read and assigned:
+
+**Property**: `transform` (type [`inkex.Transform`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html#inkex.transforms.Transform))
+
+For convenience, a string assigned to `transform` will be converted automatically to an `inkex.Transform`.  The following examples present equivalent means for drawing a rectangle around the origin then rotating it by 30° and translating it to the center of the page:
+
+*Example* (providing a string for the `transform` argument):
+```Python
+rect((-200, -200), (200, 200), fill='#d7f4ee',
+     transform='translate(%g, %g) rotate(30)' % (width/2, height/2))
+```
+![transform-property](https://user-images.githubusercontent.com/650041/146659262-f4add0f1-5c4c-44d2-a45c-9cde43cfac3e.png)
+
+*Example* (assigning a string to the `transform` property):
+```Python
+r = rect((-200, -200), (200, 200), fill='#d7f4ee')
+r.transform = 'translate(%g, %g) rotate(30)' % (width/2, height/2)
+```
+
+*Example* (invoking methods on the `transform` property):
+```Python
+r = rect((-200, -200), (200, 200), fill='#d7f4ee')
+r.transform = r.transform.add_translate(width/2, height/2)
+r.transform = r.transform.add_rotate(30)
+```
+
+Note that transformations are applied left-to-right.  Therefore, even though the above invokes `add_translate` before `add_rotate`, the effect is first to rotate the rectangle then translate it.
+
+*Example* (applying `inkex.Transform`s to the existing `transform` property):
+```Python
+r = rect((-200, -200), (200, 200), fill='#d7f4ee')
+r.transform = inkex.Transform('rotate(30)') * r.transform
+r.transform = inkex.Transform('translate(%g, %g)' % (width/2, height/2)) * r.transform
+```
+With explicit use of the `*` operator, transformations can be specified in the order they will be applied, as in the above.
+
+Altering a shape's style
+========================
+
+A shape object's style can be read and modified via the following method:
+
+**Method**: `style(key=value, …)`
+
+The *key=value* arguments are as one would pass to a shape-creation function.  `style` returns the shape's current style as a Python `dict`.  Passing no arguments to `style` is also allowed and is useful for reading a shape's style without modifying it.
+
+The following examples present equivalent means of applying a style to a shape object:
+
+*Example* (specifying the complete style when creating the object):
+```Python
+polygon([(16, 16), (16, 112), (64, 80), (112, 112), (112, 16), (64, 48)],
+        fill='#c8377a', stroke_width=3)
+```
+![style-method](https://user-images.githubusercontent.com/650041/148693372-797246cc-de4c-4d65-8252-7c67c7c7e557.png)
+
+*Example* (specifying the complete style after creating the object):
+```Python
+p = polygon([(16, 16), (16, 112), (64, 80), (112, 112), (112, 16), (64, 48)])
+p.style(fill='#c8377a', stroke_width=3)
+```
+
+*Example* (specifying the style in multiple steps after creating the object):
+```Python
+p = polygon([(16, 16), (16, 112), (64, 80), (112, 112), (112, 16), (64, 48)])
+p.style(fill='#c8377a')
+p.style(stroke_width=3)
+```
+
+The `style` method can be used to copy a style from one object to another:
+
+*Example* (copying a style):
+```Python
+# First object
+down = -3*pi/2
+a = arc((75, 75), 50, (down + pi/5, down - pi/5), arc_type='chord',
+        stroke='#677821', fill='#abc837', stroke_width=3)
+
+# Second object, which copies the first object's style
+path([Move(224, 112),
+      Curve(176,64, 192,32, 256,32),
+      Curve(320,32, 336,64, 288,112),
+      ZoneClose()],
+     **a.style())
+```
+![style-copy](https://user-images.githubusercontent.com/650041/148694339-0f687d9d-0d1d-4d83-8247-344fc9c9d048.png)
+
+Because the `style` method returns a `dict`, it is easy to alter the style before applying it:
+
+*Example* (copying and modifying a style):
+```Python
+# First object
+down = -3*pi/2
+a = arc((75, 75), 50, (down + pi/5, down - pi/5), arc_type='chord',
+        stroke='#677821', fill='#abc837', stroke_width=3)
+
+# Second object, which copies the first object's style but triples the
+# stroke width
+sty = a.style()
+sty['stroke_width'] *= 3
+path([Move(224, 112),
+      Curve(176,64, 192,32, 256,32),
+      Curve(320,32, 336,64, 288,112),
+      ZoneClose()],
+     **sty)
+```
+![style-modify](https://user-images.githubusercontent.com/650041/148694459-34165384-d0bb-465d-80fd-65fa8a1719e6.png)
+
+SVG-level attribute modifications
+=================================
+
+Attributes of the SVG element underlying a Simple Inkscape Scripting object can be read and written respectively with the following two methods:
+
+**Method** `svg_get(attr, as_str)`
+
+**Method** `svg_set(attr, val)`
+
+`svg_get` returns the current value of a named attribute, `attr`, or `None` if the element does not define a value for that attribute.  If the optional `as_str` argument is `False` (the default), the value is returned as an appropriate Python data type.  If `as_str` is `True`, the value is always returned as a string.
+
+`svg_set` assigns a value to a named attribute.  The value is converted implicitly to a string.
+
+There exist a few special cases for `svg_get` and `svg_set`:
+
+* If `val` is `None`, `svg_set` removes the attribute from the object.
+
+* If `attr` is `'transform'`, `svg_get` returns an [`inkex.Transform`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html#inkex.transforms.Transform) object.  An `inkex.Transform` provides methods for conversion to a string, conversion to a hexad matrix, composition with other `inkex.Transform`s, interpolation with other `inkex.Transform`s, application of additional transformations, and more.
+
+* If `attr` is `'transform'`, `svg_set` accepts either an `inkex.Transform` or a string for `val`.
+
+* If `attr` is `'style'`, `svg_get` returns a Python dictionary.  Hyphens are replaced with underscores in all keys.  For example, the SVG style `fill:#d45500;stroke:#000000;stroke-width:4;stroke-dasharray:4,8;stop-color:#000000` is returned as `{'fill': '#d45500', 'stroke': '#000000', 'stroke_width': 4, 'stroke_dasharray': [4, 8], 'stop_color': '#000000'}`.  (Note also in this example that `stroke_dasharray` conveniently maps to a Python list.)
+
+* If `attr` is `'style'`, `svg_set` accepts for `val` either a string, a Python dictionary, or an [`inkex.Style`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.styles.html#inkex.styles.Style).  Either underscores or hyphens can be used as keys; underscores will be converted to hyphens when generating SVG.  An `inkex.Style` provides methods for composing, modifying, interpolating, and performing other operations on styles.
+
+In many cases, the methods and properties described above in [[Applying shape transformations|Modifying existing objects#Applying shape transformations]] and [[Altering a shape's style|Modifying existing objects#Altering a shape's style]] are a more convenient way of manipulating transforms and styles, respectively.
