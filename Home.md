@@ -12,6 +12,7 @@ Although any valid Python code can be entered into Simple Inkscape Scripting's *
 * [[Path operations]] (converting shapes to paths and manipulating them)
 * [[Effects]] (gradients, markers, filters, and live path effects)
 * [[Animation]] (changing object properties over time)
+* [[Modifying existing objects]] (altering objects that may or may not have been created by Simple Inkscape Scripting)
 * [[Other features]] (miscellaneous Simple Inkscape Scripting features)
 * [[Advanced usage]] (low-level SVG access)
 * [List of examples](https://github.com/spakin/SimpInkScr/tree/master/examples)
