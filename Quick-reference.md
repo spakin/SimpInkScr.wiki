@@ -51,14 +51,14 @@ Methods
 * [`get_inkex_object`](Advanced-usage#arbitrary-svg-objects)`()`
 * [`remove`](Other-features#undoing-prior-operations)`()`
 * [`reverse`](Path-operations#combining-paths)`()`
-* [`rotate`](Modifying_existing_objects#applying-shape-transformations)`(angle, anchor, first)`
-* [`scale`](Modifying_existing_objects#applying-shape-transformations)`(factor, anchor, first)`
-* [`skew`](Modifying_existing_objects#applying-shape-transformations)`((sx, sy), anchor, first)`
-* [`style`](Modifying_existing_objects#altering-a-shape's-style)`(key=value, …)`
+* [`rotate`](Modifying-existing-objects#applying-shape-transformations)`(angle, anchor, first)`
+* [`scale`](Modifying-existing-objects#applying-shape-transformations)`(factor, anchor, first)`
+* [`skew`](Modifying-existing-objects#applying-shape-transformations)`((sx, sy), anchor, first)`
+* [`style`](Modifying-existing-objects#altering-a-shape's-style)`(key=value, …)`
 * [`svg`](Other-features#debug-output)`(xmlns, pretty_print)`
 * [`to_def`](Copying-objects#clones)`()`
 * [`to_path`](Path-operations#converting-shapes-to-paths)`(all_curves)`
-* [`translate`](Modifying_existing_objects#applying-shape-transformations)`((x, y), first)`
+* [`translate`](Modifying-existing-objects#applying-shape-transformations)`((x, y), first)`
 * [`ungroup`](Other-features#undoing-prior-operations)`()` or [`ungroup`](Other-features#undoing-prior-operations)`(obj)` or [`ungroup`](Other-features#undoing-prior-operations)`([obj, …])`
 * [`z_order`](Other-features#stacking-order)`(target, n)`
 
@@ -72,5 +72,5 @@ Variables
 Properties
 ----------
 
-* [`tag`](Modifying_existing_objects#acquiring-lists-of-shapes) (type `str`)
-* [`transform`](Modifying_existing_objects#applying-shape-transformations) (type [`inkex.Transform`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html#inkex.transforms.Transform))
+* [`tag`](Modifying-existing-objects#acquiring-lists-of-shapes) (type `str`)
+* [`transform`](Modifying-existing-objects#applying-shape-transformations) (type [`inkex.Transform`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html#inkex.transforms.Transform))
