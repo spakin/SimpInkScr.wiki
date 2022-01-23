@@ -268,9 +268,9 @@ SVG-level attribute modifications
 
 Attributes of the SVG element underlying a Simple Inkscape Scripting object can be read and written respectively with the following two methods:
 
-**Method** `svg_get(attr, as_str)`
+**Method**: `svg_get(attr, as_str)`
 
-**Method** `svg_set(attr, val)`
+**Method**: `svg_set(attr, val)`
 
 `svg_get` returns the current value of a named attribute, `attr`, or `None` if the element does not define a value for that attribute.  If the optional `as_str` argument is `False` (the default), the value is returned as an appropriate Python data type.  If `as_str` is `True`, the value is always returned as a string.
 
