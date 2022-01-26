@@ -32,7 +32,12 @@ The following property on all Simple Inkscape Scripting shape objects can be use
 Applying shape transformations
 ==============================
 
-A shape object's transformation can be modified using the following methods:
+Simple Inkscape Scripting provides a number of mechanisms for modifying the transformation applied to a shape object.
+
+Applying individual transformations
+-----------------------------------
+
+Individual transformations operations can be applied using the following methods:
 
 **Method**: `translate((x, y), first)`
 
@@ -65,7 +70,7 @@ All such positions are computed using the shape's bounding box.  Note that at th
 
 `anchor` defaults to `(0, 0)`.
 
-All four transformation methods take an optional `first` parameter that, if `True`, causes the transformation to be applied *before* all existing transformations.  In the default, `False`, case, the transformation is applied *after* all existing transformations.
+All four transformation methods take an optional `first` parameter that, if `True`, causes the transformation to be applied *before* all existing transformations.  In the default, `False`, case, the transformation is applied *after* all existing transformations.  See the [[advice|Modifying existing objects#Advice for the use of first]] below on when to use `first=True` and when to use `first=False`.
 
 The `translate` method moves the shape `x` units to the right and `y` units down.
 
@@ -156,6 +161,75 @@ red = rect((0, 0), (80, 50), fill='#ff5555')
 red.skew((0, 10), 'lr')
 ```
 ![xform-skew-y-lr](https://user-images.githubusercontent.com/650041/149849219-febadf7f-0aa6-44ec-be8e-3cc0f102197f.png)
+
+### Advice for the use of `first`
+
+The following are some general guidelines for the use of the optional `first` parameter to the `translate`, `rotate`, `scale`, and `skew` methods:
+
+* When *constructing* an object from scratch, consider using `first=False` (the default).
+
+* When *modifying* an existing object, consider specifying `first=True`.
+
+**Constructing**.  As an example of constructing an object from scratch and applying transformations to it, consider the following base shape:
+```Python
+p = polygon([(0, 0), (-100, 0), (-80, -55), (-20, -55)], fill='#37abc8', opacity=0.8)
+```
+![first-false-base](https://user-images.githubusercontent.com/650041/151096479-1aaf49d0-782b-4184-ad89-251dfa6f24ca.png)
+
+(A grid was added to the above to clarify the polygon's position.)
+
+For our set of transformations, we first scale the shape by a factor of 0.75:
+```Python
+p = polygon([(0, 0), (-100, 0), (-80, -55), (-20, -55)], fill='#37abc8', opacity=0.8)
+p.scale(0.75)
+```
+![first-false-sc](https://user-images.githubusercontent.com/650041/151096726-1feac757-db39-4c3a-be8d-ebc0dce1020a.png)
+
+Then we rotate the scaled shape by 60°:
+```Python
+p = polygon([(0, 0), (-100, 0), (-80, -55), (-20, -55)], fill='#37abc8', opacity=0.8)
+p.scale(0.75)
+p.rotate(60)
+```
+![first-false-sc-rot](https://user-images.githubusercontent.com/650041/151096839-36689b5f-d84b-4aa9-a8c0-4146980c7e98.png)
+
+Finally, we translate the scaled, rotated shape by (150, 130) units:
+```Python
+p = polygon([(0, 0), (-100, 0), (-80, -55), (-20, -55)], fill='#37abc8', opacity=0.8)
+p.scale(0.75)
+p.rotate(60)
+p.translate((150, 130))
+```
+![first-false-sc-rot-tr](https://user-images.githubusercontent.com/650041/151096924-70206746-0e66-4d09-9648-77335f35126f.png)
+
+The above are all based on the default of `first=False`.  Had we instead specified `first=True` for each transformation, the shape would have wound up in a very different location:
+```Python
+p = polygon([(0, 0), (-100, 0), (-80, -55), (-20, -55)], fill='#37abc8', opacity=0.8)
+p.scale(0.75, first=True)
+p.rotate(60, first=True)
+p.translate((150, 130), first=True)
+```
+![first-true-sc-rot-tr](https://user-images.githubusercontent.com/650041/151097027-d8265bce-9d15-4aab-833e-cdffb5bc88a6.png)
+
+This is because the `first=True` flags cause the transformations to be applied in the reverse of program order: `translate` is applied first, then `rotate` (around the translated origin), and finally `scale`.
+
+**Modifying**.  As an example of modifying an existing object, assume we are given the following shape, which has an arbitrary tranformation applied to it.  (It happens to be `matrix(0.919785 0.978952 -0.865874 0.448312 198.685 220.311)`, but that's not important to this example.)
+
+![first-true-base](https://user-images.githubusercontent.com/650041/151033257-72e28391-7e05-4ef2-8ec6-d46834677d1f.png)
+
+Now suppose we want to rotate that shape counterclockwise by 20° around its center.  `rotate(-20, 'center')` (or, equivalently, `rotate(-20, 'center', first=False)`) does not behave as one might expect:
+
+![first-true-false](https://user-images.githubusercontent.com/650041/151034666-69c6ab47-56f3-4432-9b9b-78375a5d690c.png)
+
+This is because the rotation is being applied in a transformed coordinate system.  Applying the rotation with `rotate(-20, 'center', first=True)` ensures the rotation is applied in the original coordinate system:
+
+![first-true-true](https://user-images.githubusercontent.com/650041/151035759-2ae22815-f162-4dc1-9fb5-8ed50ba9f8ec.png)
+
+All of the previously applied transformations are reapplied *after* the rotation.
+
+
+Replacing the entire transformation
+-----------------------------------
 
 An alternative to the `translate`, `rotate`, `scale`, and `skew` method is the following property, which can be both read and assigned:
 
