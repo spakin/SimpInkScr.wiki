@@ -19,7 +19,6 @@ Functions
 * [`line`](Shape-construction#lines)`((x1, y1), (x2, y2))`
 * [`linear_gradient`](Effects#gradients)`(pt1, pt2, repeat, gradient_units, template)`
 * [`marker`](Effects#markers)`(obj, (x, y), orient, marker_units, view_box)`
-* [`more_text`](Shape-construction#text)`(msg, (x, y))`
 * [`path`](Shape-construction#paths)`([elt, …])`
 * [`path_effect`](Effects#live-path-effects)`(name, key=value, …)`
 * [`polygon`](Shape-construction#polygons)`([(x1, y1), (x2, y2), …, (xn, yn)])`
@@ -44,6 +43,7 @@ Methods
 * [`add`](Object-collections#groups)`(obj)` or [`add`](Object-collections#groups)`([obj, …])`
 * [`add`](Object-collections#layers)`(obj)` or [`add`](Object-collections#layers)`([obj, …])`
 * [`add_stop`](Effects#gradients)`(ofs, color, opacity)`
+* [`add_text`](Shape-construction#text)`(msg, (x, y))`
 * [`animate`](Animation)`(objs, duration, begin_time, key_times, repeat_count, repeat_time, keep, interpolation, path, path_rotate, at_end, attr_filter)`
 * [`append`](Path-operations#combining-paths)`(obj)`
 * [`apply_path_effect`](Effects#live-path-effects)`(lpe)`
@@ -51,16 +51,16 @@ Methods
 * [`get_inkex_object`](Advanced-usage#arbitrary-svg-objects)`()`
 * [`remove`](Other-features#undoing-prior-operations)`()`
 * [`reverse`](Path-operations#combining-paths)`()`
-* [`rotate`](Modifying-existing-objects#applying-shape-transformations)`(angle, anchor, first)`
-* [`scale`](Modifying-existing-objects#applying-shape-transformations)`(factor, anchor, first)`
-* [`skew`](Modifying-existing-objects#applying-shape-transformations)`((sx, sy), anchor, first)`
+* [`rotate`](Modifying-existing-objects#applying-individual-transformations)`(angle, anchor, first)`
+* [`scale`](Modifying-existing-objects#applying-individual-transformations)`(factor, anchor, first)`
+* [`skew`](Modifying-existing-objects#applying-individual-transformations)`((sx, sy), anchor, first)`
 * [`style`](Modifying-existing-objects#altering-a-shape's-style)`(key=value, …)`
 * [`svg`](Other-features#debug-output)`(xmlns, pretty_print)`
 * [`svg_get`](Modifying-existing-objects#svg-level-attribute-modifications)`(attr, as_str)`
 * [`svg_set`](Modifying-existing-objects#svg-level-attribute-modifications)`(attr, val)`
 * [`to_def`](Copying-objects#clones)`()`
 * [`to_path`](Path-operations#converting-shapes-to-paths)`(all_curves)`
-* [`translate`](Modifying-existing-objects#applying-shape-transformations)`((x, y), first)`
+* [`translate`](Modifying-existing-objects#applying-individual-transformations)`((x, y), first)`
 * [`ungroup`](Other-features#undoing-prior-operations)`()` or [`ungroup`](Other-features#undoing-prior-operations)`(obj)` or [`ungroup`](Other-features#undoing-prior-operations)`([obj, …])`
 * [`z_order`](Other-features#stacking-order)`(target, n)`
 
@@ -75,4 +75,4 @@ Properties
 ----------
 
 * [`tag`](Modifying-existing-objects#acquiring-lists-of-shapes) (type `str`)
-* [`transform`](Modifying-existing-objects#applying-shape-transformations) (type [`inkex.Transform`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html#inkex.transforms.Transform))
+* [`transform`](Modifying-existing-objects#replacing-the-entire-transformation) (type [`inkex.Transform`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html#inkex.transforms.Transform))

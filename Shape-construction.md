@@ -148,17 +148,17 @@ text('Simple Inkscape Scripting', (0, height), font_size='36pt')
 ```
 ![text](https://user-images.githubusercontent.com/650041/146659205-04349bed-ac27-4b9f-b403-f86cdcb32f7a.png)
 
-**Function**: `more_text(msg, (x, y))`
+**Method**: `add_text(msg, (x, y))`
 
-Append to a previous piece of text (created with `text` or `more_text`), possibly changing the style.  The starting coordinates `(x, y)` are optional and can be used, e.g., to begin a new line.
+Append to a previous piece of text, possibly changing the style.  The starting coordinates `(x, y)` are optional and can be used, e.g., to begin a new line.
 
 *Example*:
 ```Python
-text('Hello, ', (width/2, height/2), font_size='24pt', text_anchor='middle')
-more_text('Inkscape', font_weight='bold', fill='#800000')
-more_text('!!!')
+t = text('Hello, ', (width/2, height/2), font_size='24pt', text_anchor='middle')
+t.add_text('Inkscape', font_weight='bold', fill='#800000')
+t.add_text('!!!')
 ```
-![more_text](https://user-images.githubusercontent.com/650041/146659204-a868446b-bdbb-4cec-b6a7-2c9feb3c77be.png)
+![add_text](https://user-images.githubusercontent.com/650041/146659204-a868446b-bdbb-4cec-b6a7-2c9feb3c77be.png)
 
 ## Images
 
