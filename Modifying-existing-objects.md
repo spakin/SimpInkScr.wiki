@@ -68,7 +68,7 @@ Dashed lines were added to the above to serve as a visual reference point for th
 
 All such positions are computed using the shape's bounding box.  Note that at the time of this writing, Inkscape does not compute proper bounding boxes for text objects.
 
-`anchor` defaults to `(0, 0)`.
+`anchor` defaults to `"center"`.
 
 All four transformation methods take an optional `first` parameter that, if `True`, causes the transformation to be applied *before* all existing transformations.  In the default, `False`, case, the transformation is applied *after* all existing transformations.  See the [[advice|Modifying existing objects#Advice for the use of first]] below on when to use `first=True` and when to use `first=False`.
 
@@ -84,13 +84,13 @@ red.translate((50, 30))
 
 The `rotate` method rotates the shape clockwise by a given number of degrees.
 
-*Example* (rotation around the origin):
+*Example* (rotation around the object's center):
 ```Python
 blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 red.rotate(30)
 ```
-![xform-rot-o](https://user-images.githubusercontent.com/650041/149634692-f5c1f89a-cdd1-4208-afad-4f11d39d17db.png)
+![xform-rot-c](https://user-images.githubusercontent.com/650041/151690226-ea7cc678-fec6-407e-af95-c53eda885672.png)
 
 *Example* (rotation around an arbitrary point):
 ```Python
@@ -118,7 +118,7 @@ blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 red.scale(1.5)
 ```
-![xform-scale-unif](https://user-images.githubusercontent.com/650041/149635174-eb97816d-c8d4-460b-be68-c9d4a357a77d.png)
+![xform-scale-unif](https://user-images.githubusercontent.com/650041/151690314-f604b486-5d8e-4f2a-882a-aa90ee4eda2e.png)
 
 *Example* (nonuniform scaling):
 ```Python
@@ -126,7 +126,7 @@ blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 red.scale((0.75, 1.5))
 ```
-![xform-scale-xy](https://user-images.githubusercontent.com/650041/149635226-e46f5b36-bbbd-411c-8ce1-fdd09240d47e.png)
+![xform-scale-xy](https://user-images.githubusercontent.com/650041/151690321-3a068639-c1fc-4b37-ad64-2e5d65d73a6d.png)
 
 *Example* (uniform scaling relative to the shape's upper-right corner):
 ```Python
@@ -144,7 +144,7 @@ blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 red.skew((10, 0))
 ```
-![xform-skew-x](https://user-images.githubusercontent.com/650041/149635344-64029612-cb3d-4584-9f35-e58754e06d67.png)
+![xform-skew-x](https://user-images.githubusercontent.com/650041/151690433-3f0c026f-4bb4-4f2e-be1e-47e5e4eaa353.png)
 
 *Example* (skew *y* only):
 ```Python
@@ -152,7 +152,7 @@ blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 red.skew((0, 10))
 ```
-![xform-skew-y](https://user-images.githubusercontent.com/650041/149635380-a1ae880f-b231-4c13-a5d8-51ef62a173a6.png)
+![xform-skew-y](https://user-images.githubusercontent.com/650041/151690434-eac7e186-b24f-446d-a974-2834b03d1947.png)
 
 *Example* (skew *y* only, with the skewing anchored at the shape's lower-right corner):
 ```Python
