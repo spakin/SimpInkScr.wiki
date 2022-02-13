@@ -10,7 +10,7 @@ Draw a circle with center `(cx, cy)` and radius `radius`.
 ```Python
 circle((width/2, height/2), 50)
 ```
-![circle](https://user-images.githubusercontent.com/650041/146658773-9d514a3f-ce72-4b6a-b21e-0502d7e4c4e2.png)
+![circle](https://user-images.githubusercontent.com/650041/153736210-26fca7b7-1cb1-41aa-82b2-47e25c15ac77.png)
 
 **Function**: `ellipse((cx. cy), (rx, ry))`
 
@@ -20,7 +20,7 @@ Draw an ellipse with center `(cx, cy)` and radii `rx` and `ry`.
 ```Python
 ellipse((width/2, height/2), (75, 50))
 ```
-![ellipse](https://user-images.githubusercontent.com/650041/146658776-3b85aaaa-bca8-4620-b192-98f6a0a3278e.png)
+![ellipse](https://user-images.githubusercontent.com/650041/153736216-3d694994-903b-4c43-912d-d522823faf22.png)
 
 ## Rectangles
 
@@ -32,7 +32,7 @@ Draw a rectangle from `(x1, y1)` to `(x2, y2)`.  If `round` is provided, produce
 ```Python
 rect((width/2 - 50, height/2 - 30), (width/2 + 50, height/2 + 30))
 ```
-![rect](https://user-images.githubusercontent.com/650041/146658867-00b9f386-efec-43c2-b923-e788808941cd.png)
+![rect](https://user-images.githubusercontent.com/650041/153736246-a915a831-7632-4da6-9354-57d0e9758533.png)
 
 ## Lines
 
@@ -44,7 +44,7 @@ Draw a line from `(x1, y1)` to `(x2, y2)`.
 ```Python
 line((width, 0), (0, height))
 ```
-![line](https://user-images.githubusercontent.com/650041/146658847-47606e04-92fb-4812-b1e0-0fb9f4f5c52e.png)
+![line](https://user-images.githubusercontent.com/650041/153736233-659ba4eb-b630-44f0-b5b3-a772f144c09c.png)
 
 **Function**: `polyline([(x1, y1), (x2, y2), …, (xn, yn)])`
 
@@ -54,7 +54,7 @@ Draw a polyline (open polygon) from the given coordinates.
 ```Python
 polyline([(0, 300), (150, 0), (300, 300), (150, 200)])
 ```
-![polyline](https://user-images.githubusercontent.com/650041/146658781-d0baa015-3a6f-4635-927b-1b70b0143a8d.png)
+![polyline](https://user-images.githubusercontent.com/650041/153736244-ddf30f83-27af-477d-934a-3d5c0fc86467.png)
 
 ## Polygons
 
@@ -66,7 +66,7 @@ Draw an arbitrary polygon from the given coordinates.
 ```Python
 polygon([(0, 300), (150, 0), (300, 300), (150, 200)])
 ```
-![polygon](https://user-images.githubusercontent.com/650041/146658780-9064f237-2448-4950-8bcb-6e3c9b379fad.png)
+![polygon](https://user-images.githubusercontent.com/650041/153736243-3224f80e-523b-401d-a4a7-deb80fceb417.png)
 
 **Function**: `regular_polygon(sides, (cx, cy), radius, angle, round, random)`
 
@@ -76,7 +76,7 @@ Draw a `sides`-sided regular polygon centered at `(cx, cy)` with radius `radius`
 ```Python
 regular_polygon(5, (100, 100), 80)
 ```
-![regular_polygon](https://user-images.githubusercontent.com/650041/146658783-c9c11780-c172-41a0-93fb-fade691c896c.png)
+![regular_polygon](https://user-images.githubusercontent.com/650041/153736247-38cfc516-8021-494f-8447-2123a4cf47ea.png)
 
 **Function**: `star(sides, (cx, cy), (rt, rb), (angt, angb), round, random)`
 
@@ -86,7 +86,7 @@ Draw a `sides`-sided star centered at `(cx, cy)` with tip radius `rt` and base r
 ```Python
 star(5, (100, 100), (80, 30))
 ```
-![star](https://user-images.githubusercontent.com/650041/146658785-d4c15673-7970-4344-8fff-941a1905b0df.png)
+![star](https://user-images.githubusercontent.com/650041/153736252-4a7b7437-be38-45b1-8ae5-64975f22eb22.png)
 
 ## Arcs
 
@@ -98,7 +98,7 @@ Draw an arc as a segment of an ellipse with center `(cx, cy)` and radii `rx` and
 ```Python
 arc((width/2, height/2), 100, (pi/5, 9*pi/5), 'slice', fill='yellow', stroke_width=2)
 ```
-![arc](https://user-images.githubusercontent.com/650041/146658772-e874b147-6657-41d0-af8a-e2f66708dc84.png)
+![arc](https://user-images.githubusercontent.com/650041/153736207-5db99e92-5cdd-4e25-863a-b69e855e2bf7.png)
 
 ## Paths
 
@@ -120,7 +120,7 @@ path([Move(226, 34),
       Curve(32, 185, 45, -9, 226, 34),
       ZoneClose()])
 ```
-![path](https://user-images.githubusercontent.com/650041/146658928-ba13f43b-40d1-4dac-949d-ab15c320148a.png)
+![path](https://user-images.githubusercontent.com/650041/153736239-1a788cdf-31c7-4a07-a32a-932a5204f4d5.png)
 
 ## Connectors
 
@@ -134,7 +134,7 @@ r = rect((50, 50), (100, 100))
 c = circle((200, 200), 25)
 connector(r, c, ctype='orthogonal', curve=15)
 ```
-![connector](https://user-images.githubusercontent.com/650041/146658775-1a148c3e-e952-4d93-94d6-622776a6b023.png)
+![connector](https://user-images.githubusercontent.com/650041/153736214-c833eb31-82bd-48c6-9d78-674fc7729962.png)
 
 ## Text
 
@@ -146,7 +146,7 @@ Draw a piece of text starting at coordinates `(x, y)`.  The text can be aligned 
 ```Python
 text('Simple Inkscape Scripting', (0, height), font_size='36pt')
 ```
-![text](https://user-images.githubusercontent.com/650041/146659205-04349bed-ac27-4b9f-b403-f86cdcb32f7a.png)
+![text](https://user-images.githubusercontent.com/650041/153736258-70c4fd44-f851-4f2e-b81c-06004657a0f4.png)
 
 **Method**: `add_text(msg, (x, y))`
 
@@ -158,7 +158,7 @@ t = text('Hello, ', (width/2, height/2), font_size='24pt', text_anchor='middle')
 t.add_text('Inkscape', font_weight='bold', fill='#800000')
 t.add_text('!!!')
 ```
-![add_text](https://user-images.githubusercontent.com/650041/146659204-a868446b-bdbb-4cec-b6a7-2c9feb3c77be.png)
+![add_text](https://user-images.githubusercontent.com/650041/153736238-4e89198f-daa9-40f3-a95b-271edf575569.png)
 
 ## Images
 
@@ -170,4 +170,4 @@ Include an image.  `fname` is the name of the file to include.  A variety of ima
 ```Python
 image('https://media.inkscape.org/static/images/inkscape-logo.png', (0, 0), embed=False)
 ```
-![image](https://user-images.githubusercontent.com/650041/146658777-b33b9df5-a150-44a7-b26c-fc52bb04a914.png)
+![image](https://user-images.githubusercontent.com/650041/153736230-55444704-acde-4b7e-9c16-7a94d6ff993f.png)

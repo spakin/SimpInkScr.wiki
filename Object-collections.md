@@ -27,7 +27,7 @@ for i in range(8):
     else:
         odds.add(p)
 ```
-![group](https://user-images.githubusercontent.com/650041/146659432-15e9c3aa-b179-418c-be65-e2e5fc75b440.png)
+![group](https://user-images.githubusercontent.com/650041/153736228-0df8b3ef-a690-462b-b2b6-0d016967045b.png)
 
 The preceding code draws regular polygons of an increasing number of sides.  All polygons with an even number of sides are grouped together, and all polygons with an odd number of sides are grouped together.
 
@@ -51,6 +51,6 @@ l2 = layer('My new layer')
 c2 = circle((width/2, height/4), 100, fill='blue')
 l2.add(c2)
 ```
-![layer](https://user-images.githubusercontent.com/650041/146659433-7bfbba88-70f7-4ff3-b9e1-c16d77929542.png)
+![layer](https://user-images.githubusercontent.com/650041/153736232-283b195b-df25-47b2-86c2-ab6c756b4900.png)
 
 The preceding code draws a red circle on the default layer then creates a new layer called "My new layer" and adds a blue circle to it.

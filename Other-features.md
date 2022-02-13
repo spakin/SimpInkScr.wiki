@@ -50,7 +50,7 @@ for i in range(0, n_ticks):
              font_family='DejaVu Sans, Calibri, sans-serif',
              font_height=font_size, text_anchor='middle')
 ```
-![ruler](https://user-images.githubusercontent.com/650041/146691313-b34c4516-dfe2-4aeb-9d9d-6856eb0c141d.png)
+![ruler](https://user-images.githubusercontent.com/650041/153736248-f66e246d-caf5-4f47-b334-030fb4335c6b.png)
 
 GitHub may have resized the image shown above.  Run the code in Inkscape to view it at its unscaled size.  Right-clicking on the image and selecting *Open image in new tab* may also work.
 
@@ -154,7 +154,7 @@ scribble = polyline(pts, stroke='#008000', stroke_width=2)
 bb = scribble.bounding_box()
 rect(bb.minimum, bb.maximum, stroke='#ff4040', stroke_width=4)
 ```
-![bounding_box](https://user-images.githubusercontent.com/650041/146660134-41be913d-3cad-404d-b96c-e80f7e1e1d45.png)
+![bounding_box](https://user-images.githubusercontent.com/650041/153736209-93c46c25-2683-4402-8e9e-acfb41c0d8d2.png)
 
 The preceding code draws a random polyline with 100 segments in green.  It then computes the polyline's bounding box and renders it as a red rectangle.
 
@@ -173,7 +173,7 @@ house = rect((32, 64), (96, 112), fill='#ff0000', stroke_width=2)
 roof = polygon([(16, 64), (64, 16), (112, 64)], fill='#008000', stroke_width=2)
 hyperlink([house, roof], 'https://www.pakin.org/', title='My home page')
 ```
-[![hyperlink](https://user-images.githubusercontent.com/650041/146669090-7f31d293-e50d-4f52-b478-e89af761d9b6.png)](https://www.pakin.org/)
+[![hyperlink](https://user-images.githubusercontent.com/650041/153736229-2ed70fca-fb31-44bc-9a3a-bc3d1759bafd.png)](https://www.pakin.org/)
 
 The preceding example creates a hyperlink that wraps a picture of a house.
 
@@ -206,7 +206,7 @@ for c in ['beige', 'maroon', 'mediumslateblue', 'mediumseagreen', 'tan']:
     boxes.append(rect(ul, ul + (100, 60), fill=c, opacity=0.9))
     ul += (10, 10)
 ```
-![z-order-orig](https://user-images.githubusercontent.com/650041/149678998-04ebaf86-5871-4625-ba93-b6f50c5a671a.png)
+![z-order-orig](https://user-images.githubusercontent.com/650041/153736289-67eec500-5bbe-48f0-abd2-f629b37b2c0d.png)
 
 By invoking the `z_order` method we can hoist the bottom rectangle to the top:
 
@@ -219,7 +219,7 @@ for c in ['beige', 'maroon', 'mediumslateblue', 'mediumseagreen', 'tan']:
     ul += (10, 10)
 boxes[0].z_order('top')
 ```
-![z-order-0-top](https://user-images.githubusercontent.com/650041/149679030-940f99fb-aa54-4995-a4f9-19550d50c733.png)
+![z-order-0-top](https://user-images.githubusercontent.com/650041/153736282-ec295519-44fa-47e5-97db-b576464582ca.png)
 
 We can lower the top rectangle to the bottom:
 
@@ -232,7 +232,7 @@ for c in ['beige', 'maroon', 'mediumslateblue', 'mediumseagreen', 'tan']:
     ul += (10, 10)
 boxes[-1].z_order('bottom')
 ```
-![z-order-4-bottom](https://user-images.githubusercontent.com/650041/149679082-388d636c-6900-4dd2-9214-68d18fabdf70.png)
+![z-order-4-bottom](https://user-images.githubusercontent.com/650041/153736288-4baaace0-d558-4d91-8067-87aab1864660.png)
 
 We can raise the medium slate blue rectangle by one position:
 
@@ -245,7 +245,7 @@ for c in ['beige', 'maroon', 'mediumslateblue', 'mediumseagreen', 'tan']:
     ul += (10, 10)
 boxes[2].z_order('raise')
 ```
-![z-order-2-raise](https://user-images.githubusercontent.com/650041/149679124-9fd43a67-3adc-485f-8550-42da450c40ff.png)
+![z-order-2-raise](https://user-images.githubusercontent.com/650041/153736286-0234df9e-bf30-4dc2-b082-732f92ee44bc.png)
 
 We can lower the medium sea green rectangle by two positions:
 
@@ -258,7 +258,7 @@ for c in ['beige', 'maroon', 'mediumslateblue', 'mediumseagreen', 'tan']:
     ul += (10, 10)
 boxes[3].z_order('lower', 2)
 ```
-![z-order-3-lower-2](https://user-images.githubusercontent.com/650041/149679190-eb5d8820-e794-4ab9-811f-4be0ca1285af.png)
+![z-order-3-lower-2](https://user-images.githubusercontent.com/650041/153736287-f823057a-94f5-40bf-a571-5bf87c70ca16.png)
 
 We can put the maroon rectangle in position 3 so that three other rectangles are beneath it:
 
@@ -271,7 +271,7 @@ for c in ['beige', 'maroon', 'mediumslateblue', 'mediumseagreen', 'tan']:
     ul += (10, 10)
 boxes[1].z_order('to', 3)
 ```
-![z-order-1-to-3](https://user-images.githubusercontent.com/650041/149679281-3707ff98-091d-40b7-b00c-afb5d1c30469.png)
+![z-order-1-to-3](https://user-images.githubusercontent.com/650041/153736284-a62b3d43-94a0-4af1-9aa5-20d5e02d9eeb.png)
 
 Undoing prior operations
 ========================

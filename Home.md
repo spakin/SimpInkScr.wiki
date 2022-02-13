@@ -48,6 +48,6 @@ for y in range(30, int(height) - 30, 60):
 
 The result looks like the following:
 
-![smileys](https://user-images.githubusercontent.com/650041/146130712-5db2b5af-7a4a-4799-95aa-328c1d369f31.png)
+![smileys](https://user-images.githubusercontent.com/650041/153736251-3760ab4c-d71f-4168-8506-817d0f0467f0.png)
 
 As you can imagine, drawing such repetitive images by hand would be extremely tedious.

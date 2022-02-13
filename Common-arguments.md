@@ -13,7 +13,7 @@ text('Transform', (width/2, height/2),
      text_anchor='middle',
      fill='#003380')
 ```
-![xform-text](https://user-images.githubusercontent.com/650041/149635834-0b42870e-a8df-487c-a96c-64957a8e7fd3.png)
+![xform-text](https://user-images.githubusercontent.com/650041/153736279-d6b5ef17-37fd-4ee3-a24d-f5a4784f062a.png)
 
 *Example* (rotated then translated):
 ```Python
@@ -26,7 +26,7 @@ text('Transform', (width/2, height/2),
      text_anchor='middle',
      fill='#003380')
 ```
-![xform-text-xl-rot](https://user-images.githubusercontent.com/650041/149635835-695f2600-df47-4d06-b745-a4c23c0f6e3c.png)
+![xform-text-xl-rot](https://user-images.githubusercontent.com/650041/153736280-9dcffcde-5640-4e3c-831b-89a3c95f924d.png)
 
 *Example* (same as above but using an `inkex.Transform` instead of a string):
 ```Python
@@ -55,7 +55,7 @@ r2 = rect((200, 400), (250, 450), fill='#fff6d5')
 connector(r1, r2, ctype='orthogonal', curve=100)
 circle((225, 225), 25, fill='red', conn_avoid=True)
 ```
-![conn_avoid](https://user-images.githubusercontent.com/650041/146659297-7b059515-9294-4d53-9a5c-1a0e6768389a.png)
+![conn_avoid](https://user-images.githubusercontent.com/650041/153736213-a8dae052-a6b7-4bd0-99a5-a8424a94ebe4.png)
 
 Clipping paths
 ==============
@@ -75,7 +75,7 @@ c = circle((200, 200), 225)
 cp = clip_path(c)
 rect((0, 0), (400, 400), clip_path=cp, stroke_width=20, fill='#ffcc00')
 ```
-![clip_path](https://user-images.githubusercontent.com/650041/146659328-515f674b-1e80-4cfa-9750-2e02ed59adf2.png)
+![clip_path](https://user-images.githubusercontent.com/650041/153736211-bb7e5cb2-b0b7-4e0d-abc4-48c3b8c93c08.png)
 
 The preceding example clips a rectangle to a circular clipping path.  The first line defines a circle, `c`.  The second line converts `c` to a clipping path, `cp`.  The third line draws a rectangle, specifying `cp` as its clipping path.  As a result, only the parts of the rectangle that lie within `c` are visible.
 
@@ -95,6 +95,6 @@ polyline([(64,128), (320,64), (384,128), (640, 64)],
          stroke_linejoin='round',
          stroke_dasharray=[32, 32, 64, 32])
 ```
-![style-args](https://user-images.githubusercontent.com/650041/148668879-86a6cd05-bd34-43a2-9a69-e054b52f40fa.png)
+![style-args](https://user-images.githubusercontent.com/650041/153736254-6c0a1c24-5ef1-4c3f-9588-df54deb7954e.png)
 
 Simple Inkscape Scripting is smart about converting Python data types to strings, which are the required type for SVG attributes.  For example, in the preceding code, the integer `32` is converted automatically to the SVG string `"32"`, and the list `[32, 32, 64, 32]` is converted automatically to the SVG string `"32 32 64 32"`.

@@ -13,7 +13,7 @@ The following method on all [[shape objects|Shape construction]] is the Simple I
 ```Python
 circle((100, 100), 25, stroke='brown', stroke_width=5)
 ```
-![to-path](https://user-images.githubusercontent.com/650041/148496860-0195d0d9-c68a-4136-bbe1-5b922b87985c.png)
+![to-path](https://user-images.githubusercontent.com/650041/153736260-93793ba8-d722-43e2-8a55-e101807e91e9.png)
 
 The above is an ordinary circle.  The generated SVG code represents it with a `<circle>`:
 ```SVG
@@ -67,7 +67,7 @@ c1 = circle((50, 50), 50, fill='#005500', fill_rule='evenodd').to_path()
 c2 = circle((100, 50), 50).to_path()
 c1.append(c2)
 ```
-![path-append-1](https://user-images.githubusercontent.com/650041/149651177-cdc1f585-ec12-4cd7-ac20-e2f4b8aa54f6.png)
+![path-append-1](https://user-images.githubusercontent.com/650041/153736240-156f3cd3-16a9-4b26-bc41-7cac5a482c10.png)
 
 An alternative to using the even-odd fill rule is to draw outer paths in one direction (e.g., clockwise) and inner paths (holes) in the opposite direction (e.g., counterclockwise).  If a path was drawn the wrong direction it can be reversed with
 
@@ -82,4 +82,4 @@ hole1 = rect((25, 25), (75, 75)).to_path()
 hole2 = rect((125, 25), (175, 75)).to_path()
 box.append([hole1.reverse(), hole2.reverse()])
 ```
-![path-append-2](https://user-images.githubusercontent.com/650041/149648684-ca9c47fe-10ae-44d7-9064-fc6fec1b1299.png)
+![path-append-2](https://user-images.githubusercontent.com/650041/153736241-93324b39-9f63-48a9-82ee-15958041cf2e.png)

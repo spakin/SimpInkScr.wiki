@@ -54,7 +54,7 @@ We demonstrate usage of these methods using the following base shapes:
 blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 ```
-![xform-base](https://user-images.githubusercontent.com/650041/149634565-e6c28d6c-646b-475f-9606-48bcb85c140b.png)
+![xform-base](https://user-images.githubusercontent.com/650041/153736264-f533c4a9-445f-4909-9df4-cc0ac2a9693a.png)
 
 Dashed lines were added to the above to serve as a visual reference point for the transformations.
 
@@ -80,7 +80,7 @@ blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 red.translate((50, 30))
 ```
-![xform-xlate](https://user-images.githubusercontent.com/650041/149634644-118a9773-7556-480a-ae57-7344c06fcdc5.png)
+![xform-xlate](https://user-images.githubusercontent.com/650041/153736281-f6523dea-ed5b-42d9-89f2-385ac66c0899.png)
 
 The `rotate` method rotates the shape clockwise by a given number of degrees.
 
@@ -90,7 +90,7 @@ blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 red.rotate(30)
 ```
-![xform-rot-c](https://user-images.githubusercontent.com/650041/151690226-ea7cc678-fec6-407e-af95-c53eda885672.png)
+![xform-rot-c](https://user-images.githubusercontent.com/650041/153736265-b473e19d-658d-4eed-add1-cbb99703f8f2.png)
 
 *Example* (rotation around an arbitrary point):
 ```Python
@@ -98,7 +98,7 @@ blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 red.rotate(30, (85, 25))
 ```
-![xform-rot-pt](https://user-images.githubusercontent.com/650041/149634820-3c1751dd-105f-4f74-9f4c-d6ef7dfdf654.png)
+![xform-rot-pt](https://user-images.githubusercontent.com/650041/153736269-26a76c06-7f46-45de-bba2-62c6aeb90f86.png)
 
 A dot was added to the above to label the center of rotation.
 
@@ -108,7 +108,7 @@ blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 red.rotate(30, 'll')
 ```
-![xform-rot-ll](https://user-images.githubusercontent.com/650041/149634984-36683b2b-213c-494a-84c8-36cecd06b873.png)
+![xform-rot-ll](https://user-images.githubusercontent.com/650041/153736266-140c078c-5d8f-4604-958a-921ff0f6ad70.png)
 
 The `scale` method multiplies the shape's size by a given factor, `factor`.  If `factor` is a 2-tuple, it scales horizontally and vertically by different factors.
 
@@ -118,7 +118,7 @@ blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 red.scale(1.5)
 ```
-![xform-scale-unif](https://user-images.githubusercontent.com/650041/151690314-f604b486-5d8e-4f2a-882a-aa90ee4eda2e.png)
+![xform-scale-unif](https://user-images.githubusercontent.com/650041/153736270-b2e5f7d0-953c-448a-b343-a201a4866cb4.png)
 
 *Example* (nonuniform scaling):
 ```Python
@@ -126,7 +126,7 @@ blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 red.scale((0.75, 1.5))
 ```
-![xform-scale-xy](https://user-images.githubusercontent.com/650041/151690321-3a068639-c1fc-4b37-ad64-2e5d65d73a6d.png)
+![xform-scale-xy](https://user-images.githubusercontent.com/650041/153736272-158f4b44-ed43-4872-8bb0-73071352cc24.png)
 
 *Example* (uniform scaling relative to the shape's upper-right corner):
 ```Python
@@ -134,7 +134,7 @@ blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 red.scale(1.5, 'ur')
 ```
-![xform-scale-unif-ur](https://user-images.githubusercontent.com/650041/149847445-1aa4a3ac-07c1-4abe-972a-1cef71a7a34f.png)
+![xform-scale-unif-ur](https://user-images.githubusercontent.com/650041/153736271-2bdf3fb3-1226-443a-b02f-5f14c2e0f828.png)
 
 The `skew` method skews the shape by a given number of degrees along the *x* axis and a given number of degrees along the *y* axis.
 
@@ -144,7 +144,7 @@ blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 red.skew((10, 0))
 ```
-![xform-skew-x](https://user-images.githubusercontent.com/650041/151690433-3f0c026f-4bb4-4f2e-be1e-47e5e4eaa353.png)
+![xform-skew-x](https://user-images.githubusercontent.com/650041/153736273-0e73c50b-411a-40c5-81a0-659e7775b123.png)
 
 *Example* (skew *y* only):
 ```Python
@@ -152,7 +152,7 @@ blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 red.skew((0, 10))
 ```
-![xform-skew-y](https://user-images.githubusercontent.com/650041/151690434-eac7e186-b24f-446d-a974-2834b03d1947.png)
+![xform-skew-y](https://user-images.githubusercontent.com/650041/153736274-fae09ff5-9819-4c3a-bda2-6eed9f951a7b.png)
 
 *Example* (skew *y* only, with the skewing anchored at the shape's lower-right corner):
 ```Python
@@ -160,7 +160,7 @@ blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 red.skew((0, 10), 'lr')
 ```
-![xform-skew-y-lr](https://user-images.githubusercontent.com/650041/149849219-febadf7f-0aa6-44ec-be8e-3cc0f102197f.png)
+![xform-skew-y-lr](https://user-images.githubusercontent.com/650041/153736277-0630172e-dcb6-4b9f-be6d-22c04f58b679.png)
 
 ### Advice for the use of `first`
 
@@ -174,7 +174,7 @@ The following are some general guidelines for the use of the optional `first` pa
 ```Python
 p = polygon([(0, 0), (-100, 0), (-80, -55), (-20, -55)], fill='#37abc8', opacity=0.8)
 ```
-![first-false-base](https://user-images.githubusercontent.com/650041/151096479-1aaf49d0-782b-4184-ad89-251dfa6f24ca.png)
+![first-false-base](https://user-images.githubusercontent.com/650041/153736219-ca885df8-6bb1-4591-ac6f-fb573581ea1e.png)
 
 (A grid was added to the above to clarify the polygon's position.)
 
@@ -183,7 +183,7 @@ For our set of transformations, we first scale the shape by a factor of 0.75:
 p = polygon([(0, 0), (-100, 0), (-80, -55), (-20, -55)], fill='#37abc8', opacity=0.8)
 p.scale(0.75)
 ```
-![first-false-sc](https://user-images.githubusercontent.com/650041/151096726-1feac757-db39-4c3a-be8d-ebc0dce1020a.png)
+![first-false-sc](https://user-images.githubusercontent.com/650041/153736220-26269717-5362-4d28-9577-0bad699852b3.png)
 
 Then we rotate the scaled shape by 60°:
 ```Python
@@ -191,7 +191,7 @@ p = polygon([(0, 0), (-100, 0), (-80, -55), (-20, -55)], fill='#37abc8', opacity
 p.scale(0.75)
 p.rotate(60)
 ```
-![first-false-sc-rot](https://user-images.githubusercontent.com/650041/151096839-36689b5f-d84b-4aa9-a8c0-4146980c7e98.png)
+![first-false-sc-rot](https://user-images.githubusercontent.com/650041/153736221-98c9b4b0-d621-4a69-8908-56385e937484.png)
 
 Finally, we translate the scaled, rotated shape by (150, 130) units:
 ```Python
@@ -200,7 +200,7 @@ p.scale(0.75)
 p.rotate(60)
 p.translate((150, 130))
 ```
-![first-false-sc-rot-tr](https://user-images.githubusercontent.com/650041/151096924-70206746-0e66-4d09-9648-77335f35126f.png)
+![first-false-sc-rot-tr](https://user-images.githubusercontent.com/650041/153736222-b3801f47-359c-414f-a900-f9cb6a00c337.png)
 
 The above are all based on the default of `first=False`.  Had we instead specified `first=True` for each transformation, the shape would have wound up in a very different location:
 ```Python
@@ -209,21 +209,21 @@ p.scale(0.75, first=True)
 p.rotate(60, first=True)
 p.translate((150, 130), first=True)
 ```
-![first-true-sc-rot-tr](https://user-images.githubusercontent.com/650041/151097027-d8265bce-9d15-4aab-833e-cdffb5bc88a6.png)
+![first-true-sc-rot-tr](https://user-images.githubusercontent.com/650041/153736225-1b9d6bdf-bab4-4b34-9701-e1be6de4e33f.png)
 
 This is because the `first=True` flags cause the transformations to be applied in the reverse of program order: `translate` is applied first, then `rotate` (around the translated origin), and finally `scale`.
 
 **Modifying**.  As an example of modifying an existing object, assume we are given the following shape, which has an arbitrary tranformation applied to it.  (It happens to be `matrix(0.919785 0.978952 -0.865874 0.448312 198.685 220.311)`, but that's not important to this example.)
 
-![first-true-base](https://user-images.githubusercontent.com/650041/151033257-72e28391-7e05-4ef2-8ec6-d46834677d1f.png)
+![first-true-base](https://user-images.githubusercontent.com/650041/153736223-7e07f1e3-4956-40c0-85b1-35204d6f4e14.png)
 
 Now suppose we want to rotate that shape counterclockwise by 20° around its center.  `rotate(-20, 'center')` (or, equivalently, `rotate(-20, 'center', first=False)`) does not behave as one might expect:
 
-![first-true-false](https://user-images.githubusercontent.com/650041/151034666-69c6ab47-56f3-4432-9b9b-78375a5d690c.png)
+![first-true-false](https://user-images.githubusercontent.com/650041/153736224-40053e1e-3db4-42aa-b885-4b2864d397a2.png)
 
 This is because the rotation is being applied in a transformed coordinate system.  Applying the rotation with `rotate(-20, 'center', first=True)` ensures the rotation is applied in the original coordinate system:
 
-![first-true-true](https://user-images.githubusercontent.com/650041/151035759-2ae22815-f162-4dc1-9fb5-8ed50ba9f8ec.png)
+![first-true-true](https://user-images.githubusercontent.com/650041/153736226-14ab8b29-aef7-4381-8307-6be879ab12ce.png)
 
 All of the previously applied transformations are reapplied *after* the rotation.
 
@@ -242,7 +242,7 @@ For convenience, a string assigned to `transform` will be converted automaticall
 rect((-200, -200), (200, 200), fill='#d7f4ee',
      transform='translate(%g, %g) rotate(30)' % (width/2, height/2))
 ```
-![transform-property](https://user-images.githubusercontent.com/650041/146659262-f4add0f1-5c4c-44d2-a45c-9cde43cfac3e.png)
+![transform-property](https://user-images.githubusercontent.com/650041/153736263-f51d4510-eb04-483f-b9a1-6083e9b89be5.png)
 
 *Example* (assigning a string to the `transform` property):
 ```Python
@@ -283,7 +283,7 @@ The following examples present equivalent means of applying a style to a shape o
 polygon([(16, 16), (16, 112), (64, 80), (112, 112), (112, 16), (64, 48)],
         fill='#c8377a', stroke_width=3)
 ```
-![style-method](https://user-images.githubusercontent.com/650041/148693372-797246cc-de4c-4d65-8252-7c67c7c7e557.png)
+![style-method](https://user-images.githubusercontent.com/650041/153736256-8e5a1fa8-1f63-4d48-8b0b-3f82cb4f93a7.png)
 
 *Example* (specifying the complete style after creating the object):
 ```Python
@@ -314,7 +314,7 @@ path([Move(224, 112),
       ZoneClose()],
      **a.style())
 ```
-![style-copy](https://user-images.githubusercontent.com/650041/148694339-0f687d9d-0d1d-4d83-8247-344fc9c9d048.png)
+![style-copy](https://user-images.githubusercontent.com/650041/153736255-0981b238-c3ba-4d2e-b08d-839a0f765201.png)
 
 Because the `style` method returns a `dict`, it is easy to alter the style before applying it:
 
@@ -335,7 +335,7 @@ path([Move(224, 112),
       ZoneClose()],
      **sty)
 ```
-![style-modify](https://user-images.githubusercontent.com/650041/148694459-34165384-d0bb-465d-80fd-65fa8a1719e6.png)
+![style-modify](https://user-images.githubusercontent.com/650041/153736257-0174cef8-411c-4679-b1f0-94e4662c8b02.png)
 
 SVG-level attribute modifications
 =================================
