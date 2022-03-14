@@ -184,11 +184,11 @@ Inkscape lets users include guide lines in a document.  Guides facilitate precis
 
 **Variable**: `guides` (type `list`)
 
-`guides` is a list of all guides in the document.  Guides can be added to or removed from the document—or even altered in place—by modifying `guides`.  Each element of `guides` is an object produced by the following function:
+`guides` is a list of all guides in the document.  It is pre-populated with all guides present in the document at the time the invoking script was run.  Guides can be added to or removed from the document—or even altered in place—by assigning to `guides`.  Each element of `guides` is an object produced by the following function:
 
 **Function**: `guide((x, y), angle, color)`
 
-Create a new guide at position `(x, y)` and oriented `angle` degrees clockwise.  If the optional `color` argument is provided, the guide is colored with the corresponding color instead of with Inkscape's default guide color.  Guides are not automatically added to the document; they must be added explicitly by appending them to the `guides` list, mentioned above.
+`guide` creates a new guide at position `(x, y)` and oriented `angle` degrees clockwise.  If the optional `color` argument is provided, the guide is colored with the corresponding color instead of with Inkscape's default guide color.  Guides are not automatically added to the document; they must be added explicitly by appending them to the `guides` list.
 
 *Example*:
 ```Python
