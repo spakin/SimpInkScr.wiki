@@ -180,7 +180,7 @@ The preceding example creates a hyperlink that wraps a picture of a house.
 Guides
 ======
 
-Inkscape lets users include guide lines in a document.  Guides facilitate precise alignment of objects by enabling points on objects to snap to guide lines.
+Inkscape lets users include guide lines in a document.  Guides facilitate precise alignment of objects by enabling points on objects to snap to guide lines.  Simple Inkscape Scripting provides the following features for adding, removing, and modifying guides:
 
 **Variable**: `guides` (type `list`)
 
