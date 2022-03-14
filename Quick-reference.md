@@ -12,6 +12,7 @@ Functions
 * [`ellipse`](Shape-construction#circles-and-ellipses)`((cx. cy), (rx, ry))`
 * [`filter_effect`](Effects#filters)`(name, pt1, pt2, filter_units, primitive_units)`
 * [`group`](Object-collections#groups)`([obj, …])`
+* [`guide`](Other-features#guides)`((x, y), angle, color)`
 * [`hyperlink`](Other-features#hyperlinks)`(objs, href, title, target, mime_type)`
 * [`image`](Shape-construction#images)`(fname, (x, y), embed)`
 * [`inkex_object`](Advanced-usage#arbitrary-svg-objects)`(iobj)`
@@ -67,6 +68,7 @@ Methods
 Variables
 ---------
 
+* [`guides`](Other-features#guides) (type `list`)
 * [`height`](Other-features#document-dimensions) (type `float`)
 * [`svg_root`](Advanced-usage#direct-svg-access) (type [`inkex.SvgDocumentElement`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.elements._svg.html))
 * [`width`](Other-features#document-dimensions) (type `float`)
@@ -74,5 +76,8 @@ Variables
 Properties
 ----------
 
+* [`angle`](Other-features#guides) (type `float`)
+* [`color`](Other-features#guides) (type `str`)
+* [`position`](Other-features#guides) (type `tuple`)
 * [`tag`](Modifying-existing-objects#acquiring-lists-of-shapes) (type `str`)
 * [`transform`](Modifying-existing-objects#replacing-the-entire-transformation) (type [`inkex.Transform`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html#inkex.transforms.Transform))

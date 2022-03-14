@@ -177,6 +177,43 @@ hyperlink([house, roof], 'https://www.pakin.org/', title='My home page')
 
 The preceding example creates a hyperlink that wraps a picture of a house.
 
+Guides
+======
+
+Inkscape lets users include guide lines in a document.  Guides facilitate precise alignment of objects by enabling points on objects to snap to guide lines.
+
+**Variable**: `guides` (type `list`)
+
+`guides` is a list of all guides in the document.  Guides can be added to or removed from the document—or even altered in place—by modifying `guides`.  Each element of `guides` is an object produced by the following function:
+
+**Function**: `guide((x, y), angle, color)`
+
+Create a new guide at position `(x, y)` and oriented `angle` degrees clockwise.  If the optional `color` argument is provided, the guide is colored with the corresponding color instead of with Inkscape's default guide color.  Guides are not automatically added to the document; they must be added explicitly by appending them to the `guides` list, mentioned above.
+
+*Example*:
+```Python
+g1 = guide((0, 0), 10)
+g2 = guide((width, height), 10, color='#00ff00')
+guides.extend([g1, g2])
+```
+![guides](https://user-images.githubusercontent.com/650041/158116250-be9d9afc-0941-47bf-b748-f8d84e01405d.png)
+
+The preceding example defines a guide `g1` that intersects the upper-right corner of the document and is oriented 10° clockwise.  It then defines a guide `g2` that intersects the lower-right corner of the document and is also oriented 10° clockwise.  While `g1` is drawn in the default color, `g2` specifies a pure-green color.  The final line of the example adds both `g1` and `g2` to the list of guides appearing in the document.
+
+Once a guide is created (including those already appearing in the `guides` list), it can be read and modified using the following properties:
+
+**Property**: `position` (type `tuple`)
+
+`position` is an (*x*, *y*) tuple representing an arbitrary point on the guide line.
+
+**Property**: `angle` (type `float`)
+
+`angle` is the clockwise rotation in degrees of the guide line around its `position` coordinates.
+
+**Property**: `color` (type `str`)
+
+`color` is the guide line's color or `None` to indicate the default color.
+
 Stacking order
 ==============
 
