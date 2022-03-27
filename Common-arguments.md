@@ -60,10 +60,7 @@ circle((225, 225), 25, fill='red', conn_avoid=True)
 Clipping paths
 ==============
 
-All of the functions presented under [[Shape construction]] and [[Copying objects]] accept an
-additional `clip_path` parameter, which specifies an object to use as
-a clipping path.  This object is normally created using the
-following function, also called `clip_path`:
+All of the functions presented under [[Shape construction]] and [[Copying objects]] accept an additional `clip_path` parameter, which specifies an object to use as a clipping path.  This object is normally created using the following function, also called `clip_path`:
 
 **Function**: `clip_path(obj, clip_units)`
 
@@ -80,6 +77,34 @@ rect((0, 0), (400, 400), clip_path=cp, stroke_width=20, fill='#ffcc00')
 The preceding example clips a rectangle to a circular clipping path.  The first line defines a circle, `c`.  The second line converts `c` to a clipping path, `cp`.  The third line draws a rectangle, specifying `cp` as its clipping path.  As a result, only the parts of the rectangle that lie within `c` are visible.
 
 For convenience, a shape function's `clip_path` parameter can accept a shape object that was *not* constructed using the `clip_path` function.  In this case, the `clip_path` function will be invoked implicitly and with default arguments.
+
+Masks
+=====
+
+All of the functions presented under [[Shape construction]] and [[Copying objects]] accept an additional `mask` parameter, which specifies an object to use as a transparency mask.  This object is normally created using the following function, also called `mask`:
+
+**Function**: `mask(obj, mask_units)`
+
+`obj` is an object created using any of the [[Shape construction]] and [[Copying objects]] functions and that defines the shape and transparency characteristics of the mask.  `obj` ceases being visible once passed to `mask`.  The optional `mask_units` parameter must be either `userSpaceOnUse` (the default) or `objectBoundingBox` and specifies whether the coordinates used in `obj` should represent absolute coordinates or coordinates relative to the target object's bounding box, scaled to (0, 0)–(1, 1).
+
+Portions of a mask object that are colored white are fully opaque; portions of a mask object that are colored black are fully transparent; and grays lie in between.
+
+*Example*:
+```Python
+rect((200, 200), (600, 600), stroke_width=20, fill='#00ccff')
+c1 = circle((200, 200), 250, stroke='none', fill='white')
+c2 = circle((200, 200), 200, stroke='none', fill='gray')
+c3 = circle((200, 200), 100, stroke='none', fill='black')
+circle_mask = mask(group([c1, c2, c3]))
+rect((0, 0), (400, 400), mask=circle_mask, stroke_width=20, fill='#ffcc00')
+```
+![mask](https://user-images.githubusercontent.com/650041/160264575-67c585ab-df40-4bf7-be8f-ce50e8496efb.png)
+
+The preceding example first draws an ordinary cyan rectangle in the background.  It then constructs a mask composed of three circles.  The outer circle is white, indicating full opacity.  The middle circle is 50% gray, implying half transparency.  The inner circle is black, indicating full transparency.  Finally, a yellow rectangle using this mask and partially overlapping the cyan rectangle is created.
+
+For convenience, a shape function's `mask` parameter can accept a shape object that was *not* constructed using the `mask` function.  In this case, the `mask` function will be invoked implicitly and with default arguments.
+
+Masks require Inkscape 1.2 or later.
 
 Styles
 ======

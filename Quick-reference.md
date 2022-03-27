@@ -20,6 +20,7 @@ Functions
 * [`line`](Shape-construction#lines)`((x1, y1), (x2, y2))`
 * [`linear_gradient`](Effects#gradients)`(pt1, pt2, repeat, gradient_units, template)`
 * [`marker`](Effects#markers)`(obj, (x, y), orient, marker_units, view_box)`
+* [`mask`](Common-arguments#masks)`(obj, mask_units)`
 * [`path`](Shape-construction#paths)`([elt, …])`
 * [`path_effect`](Effects#live-path-effects)`(name, key=value, …)`
 * [`polygon`](Shape-construction#polygons)`([(x1, y1), (x2, y2), …, (xn, yn)])`

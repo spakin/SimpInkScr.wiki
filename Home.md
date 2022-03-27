@@ -5,7 +5,7 @@ Although any valid Python code can be entered into Simple Inkscape Scripting's *
 # Contents
 * [[Running]] (Simple Inkscape Scripting invocation)
 * [[Shape construction]] (circles, rectangles, text, paths, …)
-* [[Common arguments]] (transformations, connector avoidance, clipping paths, and styles)
+* [[Common arguments]] (transformations, connector avoidance, clipping paths, masks, and styles)
 * [[Changing defaults]] (applying the same transformations and styles to multiple shapes)
 * [[Object collections]] (groups and layers)
 * [[Copying objects]] (linked and unlinked replicas of a shape)
