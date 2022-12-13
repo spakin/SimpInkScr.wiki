@@ -79,9 +79,9 @@ Simple Inkscape Scripting provides a simplified means of applying SVG filters to
 
 In Simple Inkscape Scripting, a filter is created with the `filter_effect` function:
 
-**Function**: `filter_effect(name, pt1, pt2, filter_units, primitive_units)`
+**Function**: `filter_effect(name, pt1, pt2, filter_units, primitive_units, auto_region)`
 
-All arguments are optional.  `name` is a human-readable name for the effect that is displayed in Inkscape's filter editor.  `pt1` and `pt2` are tuples indicating the upper-left and lower-right corners of a rectangle to which the filter applies.  `filter_units` alters the coordinate system used by `pt1` and `pt2` and must be either `objectBoundingBox` (the default) or `userSpaceOnUse`.  With `objectBoundingBox` coordinates, `(0, 0)` represents the upper-left corner of the shape, and `(1, 1)` represents the lower-right corner of the target shape.  `primitive_units` alters the coordinate system used by filter primitives.  It must also be either `objectBoundingBox` or `userSpaceOnUse` (the default).
+All arguments are optional.  `name` is a human-readable name for the effect that is displayed in Inkscape's filter editor.  `pt1` and `pt2` are tuples indicating the upper-left and lower-right corners of a rectangle to which the filter applies.  `filter_units` alters the coordinate system used by `pt1` and `pt2` and must be either `objectBoundingBox` (the default) or `userSpaceOnUse`.  With `objectBoundingBox` coordinates, `(0, 0)` represents the upper-left corner of the shape, and `(1, 1)` represents the lower-right corner of the target shape.  `primitive_units` alters the coordinate system used by filter primitives.  It must also be either `objectBoundingBox` or `userSpaceOnUse` (the default).  `auto_region` corresponds to *Filter Editor…* → *Filter General Settings* → *Automatic Region* in the Inkscape GUI.  If `auto_region` is unspecified or `True`, `pt1` and `pt2` are computed automatically; if it is `False`, the provided `pt1` and `pt2` values are honored.
 
 Trailing *key=value* arguments are treated as style parameters.  Use `_` instead of `-` in *key*.  For example, write `color_interpolation_filters='sRGB'` to represent the SVG style `color-interpolation-filters:sRGB`.  Default styles specified using the `style` function (see [Styles](#styles)) are ignored.
 
