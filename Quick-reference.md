@@ -3,6 +3,7 @@ This page serves as a quick reference for all of Simple Inkscape Scripting's fun
 Functions
 ---------
 
+* [`all_shapes`](Modifying-existing-objects#acquiring-lists-of-shapes)`()`
 * [`arc`](Shape-construction#arcs)`((cx, cy), (rx, ry), (ang1, ang2), arc_type)`
 * [`circle`](Shape-construction#circles-and-ellipses)`((cx, cy), radius)`
 * [`clip_path`](Common-arguments#clipping-paths)`(obj, clip_units)`
@@ -31,6 +32,7 @@ Functions
 * [`radial_gradient`](Effects#gradients)`(center, radius, focus, fr, repeat, gradient_units, template)`
 * [`rect`](Shape-construction#rectangles)`((x1, y1), (x2, y2), round)`
 * [`regular_polygon`](Shape-construction#polygons)`(sides, (cx, cy), radius, angle, round, random)`
+* [`selected_shapes`](Modifying-existing-objects#acquiring-lists-of-shapes)`()`
 * [`star`](Shape-construction#polygons)`(sides, (cx, cy), (rt, rb), (angt, angb), round, random)`
 * [`style`](Changing-defaults#styles)`(key=value, …)`
 * [`text`](Shape-construction#text)`(msg, (x, y), obj)`

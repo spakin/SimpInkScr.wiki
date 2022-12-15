@@ -5,11 +5,11 @@ Acquiring lists of shapes
 
 The following two functions return lists of shapes appearing in the image, including shapes not created using Simple Inkscape Scripting.
 
-**Function** `all_shapes()`
+**Function**: `all_shapes()`
 
 This function returns a list of all shapes in the image as Simple Inkscape Scripting objects.
 
-**Function** `selected_shapes()`
+**Function**: `selected_shapes()`
 
 This function returns a list of all selected shapes in the image as Simple Inkscape Scripting objects.
 
