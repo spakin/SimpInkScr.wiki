@@ -10,7 +10,7 @@ Functions
 * [`connector`](Shape-construction#connectors)`(obj1, obj2, ctype, curve)`
 * [`duplicate`](Copying-objects#duplicates)`(obj)`
 * [`ellipse`](Shape-construction#circles-and-ellipses)`((cx. cy), (rx, ry))`
-* [`filter_effect`](Effects#filters)`(name, pt1, pt2, filter_units, primitive_units)`
+* [`filter_effect`](Effects#filters)`(name, pt1, pt2, filter_units, primitive_units, auto_region)`
 * [`group`](Object-collections#groups)`([obj, …])`
 * [`guide`](Other-features#guides)`((x, y), angle, color)`
 * [`hyperlink`](Other-features#hyperlinks)`(objs, href, title, target, mime_type)`
