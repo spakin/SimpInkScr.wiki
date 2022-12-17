@@ -317,16 +317,10 @@ Importing external SVG objects
 
 **Function**: `objects_from_svg_file(file, keep_layers)`
 
-Add all SVG objects read from a file to the current image and return a list of the top-level objects that were added as Simple Inkscape Scripting objects.  `file` specifies either the name of an SVG file name or an open file object.  At the time of this writing, only [[Shape construction|shapes]], [[Object collections|groups#groups]], and, if `keep_layers` is `True` (it defaults to `False`), [[Object collections|layers#layers]] are processed.  Like any other Simple Inkscape Scripting objects, the objects named in the list can be [[Modifying existing objects|modified]], removed, ungrouped, etc.
+Add all SVG objects read from a file to the current image and return a list of the top-level objects that were added as Simple Inkscape Scripting objects.  `file` specifies either the name of an SVG file name or an open file object.  At the time of this writing, only [[shapes|Shape construction]], [[groups|Object collections#groups]], and, if `keep_layers` is `True` (it defaults to `False`), [[layers|Object collections|layers]] are processed.  Like any other Simple Inkscape Scripting objects, the objects named in the list can be [[modified|Modifying existing objects]], [removed|Other features#removing-an-existing-object]], [[ungrouped|Object collections#groups]], etc.
 
-Undoing prior operations
-========================
-
-The following features are unlikely to be of general use but are documented here just in case some user finds them handy.  (They are used internally by Simple Inkscape Scripting, which is why they exist.)
-
-**Method**: `ungroup()` or `ungroup(obj)` or `ungroup([obj, …])`
-
-This method on a [[group|Object collections#groups]] releases an object or a list of objects from the group and returns it/them to the document's top level.  The first form releases all objects from the group and is analogous to Inkscape's *Object* → *Ungroup* operation.  The second and third forms release a subset of objects from the group and are analogous to Inkscape's *Object* → *Pop Selected Objects out of Group* operation.  In any case in which the group is empty after an `ungroup` invocation, the group itself is deleted.
+Removing an existing object
+===========================
 
 **Method**: `remove()`
 

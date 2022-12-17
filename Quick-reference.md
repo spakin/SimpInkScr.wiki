@@ -54,7 +54,7 @@ Methods
 * [`apply_path_effect`](Effects#live-path-effects)`(lpe)`
 * [`bounding_box`](Other-features#object-bounding-boxes)`()`
 * [`get_inkex_object`](Advanced-usage#arbitrary-svg-objects)`()`
-* [`remove`](Other-features#undoing-prior-operations)`()`
+* [`remove`](Other-features#removing-an-existing-object)`()`
 * [`reverse`](Path-operations#combining-paths)`()`
 * [`rotate`](Modifying-existing-objects#applying-individual-transformations)`(angle, anchor, first)`
 * [`scale`](Modifying-existing-objects#applying-individual-transformations)`(factor, anchor, first)`
@@ -66,7 +66,7 @@ Methods
 * [`to_def`](Copying-objects#clones)`()`
 * [`to_path`](Path-operations#converting-shapes-to-paths)`(all_curves)`
 * [`translate`](Modifying-existing-objects#applying-individual-transformations)`((x, y), first)`
-* [`ungroup`](Other-features#undoing-prior-operations)`()` or [`ungroup`](Other-features#undoing-prior-operations)`(obj)` or [`ungroup`](Other-features#undoing-prior-operations)`([obj, …])`
+* [`ungroup`](Object-collections#groups)`()` or [`ungroup`](Object-collections#groups)`(obj)` or [`ungroup`](Object-collections#groups)`([obj, …])`
 * [`z_order`](Other-features#stacking-order)`(target, n)`
 
 Variables

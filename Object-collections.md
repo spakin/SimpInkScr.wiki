@@ -31,6 +31,12 @@ for i in range(8):
 
 The preceding code draws regular polygons of an increasing number of sides.  All polygons with an even number of sides are grouped together, and all polygons with an odd number of sides are grouped together.
 
+An existing group can be completely or partially ungrouped by invoking its `ungroup` method:
+
+**Method**: `ungroup()` or `ungroup(obj)` or `ungroup([obj, …])`
+
+This method on a [[group|Object collections#groups]] releases an object or a list of objects from the group and returns it/them to the document's top level.  The first form releases all objects from the group and is analogous to Inkscape's *Object* → *Ungroup* operation.  The second and third forms release a subset of objects from the group and are analogous to Inkscape's *Object* → *Pop Selected Objects out of Group* operation.  In any case in which the group is empty after an `ungroup` invocation, the group itself is deleted.
+
 Layers
 ======
 
