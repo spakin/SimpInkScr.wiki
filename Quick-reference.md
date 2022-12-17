@@ -54,7 +54,7 @@ Methods
 * [`apply_path_effect`](Effects#live-path-effects)`(lpe)`
 * [`bounding_box`](Other-features#object-bounding-boxes)`()`
 * [`get_inkex_object`](Advanced-usage#arbitrary-svg-objects)`()`
-* [`remove`](Other-features#removing-an-existing-object)`()`
+* [`remove`](Modifying-existing-objects#removing-an-existing-object)`()`
 * [`reverse`](Path-operations#combining-paths)`()`
 * [`rotate`](Modifying-existing-objects#applying-individual-transformations)`(angle, anchor, first)`
 * [`scale`](Modifying-existing-objects#applying-individual-transformations)`(factor, anchor, first)`
