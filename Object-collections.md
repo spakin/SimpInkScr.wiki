@@ -46,8 +46,6 @@ where `name` is the name of the new layer and `[obj, …]` is a list of initial 
 
 Layers support the same methods as Python lists.  Hence, additional objects can be added to a layer by passing them to the layer object's `append` or `extend` methods:
 
-**Method**: `add(obj)` or `add([obj, …])`
-
 *Example*:
 ```Python
 c1 = circle((width/2, height*3/4), 100, fill='red')

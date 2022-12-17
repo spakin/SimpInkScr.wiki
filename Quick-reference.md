@@ -45,7 +45,6 @@ Methods
 -------
 
 * [`add`](Effects#filters)`(ftype, key=value, …)`
-* [`add`](Object-collections#layers)`(obj)` or [`add`](Object-collections#layers)`([obj, …])`
 * [`add_stop`](Effects#gradients)`(ofs, color, opacity)`
 * [`add_text`](Shape-construction#text)`(msg, (x, y))`
 * [`animate`](Animation)`(objs, duration, begin_time, key_times, repeat_count, repeat_time, keep, interpolation, path, path_rotate, at_end, attr_filter)`
