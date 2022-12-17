@@ -342,7 +342,7 @@ Removing an existing object
 
 **Method**: `remove()`
 
-Invoking `remove` on any [[shape object|Shape construction]] removes the object from the set of objects to be displayed in the document.
+Invoking `remove` on any [[shape object|Shape construction]] removes the object from the set of objects displayed in the document.
 
 SVG-level attribute modifications
 =================================
