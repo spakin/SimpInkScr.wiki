@@ -57,7 +57,7 @@ GitHub may have resized the image shown above.  Run the code in Inkscape to view
 Debug output
 ============
 
-`print` is redefined to invoke `inkex.utils.debug`, which presents its output within a dialog box after the script completes.  It does not accept any optional arguments (e.g., `sep` and `end`) but otherwise mimics [Python's `print` function](https://docs.python.org/3/library/functions.html#print).
+`print` is redefined to invoke [`inkex.utils.debug`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.utils.html#inkex.utils.debug), which presents its output within a dialog box after the script completes.  It does not accept any optional arguments (e.g., `sep` and `end`) but otherwise mimics [Python's `print` function](https://docs.python.org/3/library/functions.html#print).
 
 **Function**: `print(s, …)`
 
@@ -311,6 +311,13 @@ for c in ['beige', 'maroon', 'mediumslateblue', 'mediumseagreen', 'tan']:
 boxes[1].z_order('to', 3)
 ```
 ![z-order-1-to-3](https://user-images.githubusercontent.com/650041/153736284-a62b3d43-94a0-4af1-9aa5-20d5e02d9eeb.png)
+
+Importing external SVG objects
+==============================
+
+**Function**: `objects_from_svg_file(file, keep_layers)`
+
+Add all SVG objects read from a file to the current image and return a list of the top-level objects that were added as Simple Inkscape Scripting objects.  `file` specifies either the name of an SVG file name or an open file object.  At the time of this writing, only [[Shape construction|shapes]], [[Object collections|groups#groups]], and, if `keep_layers` is `True` (it defaults to `False`), [[Object collections|layers#layers]] are processed.  Like any other Simple Inkscape Scripting objects, the objects named in the list can be [[Modifying existing objects|modified]], removed, ungrouped, etc.
 
 Undoing prior operations
 ========================
