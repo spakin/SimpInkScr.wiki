@@ -45,7 +45,6 @@ Methods
 -------
 
 * [`add`](Effects#filters)`(ftype, key=value, …)`
-* [`add`](Object-collections#groups)`(obj)` or [`add`](Object-collections#groups)`([obj, …])`
 * [`add`](Object-collections#layers)`(obj)` or [`add`](Object-collections#layers)`([obj, …])`
 * [`add_stop`](Effects#gradients)`(ofs, color, opacity)`
 * [`add_text`](Shape-construction#text)`(msg, (x, y))`
