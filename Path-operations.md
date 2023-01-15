@@ -83,3 +83,60 @@ hole2 = rect((125, 25), (175, 75)).to_path()
 box.append([hole1.reverse(), hole2.reverse()])
 ```
 ![path-append-2](https://user-images.githubusercontent.com/650041/153736241-93324b39-9f63-48a9-82ee-15958041cf2e.png)
+
+Applying path operations
+========================
+
+Simple Inkscape Scripting can automate the application of Boolean path operations.  These appear in the Inkscape GUI as *Path* → *Union*, *Path* → *Intersection*, *Path* → *Exclusion*, etc.
+
+**Function**: `apply_path_operation(op, [obj, …])`
+
+where `op` is the operation to perform and `[obj, …]` is a list of path objects to which to apply the operation.  `apply_path_operation` returns a list of objects that were created or modified by the operation.
+
+_Caveat 1_: The original objects in the `[obj, …])` list are invalidated by `apply_path_operation` and subsequently should not be used.
+
+_Caveat 2_: `apply_path_operation` is implemented by spawning a child copy of Inkscape that performs the requested path operations.  The function therefore can be rather slow to execute.
+
+The set of available path operations can be determined by running
+```bash
+inkscape --action-list
+```
+from the command line and searching for actions that begin with `path-`.  Remove the `path-` and use the rest of the string as the `op` argument to `apply_path_operation`.  At the time of this writing, the following operations are available:
+
+* `break-apart`
+* `combine`
+* `cut`
+* `difference`
+* `division`
+* `exclusion`
+* `fill-between-paths`
+* `fracture`
+* `intersection`
+* `simplify`
+* `split`
+* `union`
+
+_Caveat 3_: Pre-1.2 versions of Inkscape require verbs rather than actions for these operations.  Run `inkscape --verb-list` and search for verbs that begin with `Selection`.  Remove the `Selection` and use the rest of the string as the operation name.  For example, `Union`, `Intersect`, and `SymDiff` are the pre-1.2 equivalents of `union`, `intersection`, and `exclusion`.
+
+For example, consider a pair of overlapping circles:
+
+*Example*:
+```Python
+c1 = circle((60, 60), 50, fill='magenta', stroke_width=4).to_path()
+c2 = circle((90, 60), 50, fill='cyan', stroke_width=4).to_path()
+```
+![path-difference-input](https://user-images.githubusercontent.com/650041/212522603-41c98ddb-543a-40cc-b8dc-3e7f32482d6e.png)
+
+In the following code, `apply_path_operation` is used to subtract the cyan circle from the magenta circle.  The result is a magenta crescent.  The code then recolors the crescent yellow.
+
+*Example*:
+```Python
+c1 = circle((60, 60), 50, fill='magenta', stroke_width=4).to_path()
+c2 = circle((90, 60), 50, fill='cyan', stroke_width=4).to_path()
+objs = apply_path_operation('difference', [c1, c2])
+for o in objs:
+    o.style(fill='yellow')
+```
+![path-difference](https://user-images.githubusercontent.com/650041/212522541-29d5b01c-4be8-4f95-a99d-bf42da1e956b.png)
+
+As indicated by Caveat 1 above, the original objects, `c1` and `c2`, are invalid after `apply_path_operation` completes and should no longer be used.
