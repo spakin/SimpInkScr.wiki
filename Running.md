@@ -13,3 +13,99 @@ Inkscape to Python code
 Simple Inkscape Scripting can also *save* illustrations from the Inkscape GUI to a Python script that, when run from the Simple Inkscape Scripting extension, reproduces the original illustration.  (Note, though, that not all Inkscape features are currently supported.)  From *File* → *Save a Copy…*, simply select `Simple Inkscape Scripting script (*.py)` from the pull-down menu at the bottom of the dialog box.  This can be useful, for instance, for manually drawing a complex object then using Simple Inkscape Scripting to replicate and transform it.
 
 ![save-dialog](https://user-images.githubusercontent.com/650041/153736249-26cf0c41-bc39-4f6d-b51b-f9a20c44b16e.png)
+
+Command-line execution
+======================
+
+Simple Inkscape Scripting, like any Inkscape extension, can be run from the command line, not just from the Inkscape GUI:
+```console
+$ python ./simpinkscr/simple_inkscape_scripting.py --help
+usage: simple_inkscape_scripting.py [-h] [--output OUTPUT] [--tab TAB]
+                                    [--program PROGRAM]
+                                    [--py-source PY_SOURCE] [--id IDS]
+                                    [--selected-nodes SELECTED_NODES]
+                                    [INPUT_FILE] [USER_ARGS ...]
+
+Help the user create Inkscape objects with a simple API.
+
+positional arguments:
+  INPUT_FILE            Filename of the input file or "-" for stdin (default
+                        is stdin)
+  USER_ARGS             Additional arguments to pass to Python code via the
+                        user_args global variable
+
+options:
+  -h, --help            show this help message and exit
+  --output OUTPUT       Optional output filename for saving the result
+                        (default is stdout).
+  --tab TAB             The selected UI tab when OK was pressed
+  --program PROGRAM     Python code to execute
+  --py-source PY_SOURCE
+                        Python source file to execute
+  --id IDS              id attribute of object to manipulate
+  --selected-nodes SELECTED_NODES
+                        id:subpath:position of selected nodes, if any
+```
+
+If you receive a `ModuleNotFoundError: No module named 'inkex'` error, you may need to add the Inkscape extensions directory to your `PYTHONPATH`, e.g., via
+```bash
+export PYTHONPATH="/usr/share/inkscape/extensions:$PYTHONPATH"
+```
+
+As a basic example, the following command applies the code in `my-script.py` to `input.svg` to produce `output.svg`:
+```bash
+python "$SISDIR/simple_inkscape_scripting.py" --py-source=my-script.py --output=output.svg input.svg
+```
+(where `SISDIR` may be something like `$HOME/.config/inkscape/extensions/simple_inkscape_scripting/simpinkscr`).
+
+Script-specific arguments can be included on the command line after the name of the input file.  These are made available to scripts via the `user_args` global variable, which is an array of strings.  As an example, the following script accepts a width, a height, and a color and draws a rectangle of the specified size and color:
+
+```Python
+wd, ht = float(user_args[0]), float(user_args[1])
+clr = user_args[2]
+rect((0, 0), (wd, ht), fill=clr)
+```
+
+This script might be run as follows:
+```bash
+python "$SISDIR/simple_inkscape_scripting.py" --py-source=draw-rect.py --output=red-rect.svg /usr/share/inkscape/templates/default.svg 50 40 red
+```
+
+As a more sophisticated example, the following script uses Python's [`argparse`](https://docs.python.org/3/library/argparse.html) module to parse the script-specific arguments and supports a default value for each option:
+
+```Python
+import argparse
+
+# Parse the command line.
+parser = argparse.ArgumentParser()
+parser.add_argument('--shape', choices=['square', 'circle'], default='square')
+parser.add_argument('--size', type=float, default=100)
+parser.add_argument('--color', default='#008000')
+args = parser.parse_args(user_args)
+
+# Draw either a square or a circle.
+style(fill=args.color)
+sz = args.size
+if args.shape == 'square':
+    rect((0, 0), (sz, sz))
+elif args.shape == 'circle':
+    circle((sz/2, sz/2), sz/2)
+else:
+    raise ValueError(f'unknown shape {args.shape}')
+```
+
+Note that `parser.parse_args` is passed `user_args`.  Otherwise, it would attempt to parse the *entire* command line, not just the script-specific subset.
+
+One might run the preceding script as follows:
+
+```bash
+python "$SISDIR/simple_inkscape_scripting.py" --py-source=draw-shape.py --output=orange-circle.svg /usr/share/inkscape/templates/default.svg -- --shape=circle --size=120 --color='#ff8040'
+```
+
+Note the use of `--` to separate the script-specific arguments from the arguments intended for processing by Simple Inkscape Scripting.
+
+_Caveat_: If script-specific arguments are provided but an input file is not (because it will be read from the standard input device), Simple Inkscape Scripting will mistake the first script-specific argument for the filename.  In this case, `-` should be used as the name of the input file to indicate explicitly that input is provided via standard input.  The following command is equivalent to the previous but reads from standard input instead of from a named file:
+
+```bash
+cat /usr/share/inkscape/templates/default.svg | python "$SISDIR/simple_inkscape_scripting.py" --py-source=draw-shape.py --output=orange-circle.svg - -- --shape=circle --size=120 --color='#ff8040'
+```
