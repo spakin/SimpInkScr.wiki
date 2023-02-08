@@ -11,32 +11,21 @@ From this, it is possible to perform a variety of queries of or transformations 
 
 *Example*:
 ```Python
+svg_root.title = 'My beautiful drawing'
+```
+
+That sets the document title in both a top-level [`<title>`](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/title) element and as a tag within the document's [`<metadata>`](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/metadata) block.
+
+As a slightly more sophisticated example, the following code sets the page size to A5 paper and hides the grid:
+
+*Example*:
+```Python
 svg_root.set('width', '148mm')
 svg_root.set('height', '210mm')
 width, height = svg_root.width, svg_root.height
 svg_root.set('viewBox', '0 0 %.0f %.0f' % (width, height))
 svg_root.namedview.set('showgrid', 'false')
 ```
-This sets the page size to A5 paper and hides the grid.  As a more advanced example, consider the following:
-
-*Example*:
-```Python
-t = svg_root.metadata.xpath('rdf:RDF/cc:Work/dc:title')
-if len(t) > 0:
-    t[0].text = 'Demonstration of advanced Simple Inkscape Scripting usage'
-else:
-    print('No existing title element')
-```
-
-The preceding example performs an [XPath](https://en.wikipedia.org/wiki/XPath) search for the XML fragment
-```XML
-<rdf:RDF>
-  <cc:Work>
-    <dc:title></dc:title>
-  </cc:Work>
-</rdf:RDF>
-```
-within a `<metadata>`…`</metadata>` block.  If found, it inserts the text "Demonstration of advanced Simple Inkscape Scripting usage" between `<dc:title>` and `</dc:title>`.  This should be visible in the Inkscape GUI via *File* → *Document Properties…* → *Metadata*, in the Title field.  (I've found you may need to save and reload the file for Title to update in the GUI.)
 
 Arbitrary SVG objects
 =====================
