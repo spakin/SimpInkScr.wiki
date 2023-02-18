@@ -3,7 +3,7 @@ Most users will not need the features described here, but they provide additiona
 Direct SVG access
 =================
 
-Because the Python code is invoked from within an Inkscape [`GenerateExtension`](https://inkscape-extensions-guide.readthedocs.io/en/latest/inkex-modules.html#inkex.extensions.GenerateExtension) object's `generate` method, it is possible to invoke functions from Inkscape's [core API](https://inkscape-extensions-guide.readthedocs.io/en/latest/inkex-core.html).  For example, the document as a whole can be read and modified via `svg_root`, which corresponds to `self.svg` in a conventionally developed generate extension.
+Because the Python code is invoked from within an [`inkex.EffectExtension`](https://inkscape-extensions-guide.readthedocs.io/en/latest/inkex-modules.html#inkex.extensions.EffectExtension) object's `effect` method, it is possible to invoke functions from Inkscape's [core API](https://inkscape-extensions-guide.readthedocs.io/en/latest/inkex-core.html).  For example, the document as a whole can be read and modified via `svg_root`, which corresponds to `self.svg` in a conventionally developed extension.
 
 **Variable**: `svg_root` (type [`inkex.SvgDocumentElement`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.elements._svg.html))
 
@@ -25,6 +25,21 @@ svg_root.set('height', '210mm')
 width, height = svg_root.width, svg_root.height
 svg_root.set('viewBox', '0 0 %.0f %.0f' % (width, height))
 svg_root.namedview.set('showgrid', 'false')
+```
+
+Simple Inkscape Scripting additionally makes available to scripts its own extension object:
+
+**Variable**: `extension` (type [`inkex.EffectExtension`](https://inkscape-extensions-guide.readthedocs.io/en/latest/inkex-modules.html#inkex.extensions.EffectExtension))
+
+That is, `extension` corresponds to what would be `self` in a conventionally developed extension.
+
+*Example*:
+```Python
+dir = extension.svg_path()
+if dir == "":
+    print('The current image is not backed by a file.')
+else:
+    print(f'The current image can be found in {dir}.')
 ```
 
 Arbitrary SVG objects
