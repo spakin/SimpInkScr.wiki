@@ -1,4 +1,4 @@
-The operations described on this page relate specifically to path objects.  See also [[Live Path Effects|Effects#Live path effects]].
+The operations described on this page relate specifically to path objects.  See also [[Transforming a path|Modifying existing objects#Transforming a path]] and [[Live Path Effects|Effects#Live path effects]].
 
 Converting shapes to paths
 ==========================
