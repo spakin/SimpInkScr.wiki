@@ -56,8 +56,11 @@ Methods
 * [`remove`](Modifying-existing-objects#removing-an-existing-object)`()`
 * [`reverse`](Path-operations#combining-paths)`()`
 * [`rotate`](Modifying-existing-objects#applying-individual-transformations)`(angle, anchor, first)`
+* [`rotate_path`](Modifying-existing-objects#transforming-a-path)`(angle, anchor)`
 * [`scale`](Modifying-existing-objects#applying-individual-transformations)`(factor, anchor, first)`
+* [`scale_path`](Modifying-existing-objects#transforming-a-path)`(factor, anchor)`
 * [`skew`](Modifying-existing-objects#applying-individual-transformations)`((sx, sy), anchor, first)`
+* [`skew_path`](Modifying-existing-objects#transforming-a-path)`((sx, sy), anchor)`
 * [`style`](Modifying-existing-objects#altering-a-shape's-style)`(key=value, …)`
 * [`svg`](Other-features#debug-output)`(xmlns, pretty_print)`
 * [`svg_get`](Modifying-existing-objects#svg-level-attribute-modifications)`(attr, as_str)`
@@ -65,6 +68,7 @@ Methods
 * [`to_def`](Copying-objects#clones)`()`
 * [`to_path`](Path-operations#converting-shapes-to-paths)`(all_curves)`
 * [`translate`](Modifying-existing-objects#applying-individual-transformations)`((x, y), first)`
+* [`translate_path`](Modifying-existing-objects#transforming-a-path)`((x, y))`
 * [`ungroup`](Object-collections#groups)`()` or [`ungroup`](Object-collections#groups)`(obj)` or [`ungroup`](Object-collections#groups)`([obj, …])`
 * [`z_order`](Other-features#stacking-order)`(target, n)`
 

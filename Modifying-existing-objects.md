@@ -267,6 +267,122 @@ r.transform = inkex.Transform('translate(%g, %g)' % (width/2, height/2)) * r.tra
 ```
 With explicit use of the `*` operator, transformations can be specified in the order they will be applied, as in the above.
 
+Transforming a path
+-------------------
+
+The methods described thus far associate transformations with an arbitrary, unmodified shape.  In the specific case of path objects (e.g., those created with the [[`path`|Shape-construction#paths]] command), Simple Inkscape Scripting additionally provides methods to transform the path's control points themselves:
+
+**Method**: `translate_path((x, y))`
+
+**Method**: `rotate_path(angle, anchor)`
+
+**Method**: `scale_path(factor, anchor)`
+
+**Method**: `skew_path((sx, sy), anchor)`
+
+Each of those methods returns the transformed path object itself.  This enables chaining of transformations, e.g., with `p = path(…).rotate_path(…).scale_path(…)`.  See the descriptions of `translate`, `rotate`, `scale`, and `skew` in [[Applying individual transformations]] for explanations of the various arguments.
+
+We demonstrate usage of the path-transforming methods using the following base path:
+
+*Example*:
+```Python
+S = path([Move(57, 13),
+          Vert(28),
+          Quadratic(52, 25, 46, 24),
+          Quadratic(41, 23, 36, 23),
+          Quadratic(29, 23, 26, 25),
+          Quadratic(23, 26, 23, 30),
+          Quadratic(23, 33, 25, 35),
+          Quadratic(27, 36, 33, 37),
+          Line(40, 39),
+          Quadratic(52, 41, 57, 46),
+          Quadratic(62, 51, 62, 60),
+          Quadratic(62, 71, 55, 77),
+          Quadratic(48, 82, 34, 82),
+          Quadratic(27, 82, 21, 81),
+          Quadratic(14, 80, 7, 77),
+          Vert(62),
+          Quadratic(14, 66, 20, 68),
+          Quadratic(26, 69, 32, 69),
+          Quadratic(38, 69, 41, 67),
+          Quadratic(44, 65, 44, 62),
+          Quadratic(44, 58, 42, 57),
+          Quadratic(40, 55, 34, 53),
+          Line(27, 52),
+          Quadratic(16, 50, 11, 45),
+          Quadratic(7, 40, 7, 31),
+          Quadratic(7, 21, 13, 15),
+          Quadratic(20, 10, 33, 10),
+          Quadratic(39, 10, 45, 11),
+          Quadratic(51, 12, 57, 13),
+          ZoneClose()],
+         fill='#decd87', stroke_width=5)
+```
+![path-xform-base](https://user-images.githubusercontent.com/650041/220250373-8f9a3373-5a7b-430e-8253-2859bf8aa05d.png)
+
+The `translate_path` method moves the adjusts the path's control points `x` units to the right and `y` units down.
+
+The `rotate_path` method rotates the path's control points clockwise by a given number of degrees.
+
+*Example*:
+```Python
+S.rotate_path(-22)
+```
+![path-xform-rotate](https://user-images.githubusercontent.com/650041/220253810-f20a94aa-e327-45df-9177-c6ed7a708184.png)
+
+
+The `scale_path` method multiplies the path's control-point coordinates by a given factor, `factor`.  If `factor` is a 2-tuple, it scales horizontally and vertically by different factors.
+
+*Example*:
+```Python
+S.scale_path((3, 1), 'ul')
+```
+![path-xform-scale](https://user-images.githubusercontent.com/650041/220251115-d4796551-d494-4361-b9b8-19339be87c0d.png)
+
+Scaling a path provides a clear contrast with applying a scale transformation:
+
+*Example*:
+```Python
+S.scale((3, 1), 'ul')
+```
+![path-xform-scale-alt](https://user-images.githubusercontent.com/650041/220251748-87955dae-168e-4745-a82e-3b120156383c.png)
+
+With (3, 1) path scaling, the stroke retains its constant thickness throughout the object.  Applying a (3, 1) scale transformation, however, makes the stroke three times as wide as it is tall.  A distinction can also be observed in the generated SVG code:
+
+*Original*:
+```SVG
+<path
+   d="M 57 13 V 28 Q 52 25 46 24 Q 41 23 36 23 Q 29 23 26 25 Q 23 26 23 30 Q 23 33 25 35 Q 27 36 33 37 L 40 39 Q 52 41 57 46 Q 62 51 62 60 Q 62 71 55 77 Q 48 82 34 82 Q 27 82 21 81 Q 14 80 7 77 V 62 Q 14 66 20 68 Q 26 69 32 69 Q 38 69 41 67 Q 44 65 44 62 Q 44 58 42 57 Q 40 55 34 53 L 27 52 Q 16 50 11 45 Q 7 40 7 31 Q 7 21 13 15 Q 20 10 33 10 Q 39 10 45 11 Q 51 12 57 13 Z"
+   style="stroke:black;fill:#decd87;stroke-width:5"
+   id="path1" />
+```
+
+*Path scaling*:
+```SVG
+<path
+   d="M 171 13 L 171 28 Q 156 25 138 24 Q 123 23 108 23 Q 87 23 78 25 Q 69 26 69 30 Q 69 33 75 35 Q 81 36 99 37 L 120 39 Q 156 41 171 46 Q 186 51 186 60 Q 186 71 165 77 Q 144 82 102 82 Q 81 82 63 81 Q 42 80 21 77 L 21 62 Q 42 66 60 68 Q 78 69 96 69 Q 114 69 123 67 Q 132 65 132 62 Q 132 58 126 57 Q 120 55 102 53 L 81 52 Q 48 50 33 45 Q 21 40 21 31 Q 21 21 39 15 Q 60 10 99 10 Q 117 10 135 11 Q 153 12 171 13 Z"
+   style="stroke:black;fill:#decd87;stroke-width:5"
+   id="path1" />
+```
+
+*Scale transformation*:
+```SVG
+   d="M 57 13 V 28 Q 52 25 46 24 Q 41 23 36 23 Q 29 23 26 25 Q 23 26 23 30 Q 23 33 25 35 Q 27 36 33 37 L 40 39 Q 52 41 57 46 Q 62 51 62 60 Q 62 71 55 77 Q 48 82 34 82 Q 27 82 21 81 Q 14 80 7 77 V 62 Q 14 66 20 68 Q 26 69 32 69 Q 38 69 41 67 Q 44 65 44 62 Q 44 58 42 57 Q 40 55 34 53 L 27 52 Q 16 50 11 45 Q 7 40 7 31 Q 7 21 13 15 Q 20 10 33 10 Q 39 10 45 11 Q 51 12 57 13 Z"
+   style="stroke:black;fill:#decd87;stroke-width:5"
+   transform="matrix(3 0 0 1 -14 0)"
+   id="path1" />
+```
+
+The *Original* and *Scale transformation* code use the same path specification (`d` attribute), but the *Scale transformation* code includes an additional `transform` attribute.  In contrast, the *Path scaling* code contains a modified path specification but no `transform` attribute.
+
+The `skew_path` method skews the coordinate of the path's control points by a given number of degrees along the *x* axis and a given number of degrees along the *y* axis.
+
+*Example*:
+```Python
+S.skew_path((-30, 0), 'll')
+```
+![path-xform-skew](https://user-images.githubusercontent.com/650041/220255138-0a018b2a-98e8-49f8-bf72-8af30a15ebe8.png)
+
 Altering a shape's style
 ========================
 
