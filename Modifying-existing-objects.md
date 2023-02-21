@@ -270,7 +270,7 @@ With explicit use of the `*` operator, transformations can be specified in the o
 Transforming a path
 -------------------
 
-The methods described thus far associate transformations with an arbitrary, unmodified shape.  In the specific case of path objects (e.g., those created with the [[`path`|Shape-construction#paths]] command), Simple Inkscape Scripting additionally provides methods to transform the path's control points themselves:
+The methods described thus far associate transformations with an arbitrary, unmodified shape.  In the specific case of path objects (e.g., those created with the [`path`](../wiki/Shape-construction#paths) command), Simple Inkscape Scripting additionally provides methods to transform the path's control points themselves:
 
 **Method**: `translate_path((x, y))`
 
@@ -280,7 +280,7 @@ The methods described thus far associate transformations with an arbitrary, unmo
 
 **Method**: `skew_path((sx, sy), anchor)`
 
-Each of those methods returns the transformed path object itself.  This enables chaining of transformations, e.g., with `p = path(…).rotate_path(…).scale_path(…)`.  See the descriptions of `translate`, `rotate`, `scale`, and `skew` in [[Applying individual transformations]] for explanations of the various arguments.
+Each of those methods returns the transformed path object itself.  This enables chaining of transformations, e.g., with `p = path(…).rotate_path(…).scale_path(…)`.  See the descriptions of `translate`, `rotate`, `scale`, and `skew` in [Applying individual transformations](#Applying-individual-transformations) for explanations of the various arguments.
 
 We demonstrate usage of the path-transforming methods using the following base path:
 
