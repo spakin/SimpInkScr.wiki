@@ -34,6 +34,7 @@ Functions
 * [`radial_gradient`](Effects#gradients)`(center, radius, focus, fr, repeat, gradient_units, template)`
 * [`rect`](Shape-construction#rectangles)`((x1, y1), (x2, y2), round)`
 * [`regular_polygon`](Shape-construction#polygons)`(sides, (cx, cy), radius, angle, round, random)`
+* [`save_file`](Other-features#saving-the-current-document-to-a-file)`(file)`
 * [`selected_shapes`](Modifying-existing-objects#acquiring-lists-of-shapes)`()`
 * [`star`](Shape-construction#polygons)`(sides, (cx, cy), (rt, rb), (angt, angb), round, random)`
 * [`style`](Changing-defaults#styles)`(key=value, …)`

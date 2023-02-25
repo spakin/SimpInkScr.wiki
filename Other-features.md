@@ -318,3 +318,10 @@ Importing external SVG objects
 **Function**: `objects_from_svg_file(file, keep_layers)`
 
 Add all SVG objects read from a file to the current image and return a list of the top-level objects that were added as Simple Inkscape Scripting objects.  `file` specifies either the name of an SVG file name or an open file object.  At the time of this writing, only [[shapes|Shape construction]], [[groups|Object collections#groups]], and, if `keep_layers` is `True` (it defaults to `False`), [[layers|Object collections|layers]] are processed.  Like any other Simple Inkscape Scripting objects, the objects named in the list can be [[modified|Modifying existing objects]], [[removed|Modifying existing objects#removing-an-existing-object]], [[ungrouped|Object collections#groups]], etc.
+
+Saving the current document to a file
+=====================================
+
+**Function**: `save_file(file)`
+
+Save the current document to an SVG file.  If `file` is `None` (the default), use the document's current filename.  (If the document has not yet been given a filename, throw a `RuntimeError`.)  If `file` is a string, use that as the filename and write (or overwrite) that file.  Finally, if `file` is an open file object, write the current document to that file object.
