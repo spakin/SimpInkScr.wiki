@@ -460,6 +460,25 @@ Removing an existing object
 
 Invoking `remove` on any [[shape object|Shape construction]] removes the object from the set of objects displayed in the document.
 
+**Method**: `unremove()`
+
+Invoking `unremove` on any object that previously had been removed with `remove` re-adds it to the top level of the document.
+
+*Example*:
+```Python
+c = circle((75, 75), 38, fill='darkturquoise', stroke_width=2)
+rect((0, 0), (75, 75), fill='aquamarine', stroke_width=2)
+c.remove()
+c.unremove()
+```
+![unremove](https://user-images.githubusercontent.com/650041/221343835-82e2ccac-f680-4088-888f-2ecdafe709e3.png)
+
+The preceding example draws a circle with a square on top of it.  It then removes the circle from the image, leaving only the square.  Finally, it un-removes the circle, placing it back in the image as if it had just been created.  The resulting image is therefore the same as if the script had been,
+```Python
+rect((0, 0), (75, 75), fill='aquamarine', stroke_width=2)
+c = circle((75, 75), 38, fill='darkturquoise', stroke_width=2)
+```
+
 SVG-level attribute modifications
 =================================
 

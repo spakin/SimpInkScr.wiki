@@ -70,6 +70,7 @@ Methods
 * [`translate`](Modifying-existing-objects#applying-individual-transformations)`((x, y), first)`
 * [`translate_path`](Modifying-existing-objects#transforming-a-path)`((x, y))`
 * [`ungroup`](Object-collections#groups)`()` or [`ungroup`](Object-collections#groups)`(obj)` or [`ungroup`](Object-collections#groups)`([obj, …])`
+* [`unremove`](Modifying-existing-objects#removing-an-existing-object)`()`
 * [`z_order`](Other-features#stacking-order)`(target, n)`
 
 Variables
