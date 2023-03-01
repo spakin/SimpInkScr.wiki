@@ -3,9 +3,12 @@ Python code to Inkscape
 
 This represents ordinary Simple Inkscape Scripting usage.  Launch the Simple Inkscape Scripting extension from Inkscape via *Extensions* → *Render* → *Simple Inkscape Scripting…*.  This will bring up a dialog box that gives you the option to enter a filename for a Python program or enter Python code directly in a text box:
 
-![sis-dialog](https://user-images.githubusercontent.com/650041/153736250-77259238-372d-438f-8695-b251256f6583.png)
+![sis-dialog](https://user-images.githubusercontent.com/650041/222027650-02c50b46-f52f-46cf-b7a4-8c14601e86cf.png)
 
 These options are not mutually exclusive; if both are used, the Python code in the file will be executed first, followed by the Python code in the text box.  This enables one, for example, to define functions in a file and invoke them with different parameters from the text box.
+
+If Python complains about bad bytes in the input, this may imply that your script was written using a different character encoding from your operating system's native encoding.  The _input encoding_ combo box can be used to tell Simple Inkscape Scripting explicitly what character encoding to use.
+
 
 Inkscape to Python code
 =======================
