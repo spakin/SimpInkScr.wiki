@@ -5,8 +5,8 @@ All of the functions presented under [[Shape construction]] and [[Copying object
 
 *Example* (original shape):
 ```Python
-text('Transform', (width/2, height/2),
-     font_family='URW Bookman, serif',
+text('Transform', (canvas.width/2, canvas.height/2),
+     font_family=['URW Bookman', 'serif'],
      font_weight='bold',
      font_size=24*pt,
      text_align='center',
@@ -17,9 +17,9 @@ text('Transform', (width/2, height/2),
 
 *Example* (rotated then translated):
 ```Python
-text('Transform', (width/2, height/2),
-     transform='translate(%.5f, %.5f) rotate(-15, %.5f, %.5f)' % (30*pt, -12*pt, width/2, height/2),
-     font_family='URW Bookman, serif',
+text('Transform', (canvas.width/2, canvas.height/2),
+     transform='translate(%.5f, %.5f) rotate(-15, %.5f, %.5f)' % (30*pt, -12*pt, canvas.width/2, canvas.height/2),
+     font_family=['URW Bookman', 'serif'],
      font_weight='bold',
      font_size=24*pt,
      text_align='center',
@@ -32,10 +32,10 @@ text('Transform', (width/2, height/2),
 ```Python
 tr = inkex.Transform()
 tr.add_translate(30*pt, -12*pt)
-tr.add_rotate(-15, width/2, height/2)
-text('Transform', (width/2, height/2),
+tr.add_rotate(-15, canvas.width/2, canvas.height/2)
+text('Transform', (canvas.width/2, canvas.height/2),
      transform=tr,
-     font_family='URW Bookman, serif',
+     font_family=['URW Bookman', 'serif'],
      font_weight='bold',
      font_size=24*pt,
      text_align='center',

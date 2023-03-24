@@ -3,6 +3,7 @@ This page serves as a quick reference for all of Simple Inkscape Scripting's fun
 Functions
 ---------
 
+* [`all_pages`](Document-layout#page-creation)`()`
 * [`all_shapes`](Modifying-existing-objects#acquiring-lists-of-shapes)`()`
 * [`apply_path_operation`](Path-operations#applying-path-operations)`(op, [obj, …])`
 * [`arc`](Shape-construction#arcs)`((cx, cy), (rx, ry), (ang1, ang2), arc_type)`
@@ -24,6 +25,7 @@ Functions
 * [`marker`](Effects#markers)`(obj, (x, y), orient, marker_units, view_box)`
 * [`mask`](Common-arguments#masks)`(obj, mask_units)`
 * [`objects_from_svg_file`](Other-features#importing-external-svg-objects)`(file, keep_layers)`
+* [`page`](Document-layout#page-creation)`(name, pos, size)`
 * [`path`](Shape-construction#paths)`([elt, …])`
 * [`path_effect`](Effects#live-path-effects)`(name, key=value, …)`
 * [`polygon`](Shape-construction#polygons)`([(x1, y1), (x2, y2), …, (xn, yn)])`
@@ -52,9 +54,14 @@ Methods
 * [`animate`](Animation)`(objs, duration, begin_time, key_times, repeat_count, repeat_time, keep, interpolation, path, path_rotate, at_end, attr_filter)`
 * [`append`](Path-operations#combining-paths)`(obj)`
 * [`apply_path_effect`](Effects#live-path-effects)`(lpe)`
+* [`bounding_box`](Document-layout#viewbox-access)`()`
+* [`bounding_box`](Document-layout#page-creation)`()`
 * [`bounding_box`](Other-features#object-bounding-boxes)`()`
 * [`get_inkex_object`](Advanced-usage#arbitrary-svg-objects)`()`
+* [`get_size_by_name`](Document-layout#viewport-access)`(name, landscape)`
 * [`remove`](Modifying-existing-objects#removing-an-existing-object)`()`
+* [`resize_by_name`](Document-layout#resizing-both-the-viewport-and-viewbox)`(name, landscape)`
+* [`resize_to_content`](Document-layout#resizing-both-the-viewport-and-viewbox)`([obj, …])`
 * [`reverse`](Path-operations#combining-paths)`()`
 * [`rotate`](Modifying-existing-objects#applying-individual-transformations)`(angle, anchor, first)`
 * [`rotate_path`](Modifying-existing-objects#transforming-a-path)`(angle, anchor)`
@@ -77,17 +84,24 @@ Methods
 Variables
 ---------
 
+* [`canvas`](Document-layout#canvas-dimensions) (type `SimpleCanvas`)
 * [`extension`](Advanced-usage#direct-svg-access) (type [`inkex.EffectExtension`](https://inkscape-extensions-guide.readthedocs.io/en/latest/inkex-modules.html#inkex.extensions.EffectExtension))
 * [`guides`](Other-features#guides) (type `list`)
-* [`height`](Other-features#document-dimensions) (type `float`)
 * [`svg_root`](Advanced-usage#direct-svg-access) (type [`inkex.SvgDocumentElement`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.elements._svg.html))
-* [`width`](Other-features#document-dimensions) (type `float`)
 
 Properties
 ----------
 
 * [`angle`](Other-features#guides) (type `float`)
 * [`color`](Other-features#guides) (type `str`)
+* [`height`](Document-layout#viewbox-access) (type `float`)
+* [`height`](Document-layout#page-creation) (type `float`)
 * [`position`](Other-features#guides) (type `tuple`)
 * [`tag`](Modifying-existing-objects#acquiring-lists-of-shapes) (type `str`)
 * [`transform`](Modifying-existing-objects#replacing-the-entire-transformation) (type [`inkex.Transform`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html#inkex.transforms.Transform))
+* [`true_height`](Document-layout#viewport-access) (type `float` or `str`)
+* [`true_width`](Document-layout#viewport-access) (type `float` or `str`)
+* [`viewbox`](Document-layout#viewbox-access) (type `[float]`)
+* [`viewbox`](Document-layout#page-creation) (type `[float]`)
+* [`width`](Document-layout#viewbox-access) (type `float`)
+* [`width`](Document-layout#page-creation) (type `float`)

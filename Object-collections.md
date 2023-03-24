@@ -48,9 +48,9 @@ Layers support the same methods as Python lists.  Hence, additional objects can 
 
 *Example*:
 ```Python
-c1 = circle((width/2, height*3/4), 100, fill='red')
+c1 = circle((canvas.width/2, canvas.height*3/4), 100, fill='red')
 l2 = layer('My new layer')
-c2 = circle((width/2, height/4), 100, fill='blue')
+c2 = circle((canvas.width/2, canvas.height/4), 100, fill='blue')
 l2.append(c2)
 ```
 ![layer](https://user-images.githubusercontent.com/650041/153736232-283b195b-df25-47b2-86c2-ab6c756b4900.png)

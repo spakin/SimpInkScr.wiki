@@ -1,14 +1,5 @@
 This page presents a set of miscellaneous Simple Inkscape Scripting features that don't fit into any of the other sections of the documentation.
 
-Document dimensions
-===================
-
-The document's width and height are provided in pre-defined variables:
-
-**Variable**: `width` (type `float`)
-
-**Variable**: `height` (type `float`)
-
 Unit conversions
 ================
 
@@ -34,7 +25,7 @@ short_ht = 4*mm
 tall_ht = 7*mm
 margin = 5*mm
 font_size = 10*pt
-n_ticks = (width - 2*margin)/mm
+n_ticks = (canvas.width - 2*margin)/mm
 n_ticks = int(n_ticks/10)*10 + 1
 
 # Draw a ruler with labeled tick marks.
@@ -47,7 +38,7 @@ for i in range(0, n_ticks):
         line((pos, 0), (pos, short_ht))
     if i%10 == 0:
         text(str(i//10), (pos, tall_ht + font_size),
-             font_family='DejaVu Sans, Calibri, sans-serif',
+             font_family=['DejaVu Sans', 'Calibri', 'sans-serif'],
              font_height=font_size, text_anchor='middle')
 ```
 ![ruler](https://user-images.githubusercontent.com/650041/153736248-f66e246d-caf5-4f47-b334-030fb4335c6b.png)
@@ -139,7 +130,7 @@ Hence, programs can invoke functions such as `cos(rad)` and `uniform(a, b)`, con
 Object bounding boxes
 =====================
 
-All of the shapes created by functions described in the [Shapes](#shapes) section support the following method:
+All of the shapes created by functions described in the [[Shape construction]] section support the following method:
 
 **Method**: `bounding_box()`
 
@@ -151,7 +142,7 @@ Computing the bounding box of a piece of text is challenging because the boundin
 ```Python
 pts = []
 for i in range(100):
-    pts.append((uniform(width/4, width*3/4), uniform(height/4, height*3/4)))
+    pts.append((uniform(canvas.width/4, canvas.width*3/4), uniform(canvas.height/4, canvas.height*3/4)))
 scribble = polyline(pts, stroke='#008000', stroke_width=2)
 bb = scribble.bounding_box()
 rect(bb.minimum, bb.maximum, stroke='#ff4040', stroke_width=4)
@@ -195,7 +186,7 @@ Inkscape lets users include guide lines in a document.  Guides facilitate precis
 *Example*:
 ```Python
 g1 = guide((0, 0), 10)
-g2 = guide((width, height), 10, color='#00ff00')
+g2 = guide((canvas.width, canvas.height), 10, color='#00ff00')
 guides.extend([g1, g2])
 ```
 ![guides](https://user-images.githubusercontent.com/650041/158116250-be9d9afc-0941-47bf-b748-f8d84e01405d.png)

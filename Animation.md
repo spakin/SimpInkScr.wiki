@@ -38,8 +38,8 @@ def make_rect(center, fill, edge=100):
                 fill=fill)
 
 r1 = make_rect((50, 50), '#aade87')
-r2 = make_rect((width/2, height/2), '#9955ff')
-r3 = make_rect((width - 50, height - 50), '#d35f5f')
+r2 = make_rect((canvas.width/2, canvas.height/2), '#9955ff')
+r3 = make_rect((canvas.width - 50, canvas.height - 50), '#d35f5f')
 
 r1.animate([r2, r3], duration='3s')
 ```
@@ -90,7 +90,7 @@ r1.animate(r3, duration='4s', attr_filter=lambda a: a not in ['x', 'y'])
 Finally, object transforms can also be animated, as demonstrated by the following, which creates an `r4` that is scaled, rotated, and translated, and transitions `r1` to use that transform.  Delete the base example's definitions of `r2` and `r3` first, as those rectangles are not used here.
 ```Python
 r4 = make_rect((0, 0), '#5599ff')
-r4.transform = 'translate(%.5f, %.5f) rotate(200) scale(2)' % (width/2, height/2)
+r4.transform = 'translate(%.5f, %.5f) rotate(200) scale(2)' % (canvas.width/2, canvas.height/2)
 r1.animate(r4, duration='3s')
 ```
 ![animate-transform](https://user-images.githubusercontent.com/650041/153736206-5a41ef76-f18c-4c43-8a4c-466abc8d2056.png)

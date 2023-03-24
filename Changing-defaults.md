@@ -43,7 +43,7 @@ The default style for most shapes is `stroke='black', fill='none'`.  Text has an
 *Example*:
 ```Python
 style(stroke='red', stroke_width=2, stroke_dasharray='5,5')
-cx, cy = width/2, height/2
+cx, cy = canvas.width/2, canvas.height/2
 for d in range(200, 20, -20):
     gray = 255 - int(d*255/200)
     shade = '#%02x%02x%02x' % (gray, gray, gray)

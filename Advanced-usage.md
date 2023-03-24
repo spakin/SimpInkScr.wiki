@@ -16,17 +16,6 @@ svg_root.title = 'My beautiful drawing'
 
 That sets the document title in both a top-level [`<title>`](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/title) element and as a tag within the document's [`<metadata>`](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/metadata) block.
 
-As a slightly more sophisticated example, the following code sets the page size to A5 paper and hides the grid:
-
-*Example*:
-```Python
-svg_root.set('width', '148mm')
-svg_root.set('height', '210mm')
-width, height = svg_root.width, svg_root.height
-svg_root.set('viewBox', '0 0 %.0f %.0f' % (width, height))
-svg_root.namedview.set('showgrid', 'false')
-```
-
 Simple Inkscape Scripting additionally makes available to scripts its own extension object:
 
 **Variable**: `extension` (type [`inkex.EffectExtension`](https://inkscape-extensions-guide.readthedocs.io/en/latest/inkex-modules.html#inkex.extensions.EffectExtension))

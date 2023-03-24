@@ -8,7 +8,7 @@ Draw a circle with center `(cx, cy)` and radius `radius`.
 
 *Example*:
 ```Python
-circle((width/2, height/2), 50)
+circle((canvas.width/2, canvas.height/2), 50)
 ```
 ![circle](https://user-images.githubusercontent.com/650041/153736210-26fca7b7-1cb1-41aa-82b2-47e25c15ac77.png)
 
@@ -18,7 +18,7 @@ Draw an ellipse with center `(cx, cy)` and radii `rx` and `ry`.
 
 *Example*:
 ```Python
-ellipse((width/2, height/2), (75, 50))
+ellipse((canvas.width/2, canvas.height/2), (75, 50))
 ```
 ![ellipse](https://user-images.githubusercontent.com/650041/153736216-3d694994-903b-4c43-912d-d522823faf22.png)
 
@@ -30,7 +30,7 @@ Draw a rectangle from `(x1, y1)` to `(x2, y2)`.  If `round` is provided, produce
 
 *Example*:
 ```Python
-rect((width/2 - 50, height/2 - 30), (width/2 + 50, height/2 + 30))
+rect((canvas.width/2 - 50, canvas.height/2 - 30), (canvas.width/2 + 50, canvas.height/2 + 30))
 ```
 ![rect](https://user-images.githubusercontent.com/650041/153736246-a915a831-7632-4da6-9354-57d0e9758533.png)
 
@@ -42,7 +42,7 @@ Draw a line from `(x1, y1)` to `(x2, y2)`.
 
 *Example*:
 ```Python
-line((width, 0), (0, height))
+line((canvas.width, 0), (0, canvas.height))
 ```
 ![line](https://user-images.githubusercontent.com/650041/153736233-659ba4eb-b630-44f0-b5b3-a772f144c09c.png)
 
@@ -96,7 +96,7 @@ Draw an arc as a segment of an ellipse with center `(cx, cy)` and radii `rx` and
 
 *Example*:
 ```Python
-arc((width/2, height/2), 100, (pi/5, 9*pi/5), 'slice', fill='yellow', stroke_width=2)
+arc((canvas.width/2, canvas.height/2), 100, (pi/5, 9*pi/5), 'slice', fill='yellow', stroke_width=2)
 ```
 ![arc](https://user-images.githubusercontent.com/650041/153736207-5db99e92-5cdd-4e25-863a-b69e855e2bf7.png)
 
@@ -144,7 +144,7 @@ Draw a piece of text starting at coordinates `(x, y)`.  The text can be aligned 
 
 *Example*:
 ```Python
-text('Simple Inkscape Scripting', (0, height), font_size='36pt')
+text('Simple Inkscape Scripting', (0, canvas.height), font_size='36pt')
 ```
 ![text](https://user-images.githubusercontent.com/650041/153736258-70c4fd44-f851-4f2e-b81c-06004657a0f4.png)
 
@@ -154,7 +154,7 @@ Append to a previous piece of text, possibly changing the style.  The starting c
 
 *Example*:
 ```Python
-t = text('Hello, ', (width/2, height/2), font_size='24pt', text_anchor='middle')
+t = text('Hello, ', (canvas.width/2, canvas.height/2), font_size='24pt', text_anchor='middle')
 t.add_text('Inkscape', font_weight='bold', fill='#800000')
 t.add_text('!!!')
 ```

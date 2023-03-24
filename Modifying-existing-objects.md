@@ -231,7 +231,7 @@ All of the previously applied transformations are reapplied *after* the rotation
 Replacing the entire transformation
 -----------------------------------
 
-An alternative to the `translate`, `rotate`, `scale`, and `skew` method is the following property, which can be both read and assigned:
+An alternative to the `translate`, `rotate`, `scale`, and `skew` methods is the following property, which can be both read and assigned:
 
 **Property**: `transform` (type [`inkex.Transform`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html#inkex.transforms.Transform))
 
@@ -240,20 +240,20 @@ For convenience, a string assigned to `transform` will be converted automaticall
 *Example* (providing a string for the `transform` argument):
 ```Python
 rect((-200, -200), (200, 200), fill='#d7f4ee',
-     transform='translate(%g, %g) rotate(30)' % (width/2, height/2))
+     transform='translate(%g, %g) rotate(30)' % (canvas.width/2, canvas.height/2))
 ```
 ![transform-property](https://user-images.githubusercontent.com/650041/153736263-f51d4510-eb04-483f-b9a1-6083e9b89be5.png)
 
 *Example* (assigning a string to the `transform` property):
 ```Python
 r = rect((-200, -200), (200, 200), fill='#d7f4ee')
-r.transform = 'translate(%g, %g) rotate(30)' % (width/2, height/2)
+r.transform = 'translate(%g, %g) rotate(30)' % (canvas.width/2, canvas.height/2)
 ```
 
 *Example* (invoking methods on the `transform` property):
 ```Python
 r = rect((-200, -200), (200, 200), fill='#d7f4ee')
-r.transform = r.transform.add_translate(width/2, height/2)
+r.transform = r.transform.add_translate(canvas.width/2, canvas.height/2)
 r.transform = r.transform.add_rotate(30)
 ```
 
@@ -263,7 +263,7 @@ Note that transformations are applied left-to-right.  Therefore, even though the
 ```Python
 r = rect((-200, -200), (200, 200), fill='#d7f4ee')
 r.transform = inkex.Transform('rotate(30)') * r.transform
-r.transform = inkex.Transform('translate(%g, %g)' % (width/2, height/2)) * r.transform
+r.transform = inkex.Transform('translate(%g, %g)' % (canvas.width/2, canvas.height/2)) * r.transform
 ```
 With explicit use of the `*` operator, transformations can be specified in the order they will be applied, as in the above.
 

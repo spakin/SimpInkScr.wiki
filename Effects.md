@@ -105,7 +105,7 @@ The remaining arguments specify the parameters as defined in the Filter Effects 
 ```Python
 blur = filter_effect('Make Blurry')
 blur.add('GaussianBlur', stdDeviation=10, edgeMode='duplicate')
-circle((width/2, height/2), 100, fill='yellow', stroke='black',
+circle((canvas.width/2, canvas.height/2), 100, fill='yellow', stroke='black',
        stroke_width=5, filter=blur)
 ```
 ![filter-blur](https://user-images.githubusercontent.com/650041/153736217-bdb63317-4fc5-4c95-81af-39c496b0d8ba.png)
