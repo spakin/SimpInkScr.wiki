@@ -340,8 +340,8 @@ The following example draws a 10×10 grid of completely random RGB colors:
 edge = 3*mm
 for y in range(10):
     for x in range(10):
-        rect((x*edge, y*edge), ((x + 1)*edge, (y + 1)*edge),
-             stroke='none', fill=randcolor())
+        rect((x*edge, y*edge), ((x + 1)*edge, (y + 1)*edge), stroke='none',
+             fill=randcolor())
 ```
 ![randcolor](https://user-images.githubusercontent.com/650041/227416413-134d9d67-4a70-45a2-9b25-3c28a83945d6.png)
 
@@ -352,8 +352,8 @@ for y in range(10):
 edge = 3*mm
 for y in range(10):
     for x in range(10):
-        rect((x*edge, y*edge), ((x + 1)*edge, (y + 1)*edge),
-             stroke='none', fill=randcolor(['blueviolet', 'moccasin', 'lightseagreen', 'skyblue', 'crimson'], space='named'))
+        rect((x*edge, y*edge), ((x + 1)*edge, (y + 1)*edge), stroke='none',
+             fill=randcolor(['blueviolet', 'moccasin', 'lightseagreen', 'skyblue', 'crimson'], space='named'))
 ```
 ![randcolor-named](https://user-images.githubusercontent.com/650041/227418380-1abd1872-12fa-4ad2-b68a-090bede38586.png)
 
@@ -364,8 +364,8 @@ Colors can be limited to ["web-safe" colors](https://en.wikipedia.org/wiki/Web_c
 edge = 3*mm
 for y in range(10):
     for x in range(10):
-        rect((x*edge, y*edge), ((x + 1)*edge, (y + 1)*edge),
-             stroke='none', fill=randcolor(range(0, 256, 51)))
+        rect((x*edge, y*edge), ((x + 1)*edge, (y + 1)*edge), stroke='none',
+             fill=randcolor(range(0, 256, 51)))
 ```
 ![randcolor-web-safe](https://user-images.githubusercontent.com/650041/227418606-5d15e9fe-983b-4d2b-bc1f-b1178a4ceb03.png)
 
@@ -376,8 +376,8 @@ Colors can be limited to pastels by requiring each color channel to have a value
 edge = 3*mm
 for y in range(10):
     for x in range(10):
-        rect((x*edge, y*edge), ((x + 1)*edge, (y + 1)*edge),
-             stroke='none', fill=randcolor(range(128, 256)))
+        rect((x*edge, y*edge), ((x + 1)*edge, (y + 1)*edge), stroke='none',
+             fill=randcolor(range(128, 256)))
 ```
 ![randcolor-pastels](https://user-images.githubusercontent.com/650041/227419598-72622b17-01c0-4f69-b6a8-78ea3f1ec5c8.png)
 
@@ -388,7 +388,7 @@ Separately specifying per-channel RGB values enables colors to be drawn from dif
 edge = 3*mm
 for y in range(10):
     for x in range(10):
-        rect((x*edge, y*edge), ((x + 1)*edge, (y + 1)*edge),
-             stroke='none', fill=randcolor(range(256), range(128), [0]))
+        rect((x*edge, y*edge), ((x + 1)*edge, (y + 1)*edge), stroke='none',
+             fill=randcolor(range(256), range(128), [0]))
 ```
 ![randcolor-autumn](https://user-images.githubusercontent.com/650041/227420108-4a3d7ab0-607a-429e-811a-33d5634b5342.png)
