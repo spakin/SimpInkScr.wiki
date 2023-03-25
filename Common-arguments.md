@@ -60,11 +60,11 @@ circle((225, 225), 25, fill='red', conn_avoid=True)
 Clipping paths
 ==============
 
-All of the functions presented under [[Shape construction]] and [[Copying objects]] accept an additional `clip_path` parameter, which specifies an object to use as a clipping path.  This object is normally created using the following function, also called `clip_path`:
+All of the functions presented under [[Shape construction]] and [[Copying objects]] accept an additional `clip_path` parameter, which specifies one or more objects to use as a clipping path.  This object is normally created using the following function, also called `clip_path`:
 
 **Function**: `clip_path(obj, clip_units)`
 
-`obj` is an object created using any of the [[Shape construction]] and [[Copying objects]] functions and that defines the shape of the clipping path.  `obj` ceases being visible once passed to `clip_path`.  The optional `clip_units` parameter must be either `userSpaceOnUse` (the default) or `objectBoundingBox` and specifies whether the coordinates used in `obj` should represent absolute coordinates or coordinates relative to the target object's bounding box, scaled to (0, 0)–(1, 1).
+`obj` is an object or list of objects created using any of the [[Shape construction]] and [[Copying objects]] functions and that defines the shape of the clipping path.  `obj` ceases being visible once passed to `clip_path`.  The optional `clip_units` parameter must be either `userSpaceOnUse` (the default) or `objectBoundingBox` and specifies whether the coordinates used in `obj` should represent absolute coordinates or coordinates relative to the target object's bounding box, scaled to (0, 0)–(1, 1).
 
 *Example*:
 ```Python
@@ -81,11 +81,11 @@ For convenience, a shape function's `clip_path` parameter can accept a shape obj
 Masks
 =====
 
-All of the functions presented under [[Shape construction]] and [[Copying objects]] accept an additional `mask` parameter, which specifies an object to use as a transparency mask.  This object is normally created using the following function, also called `mask`:
+All of the functions presented under [[Shape construction]] and [[Copying objects]] accept an additional `mask` parameter, which specifies one or more objects to use as a transparency mask.  A mask object is normally created using the following function, also called `mask`:
 
 **Function**: `mask(obj, mask_units)`
 
-`obj` is an object created using any of the [[Shape construction]] and [[Copying objects]] functions and that defines the shape and transparency characteristics of the mask.  `obj` ceases being visible once passed to `mask`.  The optional `mask_units` parameter must be either `userSpaceOnUse` (the default) or `objectBoundingBox` and specifies whether the coordinates used in `obj` should represent absolute coordinates or coordinates relative to the target object's bounding box, scaled to (0, 0)–(1, 1).
+`obj` is an object or list of objects created using any of the [[Shape construction]] and [[Copying objects]] functions and that defines the shape and transparency characteristics of the mask.  `obj` ceases being visible once passed to `mask`.  The optional `mask_units` parameter must be either `userSpaceOnUse` (the default) or `objectBoundingBox` and specifies whether the coordinates used in `obj` should represent absolute coordinates or coordinates relative to the target object's bounding box, scaled to (0, 0)–(1, 1).
 
 Portions of a mask object that are colored white are fully opaque; portions of a mask object that are colored black are fully transparent; and grays lie in between.
 
