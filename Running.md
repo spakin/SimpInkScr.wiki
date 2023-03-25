@@ -61,7 +61,11 @@ python "$SISDIR/simple_inkscape_scripting.py" --py-source=my-script.py --output=
 ```
 (where `SISDIR` may be something like `$HOME/.config/inkscape/extensions/simple_inkscape_scripting/simpinkscr`).
 
-Script-specific arguments can be included on the command line after the name of the input file.  These are made available to scripts via the `user_args` global variable, which is an array of strings.  As an example, the following script accepts a width, a height, and a color and draws a rectangle of the specified size and color:
+Script-specific arguments can be included on the command line after the name of the input file.  These are made available to scripts via the `user_args` global variable, which is a list of strings.
+
+**Variable**: `user_args` (type `[string]`)
+
+As an example, the following script accepts a width, a height, and a color and draws a rectangle of the specified size and color:
 
 ```Python
 wd, ht = float(user_args[0]), float(user_args[1])

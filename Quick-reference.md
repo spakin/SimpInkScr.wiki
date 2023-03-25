@@ -89,6 +89,7 @@ Variables
 * [`extension`](Advanced-usage#direct-svg-access) (type [`inkex.EffectExtension`](https://inkscape-extensions-guide.readthedocs.io/en/latest/inkex-modules.html#inkex.extensions.EffectExtension))
 * [`guides`](Other-features#guides) (type `list`)
 * [`svg_root`](Advanced-usage#direct-svg-access) (type [`inkex.SvgDocumentElement`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.elements._svg.html))
+* [`user_args`](Running#command-line-execution) (type `[string]`)
 
 Properties
 ----------
