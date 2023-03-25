@@ -1,6 +1,6 @@
 Simple Inkscape Scripting is an extension for the [Inkscape](https://inkscape.org/) vector-graphics application that facilitates scripting of graphical objects in Python.  Once created, these objects can be manipulated in Inkscape's GUI like any other objects.
 
-Although any valid Python code can be entered into Simple Inkscape Scripting's *Python code* field or included in the file named by *Python file*, the intention is that such code largely will comprise calls to the functions described on the following pages.  A terser, [[quick reference guide|Quick reference]] is also available.
+A [[quick reference guide|Quick reference]] summarizes all of the functions and variables that Simple Inkscape Scripting provides.  The pages listed below organize Simple Inkscape Scripting's features by category and discuss each feature in depth.
 
 # Contents
 * [[Running]] (Simple Inkscape Scripting invocation)
