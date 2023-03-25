@@ -39,11 +39,9 @@ style(stroke='none', fill='black')
 for y in range(30, int(canvas.height) - 30, 60):
     for x in range(30, int(canvas.width) - 30, 60):
         smiley = make_smiley(randcolor(range(225, 256), range(225, 256), [0]))
-        xform = inkex.Transform()
-        xform.add_translate(x, y)
-        xform.add_scale(uniform(0.8, 1.1))
-        xform.add_rotate(uniform(-10, 10))
-        smiley.transform = xform
+        smiley.rotate(uniform(-10, 10))
+        smiley.scale(uniform(0.8, 1.1))
+        smiley.translate((x, y))
 ```
 
 The result looks like the following:
