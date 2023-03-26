@@ -14,6 +14,7 @@ Functions
 * [`duplicate`](Copying-objects#duplicates)`(obj)`
 * [`ellipse`](Shape-construction#circles-and-ellipses)`((cx. cy), (rx, ry))`
 * [`filter_effect`](Effects#filters)`(name, pt1, pt2, filter_units, primitive_units, auto_region)`
+* [`foreign`](Advanced-usage#foreign-xml)`((x1, y1), (x2, y2), xml)`
 * [`group`](Object-collections#groups)`([obj, …])`
 * [`guide`](Other-features#guides)`((x, y), angle, color)`
 * [`hyperlink`](Other-features#hyperlinks)`(objs, href, title, target, mime_type)`

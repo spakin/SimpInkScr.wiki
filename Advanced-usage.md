@@ -60,3 +60,39 @@ obj.set('d', obj.path.rotate(15, inkex.Vector2d(61, 196)))
 ![get_inkex_object](https://user-images.githubusercontent.com/650041/153736227-49f9279a-94fc-4d26-b471-a99b3beacc04.png)
 
 The preceding example draws two identical wavy paths, one purple and one magenta.  It extracts the [`inkex.PathElement`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.elements._polygons.html#inkex.elements._polygons.PathElement) from the latter and invokes [`rotate`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.paths.html#inkex.paths.Path.rotate) on its `path` member.  Doing so modifies all of the path commands—in contrast to attaching a rotation transform to an unmodified path.
+
+Foreign XML
+===========
+
+SVG supports the ability to embed "foreign" (non-SVG) XML within a rectangular region of the image.  While Inkscape currently does not display foreign XML—or even acknowledge its existence in the GUI—other SVG renders may.
+
+**Function**: `foreign((x1, y1), (x2, y2), xml)`
+
+Place foreign XML string `xml` within the rectangle extending from `(x1, y1)` to `(x2, y2)`.  `xml` must represent a single, well-formed, XML element and normally will need to specify its XML namespace.  `foreign` is a [[shape constructor|Shape construction]] so it accepts the same [[common arguments|Common arguments]] as all other shapes.  (Only a few have any impact, however.)
+
+`foreign` is most commonly used to embed HTML within an image,  Although Inkscape does not render HTML foreign objects, all modern web browsers do.  Hence, the output of the following example is best viewed in a web browser.
+
+*Example*:
+```Python
+rect((10, 10), (390, 210), round=25, fill='#e7e8e3', stroke_width='2px')
+foreign((20, 20), (380, 200), '''\
+<div xmlns="http://www.w3.org/1999/xhtml">
+  <h1>Test of foreign XML</h1>
+
+  <table border="1px">
+    <tbody>
+      <tr><td>Did</td> <td>this</td> <td>work?</td></tr>
+      <tr><td>Yes,</td> <td>it</td> <td>did!</td></tr>
+      <tr><td>Hurrah!</td> <td>Hurrah!</td> <td>Hooray!</td></tr>
+    </tbody>
+  </table>
+</div>
+''')
+```
+![foreign](https://user-images.githubusercontent.com/650041/227760354-a19bb1e7-a765-4928-8bcd-5ac290cf348e.png)
+
+Note that
+
+1. The code overlays a foreign object atop an ordinary SVG rounded rectangle.
+2. The top-level XML element, `<div>`, specifies that it and its children represent XML elements taken from the HTML namespace (http://www.w3.org/1999/xhtml).
+3. Arbitrary HTML fragments are allowed.  This example uses an `<h1>` and a `<table>` element.
