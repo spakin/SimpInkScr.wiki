@@ -101,7 +101,7 @@ Properties
 * [`contributors`](Metadata) (type `str`)
 * [`coverage`](Metadata) (type `str`)
 * [`creator`](Metadata) (type `str`)
-* [`date`](Metadata) (type [[`date`](Metadata)`time.datetime`](https://docs.python.org/3/library/datetime.html#datetime-objects))
+* [`date`](Metadata) (type [`datetime.datetime`](https://docs.python.org/3/library/datetime.html#datetime-objects))
 * [`description`](Metadata) (type `str`)
 * [`height`](Document-layout#viewbox-access) (type `float`)
 * [`height`](Document-layout#page-creation) (type `float`)
