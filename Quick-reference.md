@@ -90,6 +90,7 @@ Variables
 * [`extension`](Advanced-usage#direct-svg-access) (type [`inkex.EffectExtension`](https://inkscape-extensions-guide.readthedocs.io/en/latest/inkex-modules.html#inkex.extensions.EffectExtension))
 * [`guides`](Other-features#guides) (type `list`)
 * [`metadata`](Metadata) (type `SimpleMetadata`)
+* [`script_filename`](Other-features#script-filename) (type `str`)
 * [`svg_root`](Advanced-usage#direct-svg-access) (type [`inkex.SvgDocumentElement`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.elements._svg.html))
 * [`user_args`](Running#command-line-execution) (type `[string]`)
 
@@ -101,7 +102,7 @@ Properties
 * [`contributors`](Metadata) (type `str`)
 * [`coverage`](Metadata) (type `str`)
 * [`creator`](Metadata) (type `str`)
-* [`date`](Metadata) (type [`datetime.datetime`](https://docs.python.org/3/library/datetime.html#datetime-objects))
+* [`date`](Metadata) (type [[`date`](Metadata)`time.datetime`](https://docs.python.org/3/library/datetime.html#datetime-objects))
 * [`description`](Metadata) (type `str`)
 * [`height`](Document-layout#viewbox-access) (type `float`)
 * [`height`](Document-layout#page-creation) (type `float`)

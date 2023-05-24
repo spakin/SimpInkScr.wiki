@@ -392,3 +392,12 @@ for y in range(10):
              fill=randcolor(range(256), range(128), [0]))
 ```
 ![randcolor-autumn](https://user-images.githubusercontent.com/650041/227420108-4a3d7ab0-607a-429e-811a-33d5634b5342.png)
+
+Source filename
+===============
+
+Simple Inkscape Scripting makes available via the following variable the absolute filename of the script itself:
+
+**Variable**: `script_filename` (type `str`)
+
+If the script is entered into the GUI's _Python code_ box rather than read from a file, `script_filename` will be `None`.
