@@ -82,7 +82,7 @@ Methods
 * [`translate_path`](Modifying-existing-objects#transforming-a-path)`((x, y))`
 * [`ungroup`](Object-collections#groups)`()` or [`ungroup`](Object-collections#groups)`(obj)` or [`ungroup`](Object-collections#groups)`([obj, …])`
 * [`unremove`](Modifying-existing-objects#removing-an-existing-object)`()`
-* [`z_order`](Other-features#stacking-order)`(target, n)`
+* [`z_order`](Modifying-existing-objects#changing-stacking-order)`(target, n)`
 
 Variables
 ---------
