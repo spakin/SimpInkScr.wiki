@@ -71,7 +71,7 @@ Methods
 * [`scale_path`](Modifying-existing-objects#transforming-a-path)`(factor, anchor)`
 * [`skew`](Modifying-existing-objects#applying-individual-transformations)`((sx, sy), anchor, first)`
 * [`skew_path`](Modifying-existing-objects#transforming-a-path)`((sx, sy), anchor)`
-* [`style`](Modifying-existing-objects#altering-a-shape's-style)`(key=value, …)`
+* [`style`](Modifying-existing-objects#altering-a-shapes-style)`(key=value, …)`
 * [`svg`](Other-features#debug-output)`(xmlns, pretty_print)`
 * [`svg_get`](Modifying-existing-objects#svg-level-attribute-modifications)`(attr, as_str)`
 * [`svg_set`](Modifying-existing-objects#svg-level-attribute-modifications)`(attr, val)`
