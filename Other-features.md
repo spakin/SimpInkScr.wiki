@@ -1,49 +1,16 @@
 This page presents a set of miscellaneous Simple Inkscape Scripting features that don't fit into any of the other sections of the documentation.
 
-Unit conversions
-================
+Preloaded Python packages
+=========================
 
-SVG works in nominal "pixel" units.  Because it is sometimes more convenient to work in absolute units, Simple Inkscape Scripting predefines the following conversion constants:
-
-| Unit   | Value    |
-| :----- | -------: |
-| `px`   |  1.00000 |
-| `mm`   |  3.77953 |
-| `cm`   | 37.79528 |
-| `pt`   |  1.33333 |
-| `inch` | 96.00000 |
-
-(`inch` is used instead of `in` because `in` is a Python keyword.)
-
-Using those constants, one can write `17*mm` to represent 17 millimeters or `3.5*inch` to represent 3½ inches.  The following example extensively uses constants to draw a metric ruler that spans the width of the page:
-
-*Example*:
+Because they are likely to be used quite frequently for drawing repetitive objects, Simple Inkscape Scripting imports Python's [`math`](https://docs.python.org/3/library/math.html) and [`random`](https://docs.python.org/3/library/random.html) packages and `inkex`'s [`paths`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.paths.html) package and [`transforms.Transform`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html) object into the program's namespace with
 ```Python
-# Define various parameters for rendering a ruler.
-ruler_ht = 2.5*cm
-short_ht = 4*mm
-tall_ht = 7*mm
-margin = 5*mm
-font_size = 10*pt
-n_ticks = (canvas.width - 2*margin)/mm
-n_ticks = int(n_ticks/10)*10 + 1
-
-# Draw a ruler with labeled tick marks.
-rect((0, 0), (width, ruler_ht), stroke_width=2, fill='#fff6d5')
-for i in range(0, n_ticks):
-    pos = i*mm + margin
-    if i%5 == 0:
-        line((pos, 0), (pos, tall_ht))
-    else:
-        line((pos, 0), (pos, short_ht))
-    if i%10 == 0:
-        text(str(i//10), (pos, tall_ht + font_size),
-             font_family=['DejaVu Sans', 'Calibri', 'sans-serif'],
-             font_height=font_size, text_anchor='middle')
+from math import *
+from random import *
+from inkex.paths import *
+from inkex.transforms import Transform
 ```
-![ruler](https://user-images.githubusercontent.com/650041/153736248-f66e246d-caf5-4f47-b334-030fb4335c6b.png)
-
-GitHub may have resized the image shown above.  Run the code in Inkscape to view it at its unscaled size.  Right-clicking on the image and selecting *Open image in new tab* may also work.
+Hence, programs can invoke functions such as `cos(rad)` and `uniform(a, b)`, constants such as `pi`, and path-element constructors such as `Move` and `Line` without having to import any packages or prefix those names with their package name.
 
 Debug output
 ============
@@ -115,17 +82,50 @@ Given that definition, `print(rough_dilate.svg())` outputs the following string:
 </filter>
 ```
 
-Preloaded Python packages
-=========================
+Unit conversions
+================
 
-Because they are likely to be used quite frequently for drawing repetitive objects, Simple Inkscape Scripting imports Python's [`math`](https://docs.python.org/3/library/math.html) and [`random`](https://docs.python.org/3/library/random.html) packages and `inkex`'s [`paths`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.paths.html) package and [`transforms.Transform`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html) object into the program's namespace with
+SVG works in nominal "pixel" units.  Because it is sometimes more convenient to work in absolute units, Simple Inkscape Scripting predefines the following conversion constants:
+
+| Unit   | Value    |
+| :----- | -------: |
+| `px`   |  1.00000 |
+| `mm`   |  3.77953 |
+| `cm`   | 37.79528 |
+| `pt`   |  1.33333 |
+| `inch` | 96.00000 |
+
+(`inch` is used instead of `in` because `in` is a Python keyword.)
+
+Using those constants, one can write `17*mm` to represent 17 millimeters or `3.5*inch` to represent 3½ inches.  The following example extensively uses constants to draw a metric ruler that spans the width of the page:
+
+*Example*:
 ```Python
-from math import *
-from random import *
-from inkex.paths import *
-from inkex.transforms import Transform
+# Define various parameters for rendering a ruler.
+ruler_ht = 2.5*cm
+short_ht = 4*mm
+tall_ht = 7*mm
+margin = 5*mm
+font_size = 10*pt
+n_ticks = (canvas.width - 2*margin)/mm
+n_ticks = int(n_ticks/10)*10 + 1
+
+# Draw a ruler with labeled tick marks.
+rect((0, 0), (width, ruler_ht), stroke_width=2, fill='#fff6d5')
+for i in range(0, n_ticks):
+    pos = i*mm + margin
+    if i%5 == 0:
+        line((pos, 0), (pos, tall_ht))
+    else:
+        line((pos, 0), (pos, short_ht))
+    if i%10 == 0:
+        text(str(i//10), (pos, tall_ht + font_size),
+             font_family=['DejaVu Sans', 'Calibri', 'sans-serif'],
+             font_height=font_size, text_anchor='middle')
 ```
-Hence, programs can invoke functions such as `cos(rad)` and `uniform(a, b)`, constants such as `pi`, and path-element constructors such as `Move` and `Line` without having to import any packages or prefix those names with their package name.
+![ruler](https://user-images.githubusercontent.com/650041/153736248-f66e246d-caf5-4f47-b334-030fb4335c6b.png)
+
+GitHub may have resized the image shown above.  Run the code in Inkscape to view it at its unscaled size.  Right-clicking on the image and selecting *Open image in new tab* may also work.
 
 Object bounding boxes
 =====================
@@ -150,6 +150,82 @@ rect(bb.minimum, bb.maximum, stroke='#ff4040', stroke_width=4)
 ![bounding_box](https://user-images.githubusercontent.com/650041/153736209-93c46c25-2683-4402-8e9e-acfb41c0d8d2.png)
 
 The preceding code draws a random polyline with 100 segments in green.  It then computes the polyline's bounding box and renders it as a red rectangle.
+
+Random color generation
+=======================
+
+Simple Inkscape Scripting provides a convenience function for selecting a random color and returning it as an [`inkex.colors.Color`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.colors.html#inkex.colors.Color).
+
+**Function**: `randcolor([values, …], [space])`
+
+`space` specifies the color space.  It must be one of `rgb` (the default) or `named`.  `rgb` represents colors expressed in terms of red, green, and blue color components; `named` represents colors by name.  The function accepts zero or more `values`, which are lists of values that can be assigned to each color channel.  The following table provides information about each color space:
+
+| Space   | #Channels | Channel values | Default channel values                            |
+| :------ | --------: | :------------- | :------------------------------------------------ |
+| `rgb`   |         3 | [0, 255]       | `range(256)`, `range(256)`, `range(256)`          |
+| `named` |         1 | [SVG named colors](https://www.w3.org/TR/2013/WD-SVG2-20130409/single-page.html#types-ColorKeywords) |`['aliceblue', 'antiquewhite', …, 'yellowgreen']` |
+
+In the case of `rgb`, each channel defaults to the previous channel's range.  Hence, `randcolor(range(0, 256, 32))` is shorthand for `randcolor(range(0, 256, 32), range(0, 256, 32), range(0, 256, 32))`.
+
+The following example draws a 10×10 grid of completely random RGB colors:
+
+*Example*:
+```Python
+edge = 3*mm
+for y in range(10):
+    for x in range(10):
+        rect((x*edge, y*edge), ((x + 1)*edge, (y + 1)*edge), stroke='none',
+             fill=randcolor())
+```
+![randcolor](https://user-images.githubusercontent.com/650041/227416413-134d9d67-4a70-45a2-9b25-3c28a83945d6.png)
+
+`randcolor` can be instructed as follows to select from a list of named colors:
+
+*Example*:
+```Python
+edge = 3*mm
+for y in range(10):
+    for x in range(10):
+        rect((x*edge, y*edge), ((x + 1)*edge, (y + 1)*edge), stroke='none',
+             fill=randcolor(['blueviolet', 'moccasin', 'lightseagreen', 'skyblue', 'crimson'], space='named'))
+```
+![randcolor-named](https://user-images.githubusercontent.com/650041/227418380-1abd1872-12fa-4ad2-b68a-090bede38586.png)
+
+Colors can be limited to ["web-safe" colors](https://en.wikipedia.org/wiki/Web_colors#Web-safe_colors) by restricting the three RGB channels to certain values:
+
+*Example*:
+```Python
+edge = 3*mm
+for y in range(10):
+    for x in range(10):
+        rect((x*edge, y*edge), ((x + 1)*edge, (y + 1)*edge), stroke='none',
+             fill=randcolor(range(0, 256, 51)))
+```
+![randcolor-web-safe](https://user-images.githubusercontent.com/650041/227418606-5d15e9fe-983b-4d2b-bc1f-b1178a4ceb03.png)
+
+Colors can be limited to pastels by requiring each color channel to have a value of at least 128:
+
+*Example*:
+```Python
+edge = 3*mm
+for y in range(10):
+    for x in range(10):
+        rect((x*edge, y*edge), ((x + 1)*edge, (y + 1)*edge), stroke='none',
+             fill=randcolor(range(128, 256)))
+```
+![randcolor-pastels](https://user-images.githubusercontent.com/650041/227419598-72622b17-01c0-4f69-b6a8-78ea3f1ec5c8.png)
+
+Separately specifying per-channel RGB values enables colors to be drawn from different palettes:
+
+*Example*:
+```Python
+edge = 3*mm
+for y in range(10):
+    for x in range(10):
+        rect((x*edge, y*edge), ((x + 1)*edge, (y + 1)*edge), stroke='none',
+             fill=randcolor(range(256), range(128), [0]))
+```
+![randcolor-autumn](https://user-images.githubusercontent.com/650041/227420108-4a3d7ab0-607a-429e-811a-33d5634b5342.png)
 
 Hyperlinks
 ==========
@@ -321,82 +397,6 @@ Saving the current document to a file
 
 Save the current document to an SVG file.  If `file` is `None` (the default), use the document's current filename.  (If the document has not yet been given a filename, throw a `RuntimeError`.)  If `file` is a string, use that as the filename and write (or overwrite) that file.  Finally, if `file` is an open file object, write the current document to that file object.
 
-Random color generation
-=======================
-
-Simple Inkscape Scripting provides a convenience function for selecting a random color and returning it as an [`inkex.colors.Color`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.colors.html#inkex.colors.Color).
-
-**Function**: `randcolor([values, …], [space])`
-
-`space` specifies the color space.  It must be one of `rgb` (the default) or `named`.  `rgb` represents colors expressed in terms of red, green, and blue color components; `named` represents colors by name.  The function accepts zero or more `values`, which are lists of values that can be assigned to each color channel.  The following table provides information about each color space:
-
-| Space   | #Channels | Channel values | Default channel values                            |
-| :------ | --------: | :------------- | :------------------------------------------------ |
-| `rgb`   |         3 | [0, 255]       | `range(256)`, `range(256)`, `range(256)`          |
-| `named` |         1 | [SVG named colors](https://www.w3.org/TR/2013/WD-SVG2-20130409/single-page.html#types-ColorKeywords) |`['aliceblue', 'antiquewhite', …, 'yellowgreen']` |
-
-In the case of `rgb`, each channel defaults to the previous channel's range.  Hence, `randcolor(range(0, 256, 32))` is shorthand for `randcolor(range(0, 256, 32), range(0, 256, 32), range(0, 256, 32))`.
-
-The following example draws a 10×10 grid of completely random RGB colors:
-
-*Example*:
-```Python
-edge = 3*mm
-for y in range(10):
-    for x in range(10):
-        rect((x*edge, y*edge), ((x + 1)*edge, (y + 1)*edge), stroke='none',
-             fill=randcolor())
-```
-![randcolor](https://user-images.githubusercontent.com/650041/227416413-134d9d67-4a70-45a2-9b25-3c28a83945d6.png)
-
-`randcolor` can be instructed as follows to select from a list of named colors:
-
-*Example*:
-```Python
-edge = 3*mm
-for y in range(10):
-    for x in range(10):
-        rect((x*edge, y*edge), ((x + 1)*edge, (y + 1)*edge), stroke='none',
-             fill=randcolor(['blueviolet', 'moccasin', 'lightseagreen', 'skyblue', 'crimson'], space='named'))
-```
-![randcolor-named](https://user-images.githubusercontent.com/650041/227418380-1abd1872-12fa-4ad2-b68a-090bede38586.png)
-
-Colors can be limited to ["web-safe" colors](https://en.wikipedia.org/wiki/Web_colors#Web-safe_colors) by restricting the three RGB channels to certain values:
-
-*Example*:
-```Python
-edge = 3*mm
-for y in range(10):
-    for x in range(10):
-        rect((x*edge, y*edge), ((x + 1)*edge, (y + 1)*edge), stroke='none',
-             fill=randcolor(range(0, 256, 51)))
-```
-![randcolor-web-safe](https://user-images.githubusercontent.com/650041/227418606-5d15e9fe-983b-4d2b-bc1f-b1178a4ceb03.png)
-
-Colors can be limited to pastels by requiring each color channel to have a value of at least 128:
-
-*Example*:
-```Python
-edge = 3*mm
-for y in range(10):
-    for x in range(10):
-        rect((x*edge, y*edge), ((x + 1)*edge, (y + 1)*edge), stroke='none',
-             fill=randcolor(range(128, 256)))
-```
-![randcolor-pastels](https://user-images.githubusercontent.com/650041/227419598-72622b17-01c0-4f69-b6a8-78ea3f1ec5c8.png)
-
-Separately specifying per-channel RGB values enables colors to be drawn from different palettes:
-
-*Example*:
-```Python
-edge = 3*mm
-for y in range(10):
-    for x in range(10):
-        rect((x*edge, y*edge), ((x + 1)*edge, (y + 1)*edge), stroke='none',
-             fill=randcolor(range(256), range(128), [0]))
-```
-![randcolor-autumn](https://user-images.githubusercontent.com/650041/227420108-4a3d7ab0-607a-429e-811a-33d5634b5342.png)
-
 Source filename
 ===============
 
@@ -417,7 +417,7 @@ for a complete list.  Most of these correspond to operations in the Inkscape GUI
 
 **Function**: `apply_action(action, [obj])`
 
-`action` is a string or list of strings represent the action(s) to apply, e.g., `"page-fit-to-selection"` to crop the current page to fit a set of objects.  The optional `[obj]` argument represents a Simple Inkscape Scripting object or list of objects to use as the current selection.  `apply_action` returns a list of Simple Inkscape Scripting objects that were created as a result of the actions.
+`action` is a string or list of strings represent the action(s) to apply, e.g., `page-fit-to-selection` to crop the current page to fit a set of objects.  The optional `[obj]` argument represents a Simple Inkscape Scripting object or list of objects to use as the current selection.  `apply_action` returns a list of Simple Inkscape Scripting objects that were created as a result of the actions.
 
 There are a number of caveats regarding the use of `apply_action`:
 
