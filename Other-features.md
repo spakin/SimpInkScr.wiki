@@ -405,3 +405,58 @@ Simple Inkscape Scripting makes available via the following variable the absolut
 **Variable**: `script_filename` (type `str`)
 
 If the script is entered into the GUI's _Python code_ box rather than read from a file, `script_filename` will be `None`.
+
+Inkscape actions
+================
+
+The Inkscape command line can apply various "actions" to a document.  Run
+```bash
+inkscape --action-list
+```
+for a complete list.  Most of these correspond to operations in the Inkscape GUI.  Simple Inkscape Scripting provides the following function for invoking actions from a script:
+
+**Function**: `apply_action(action, [obj])`
+
+`action` is a string or list of strings represent the action(s) to apply, e.g., `"page-fit-to-selection"` to crop the current page to fit a set of objects.  The optional `[obj]` argument represents a Simple Inkscape Scripting object or list of objects to use as the current selection.  `apply_action` returns a list of Simple Inkscape Scripting objects that were created as a result of the actions.
+
+There are a number of caveats regarding the use of `apply_action`:
+
+1. `apply_action` is implemented by spawning a child copy of Inkscape that performs the requested action.  The function therefore can be rather slow to execute.
+
+2. Objects that are deleted by an action can no longer be used.  To aid debugging, Simple Inkscape Scripting sets such objects' underlying [`inkex`](https://inkscape.gitlab.io/extensions/documentation/) object to `None`.  Consequently, a Python error involving `NoneType` may indicate an attempted access of a deleted object.
+
+3. The set of available actions varies across versions of Inkscape.  As some actions correspond to particular extensions, the set of available actions also depends on which extensions are installed.  Hence, scripts that use `apply_action` may be less portable than scripts that do not.
+
+The following example demonstrates the use of `apply_action`:
+
+*Example*:
+```Python
+from pathlib import Path
+
+# Draw a filled and a hollow rectangle.
+r = rect((100, 100), (200, 200), stroke_width=16, stroke='#000080', fill='#add8e6')
+new_objs = apply_action('object-stroke-to-path', r)
+for obj in new_objs:
+    try:
+        if obj.style()['fill'] == '#000080':
+            obj.translate_path((50, 50))
+    except KeyError:
+        pass
+
+# Export the two rectangles to a PNG file.
+png_name = Path.home().joinpath("rectangles.png")
+apply_action([
+    'export-area-drawing',
+    'export-type:png',
+    f'export-filename:{png_name}',
+    'export-overwrite',
+    'export-do'
+])
+```
+![apply_action](https://github.com/spakin/SimpInkScr/assets/650041/33533dcb-8dbd-44ff-9f12-16198d5756fb)
+
+The `r = rect(…)` line creates a rectangle `r` containing a thick, dark-blue stroke and filled with light blue.  The following line spawns another instance of Inkscape, instructing it to apply to `r` the `object-stroke-to-path` action (which corresponds to the *Path* → *Stroke to Path* function in the GUI).  `apply_action` returns _three_ objects from this call: the filled rectangle (as a path) with no stroke, a path representing the stroke, and a group containing those two paths.  `r` itself is invalidated by the call.
+
+The **for** loop finds the path representing the dark-blue frame and shifts it 50 units to the right and 50 units down to demonstrate that the fill and the stroke indeed have been separated by `object-stroke-to-path`.
+
+The final stanza invokes `apply_action` a second time.  This call is passed a list of actions and no object arguments.  The actions instruct Inkscape to export the drawing to a file called `rectangles.png` in the user's home directory.

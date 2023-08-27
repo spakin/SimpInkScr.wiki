@@ -5,6 +5,7 @@ Functions
 
 * [`all_pages`](Document-layout#page-creation)`()`
 * [`all_shapes`](Modifying-existing-objects#acquiring-lists-of-shapes)`()`
+* [`apply_action`](Other-features#inkscape-actions)`(action, [obj])`
 * [`apply_path_operation`](Path-operations#applying-path-operations)`(op, [obj, …])`
 * [`arc`](Shape-construction#arcs)`((cx, cy), (rx, ry), (ang1, ang2), arc_type)`
 * [`circle`](Shape-construction#circles-and-ellipses)`((cx, cy), radius)`
