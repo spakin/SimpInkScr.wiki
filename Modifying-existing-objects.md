@@ -162,6 +162,16 @@ red.skew((0, 10), 'lr')
 ```
 ![xform-skew-y-lr](https://user-images.githubusercontent.com/650041/153736277-0630172e-dcb6-4b9f-be6d-22c04f58b679.png)
 
+The `translate`, `rotate`, `scale`, and `skew` methods can be chained, as in the following example.
+
+*Example* (chained scaling and rotation):
+```Python
+blue = rect((90, 0), (170, 50), fill='#55ddff')
+red = rect((0, 0), (80, 50), fill='#ff5555')
+red.scale(1.5, 'ul').rotate(14, 'ul')
+```
+![xform-scale-unif-ul-rot-ul](https://github.com/spakin/SimpInkScr/assets/650041/2023e3b4-8034-413c-8961-a28d32073821)
+
 ### Advice for the use of `first`
 
 The following are some general guidelines for the use of the optional `first` parameter to the `translate`, `rotate`, `scale`, and `skew` methods:
