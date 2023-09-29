@@ -116,3 +116,25 @@ _Caveat_: If script-specific arguments are provided but an input file is not (be
 ```bash
 cat /usr/share/inkscape/templates/default.svg | python "$SISDIR/simple_inkscape_scripting.py" --py-source=draw-shape.py --output=orange-circle.svg - -- --shape=circle --size=120 --color='#ff8040'
 ```
+
+Visual Studio Code
+==================
+
+[Visual Studio Code](https://code.visualstudio.com/) can be used to construct and execute Simple Inkscape Scripting scripts and even supports [IntelliSense](https://code.visualstudio.com/docs/editor/intellisense).  Configure your environment by ensuring that the Python interpreter that Visual Studio Code launches knows how to find Simple Inkscape Scripting and Inkscape's `inkex` module.  In Linux, this can be achieved with a shell command like,
+```bash
+export PYTHONPATH="$HOME/.config/inkscape/extensions/simple_inkscape_scripting:/usr/share/inkscape/extensions:$PYTHONPATH"
+```
+An OS-independent alternative would be to install an additional copy of Simple Inkscape Scripting directly into Python's package directory:
+```bash
+pip install git+https://github.com/spakin/SimpInkScr#egg=simpinkscr
+```
+
+For IntelliSense to recognize Simple Inkscape Scripting functions, be sure to include
+```Python
+from simpinkscr import *
+```
+in your script so it can refer directly to `circle`, `rect`, and so forth.  An alternative is to
+```Python
+import simpinkscr
+```
+and access Simple Inkscape Scripting functions via `simpinkscr.circle`, `simpinkscr.rect`, etc.
