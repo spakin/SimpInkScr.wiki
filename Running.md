@@ -129,12 +129,41 @@ An OS-independent alternative would be to install an additional copy of Simple I
 pip install git+https://github.com/spakin/SimpInkScr#egg=simpinkscr
 ```
 
-For IntelliSense to recognize Simple Inkscape Scripting functions, be sure to include
+To run Simple Inkscape Scripting scripts directly from the Visual Studio Code run icons or menu items, add a `launch.json` configuration like the following to your workspace (_Run_ → _Add Configuration…_ → _Python File_):
+
+```JSON
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: Current File",
+            "type": "python",
+            "request": "launch",
+            "program": "/home/user/.config/inkscape/extensions/simple_inkscape_scripting/simpinkscr/simple_inkscape_scripting.py",
+            "args": ["--py-source=${file}", "--output=/home/user/my-output.svg", "/home/user/.config/inkscape/templates/default.svg"],
+            "console": "integratedTerminal",
+            "justMyCode": true
+        }
+    ]
+}
+```
+
+Be sure to edit `program` and `args` appropriately.
+
+Python scripts that are run from the Simple Inkscape Scripting extension have all of the Simple Inkscape Scripting functions preloaded, but Visual Studio Code has no way to know that.  Consequently, IntelliSense will not provide assistance on Simple Inkscape Scripting functions.  Although a script explicitly can import Simple Inkscape Scripting with
 ```Python
 from simpinkscr import *
 ```
-in your script so it can refer directly to `circle`, `rect`, and so forth.  An alternative is to
+such a script will not execute correctly.  (It loads Simple Inkscape Scripting twice, which yields errors like `'NoneType' object has no attribute 'append_obj'`.)  One option is to comment out the `from simpinkscr import *` line when running the code and uncomment that line when editing.  Another is to import Simple Inkscape Scripting only if it's not already imported:
+
 ```Python
-import simpinkscr
+try:
+    rect
+except NameError:
+    from simpinkscr import *
 ```
-and access Simple Inkscape Scripting functions via `simpinkscr.circle`, `simpinkscr.rect`, etc.
+
+Unfortunately, in the version of Visual Studio Code available at the time of this writing, IntelliSense runs in a degraded mode when encountering that construct. Specifically, name completion works, and Ctrl-Space correctly presents Simple Inskcape Scripting function prototypes, but Visual Studio Code no longer shows which function parameter you're typing as you're typing it.
