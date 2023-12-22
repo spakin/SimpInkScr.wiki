@@ -48,7 +48,7 @@ This time, the generated SVG `<path>` comprises primarily `C` (cubic Bézier cur
   style="stroke:brown;fill:none;stroke-width:5" />
 ```
 
-Unfortunately, at the time of this writing (Inkscape 1.1.1 and inkex 1.1.0), text objects cannot be converted to paths.  Attempts to do so will produce an `A path must contain at least one path element` error message.
+At the time of this writing (Inkscape 1.3.2 and inkex 1.3.1), applying `to_path` to a text object is extremely slow.  (It requires spawning two child copies of Inkscape.)  Applying `to_path` to a text object does not work correctly in versions of Inkscape prior to 1.2.
 
 Combining paths
 ===============
