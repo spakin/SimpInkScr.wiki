@@ -611,3 +611,24 @@ for c in ['beige', 'maroon', 'mediumslateblue', 'mediumseagreen', 'tan']:
 boxes[1].z_order('to', 3)
 ```
 ![z-order-1-to-3](https://user-images.githubusercontent.com/650041/153736284-a62b3d43-94a0-4af1-9aa5-20d5e02d9eeb.png)
+
+SVG objects do not maintain an absolute [z-index](https://en.wikipedia.org/wiki/Z-order#z-index).  Rather, the Z-order is defined hierarchically: layers are drawn from bottom to top, with all items in one layer appearing above the items in all preceding layers; within a layer, groups are drawn from bottom to top, with all shapes in one group appearing above the shapes in all preceding groups; within a group, shapes are drawn from bottom to top, with each shape appearing above all preceding shapes.  Groups containing other groups or mixtures of shapes and groups follow the same pattern: the last thing drawn at some level appears atop everything preceding it at the same level.
+
+It nevertheless is sometimes useful to be able to query the order in which a set of shapes will be drawn.  The following function provides that capability:
+
+**Function**: `z_sort([obj, …])`
+
+Given a list of objects, even those appearing in different groups and/or layers, `z_sort` returns that list sorted in bottom-to-top drawing order.  For example, because all of the rectangles in our example lie at the same level we can reverse their stacking order by lowering each rectangle in turn, from the bottommost through the topmost, to the bottom of the stack:
+
+*Example*:
+```Python
+boxes = []
+ul = inkex.Vector2d()
+for c in ['beige', 'maroon', 'mediumslateblue', 'mediumseagreen', 'tan']:
+    boxes.append(rect(ul, ul + (100, 60), fill=c, opacity=0.9))
+    ul += (10, 10)
+shuffle(boxes)    # Demonstrate that z_sort really is sorting by Z-order.
+for box in z_sort(boxes):
+    box.z_order('bottom')
+```
+![z-order-reverse](https://github.com/spakin/SimpInkScr/assets/650041/b55f14e0-805d-47e4-9c39-28f883c52ef7)

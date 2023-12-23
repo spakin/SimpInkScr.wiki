@@ -45,6 +45,7 @@ Functions
 * [`style`](Changing-defaults#styles)`(key=value, …)`
 * [`text`](Shape-construction#text)`(msg, (x, y), obj)`
 * [`transform`](Changing-defaults#transformations)`(t)`
+* [`z_sort`](Modifying-existing-objects#changing-stacking-order)`([obj, …])`
 
 While not listed in the above, all shape-creation functions also accept a `transform` argument, which takes either a string or an `inkex` `Transform` object; a `conn_avoid` Boolean argument; and a `clip_path` object argument.  Any trailing *key=value* arguments update the object's style.  Underscores in *key* are converted to dashes.  See [[Common arguments]] for details.
 
