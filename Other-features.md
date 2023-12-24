@@ -107,11 +107,17 @@ short_ht = 4*mm
 tall_ht = 7*mm
 margin = 5*mm
 font_size = 10*pt
-n_ticks = (canvas.width - 2*margin)/mm
-n_ticks = int(n_ticks/10)*10 + 1
+
+# Define the canvas's viewport and viewbox to a 1:1 ratio.
+canvas.true_width = 15*cm + 2*margin + 1*mm
+canvas.true_height = 2.5*cm
+canvas.width = canvas.true_width
+canvas.height = canvas.true_height
 
 # Draw a ruler with labeled tick marks.
-rect((0, 0), (width, ruler_ht), stroke_width=2, fill='#fff6d5')
+n_ticks = (canvas.width - 2*margin)/mm
+n_ticks = int(n_ticks/10)*10 + 1
+rect((0, 0), (canvas.width, ruler_ht), stroke_width=2, fill='#fff6d5')
 for i in range(0, n_ticks):
     pos = i*mm + margin
     if i%5 == 0:
@@ -123,9 +129,9 @@ for i in range(0, n_ticks):
              font_family=['DejaVu Sans', 'Calibri', 'sans-serif'],
              font_height=font_size, text_anchor='middle')
 ```
-![ruler](https://user-images.githubusercontent.com/650041/153736248-f66e246d-caf5-4f47-b334-030fb4335c6b.png)
+![ruler](https://github.com/spakin/SimpInkScr/assets/650041/e05a165c-7f22-4999-b760-5dad9a01008a)
 
-GitHub may have resized the image shown above.  Run the code in Inkscape to view it at its unscaled size.  Right-clicking on the image and selecting *Open image in new tab* may also work.
+Although the ruler is specified in terms of absolute units, there unfortunately is no guarantee that Inkscape, your web browser, or any other viewing application will honor those when displaying the image.
 
 Object bounding boxes
 =====================
