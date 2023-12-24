@@ -37,6 +37,37 @@ While rarely useful, `ungroup` accepts a `preserve_transform` key as a final arg
 
 All forms of `ungroup` return a list of the objects that were released from the group.
 
+Simple Inkscape Scripting provides a means of mapping from an object back to the group that contains it:
+
+**Method**: `get_parent()`
+
+`get_parent` returns the object's immediate parent or `None` if the object lies at the top level of the document.
+
+*Example*:
+```Python
+# Draw rows of circles with each row in its own group.
+colors = ['red', 'orange', 'yellow', 'green', 'blue']
+diag = []
+for j in range(5):
+    gr = group()
+    for i in range(5):
+        c = circle((i*20 + 20, j*20 + 20), 8, fill=colors[j])
+        gr.append(c)
+        if i == j:
+            diag.append(c)
+
+# As a demonstration of get_parent, move all circles in the middle column to a new group.
+diag_gr = group()
+for c in diag:
+    c.get_parent().ungroup(c)
+    diag_gr.append(c)
+diag_gr.translate((120, 0))
+```
+![get_parent](https://github.com/spakin/SimpInkScr/assets/650041/14ae1581-dbbc-49ad-918e-543f52c73fff)
+
+The first stanza of the preceding code draws five rows of five circles, grouping the circles in each row.  The second stanza uses `get_parent` to acquire the group of each circle on the main diagonal then transfers those circles from their original group to a new group.  The new group is then shifted to the right of all the row groups.
+
+
 Layers
 ======
 

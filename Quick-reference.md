@@ -62,6 +62,7 @@ Methods
 * [`bounding_box`](Document-layout#page-creation)`()`
 * [`bounding_box`](Other-features#object-bounding-boxes)`()`
 * [`get_inkex_object`](Advanced-usage#arbitrary-svg-objects)`()`
+* [`get_parent`](Object-collections#groups)`()`
 * [`get_size_by_name`](Document-layout#viewport-access)`(name, landscape)`
 * [`remove`](Modifying-existing-objects#removing-an-existing-object)`()`
 * [`resize_by_name`](Document-layout#resizing-both-the-viewport-and-viewbox)`(name, landscape)`
