@@ -61,12 +61,20 @@ Dashed lines were added to the above to serve as a visual reference point for th
 `rotate`, `scale`, and `skew` each take an optional `anchor` argument that specifies the point around which the object rotates, scales, or skews.  `anchor` can be either an (*x*, *y*) coordinate or one of the following strings:
 
 * `c` or `center`.  Transform around the shape's center.
-* `ul`.  Transform around the shape's upper-left corner.
-* `ur`.  Transform around the shape's upper-right corner.
-* `ll`.  Transform around the shape's lower-left corner.
-* `lr`.  Transform around the shape's lower-right corner.
+* `ul` or `nw`.  Transform around the shape's upper-left (northwest) corner.
+* `ur` or `ne`.  Transform around the shape's upper-right (northeast) corner.
+* `ll` or `sw`.  Transform around the shape's lower-left (southwest) corner.
+* `lr` or `se`.  Transform around the shape's lower-right (southeast) corner.
+* `n`.  Transform around the shape's top-center (north) point.
+* `e`.  Transform around the shape's middle-right (east) point.
+* `s`.  Transform around the shape's bottom-center (south) point.
+* `w`.  Transform around the shape's middle-left (west) point.
 
-All such positions are computed using the shape's bounding box.  Note that at the time of this writing, Inkscape does not compute proper bounding boxes for text objects.
+Note that all of those positions are computed using the shape's bounding box, not necessarily points on the shape itself:
+
+![anchors](https://github.com/spakin/SimpInkScr/assets/650041/d644064b-544e-4a43-99a5-15838fd98e34)
+
+At the time of this writing, Inkscape does not compute proper bounding boxes for text objects.
 
 `anchor` defaults to `"center"`.
 
