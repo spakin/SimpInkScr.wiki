@@ -140,3 +140,40 @@ for o in objs:
 ![path-difference](https://user-images.githubusercontent.com/650041/212522541-29d5b01c-4be8-4f95-a99d-bf42da1e956b.png)
 
 As indicated by Caveat 1 above, the original objects, `c1` and `c2`, are invalid after `apply_path_operation` completes and should no longer be used.
+
+For convenience, Simple Inkscape Scripting provides operator overloads for certain path operations:
+
+| Operation    | Operator | Return type   |
+| :----------- | :------: | :------------ |
+| Union        | `+`      | Path          |
+| Difference   | `-`      | Path          |
+| Intersection | `*`      | Path          |
+| Exclusion    | `^`      | Path          |
+| Division     | `/`      | List of paths |
+| Cut path     | `//`     | List of paths |
+
+These operators correspond to the keyboard shortcuts in Inkscape's *Path* menu:
+
+![path-menu](https://github.com/spakin/SimpInkScr/assets/650041/ff46d0c6-edf2-40bb-b152-69b6d6e734d7)
+
+Each operator takes two paths as arguments and performs the following steps:
+
+1. Move the path specified by the right argument into the same group as the path specified by the left argument—or to the top level if the left path does not lie within a group.
+2. Raise the right path to the top of the Z-order.
+3. Perform the specified path operation.
+4. Return either a single path or a list of paths, as appropriate.
+
+(The first two steps ensure that the outcome matches the corresponding path operation performed manually in the Inkscape GUI.)
+
+Because the overloaded operators are implemented in terms of `apply_path_operation`, the same caveats apply to them.  Furthermore, the operators fail silently when used in pre-1.2 versions of Inkscape.
+
+To demonstrate overloaded-operator usage, the yellow-crescent example above can be simplified to
+
+*Example*:
+```Python
+c1 = circle((60, 60), 50, fill='magenta', stroke_width=4).to_path()
+c2 = circle((90, 60), 50, fill='cyan', stroke_width=4).to_path()
+moon = c1 - c2
+moon.style(fill='yellow')
+```
+![path-difference](https://user-images.githubusercontent.com/650041/212522541-29d5b01c-4be8-4f95-a99d-bf42da1e956b.png)
