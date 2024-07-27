@@ -142,7 +142,7 @@ To run Simple Inkscape Scripting scripts directly from the Visual Studio Code ru
             "name": "Python: Current File",
             "type": "python",
             "request": "launch",
-            "program": "/home/user/.config/inkscape/extensions/simple_inkscape_scripting/simpinkscr/simple_inkscape_scripting.py",
+            "program": "/home/user/.config/inkscape/extensions/SimpInkScr/simpinkscr/simple_inkscape_scripting.py",
             "args": ["--py-source=${file}", "--output=/home/user/my-output.svg", "/home/user/.config/inkscape/templates/default.svg"],
             "console": "integratedTerminal",
             "justMyCode": true
