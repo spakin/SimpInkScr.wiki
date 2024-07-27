@@ -153,17 +153,23 @@ To run Simple Inkscape Scripting scripts directly from the Visual Studio Code ru
 
 Be sure to edit `program` and `args` appropriately.
 
-Python scripts that are run from the Simple Inkscape Scripting extension have all of the Simple Inkscape Scripting functions preloaded, but Visual Studio Code has no way to know that.  Consequently, IntelliSense will not provide assistance on Simple Inkscape Scripting functions.  Although a script explicitly can import Simple Inkscape Scripting with
-```Python
-from simpinkscr import *
-```
-such a script will not execute correctly.  (It loads Simple Inkscape Scripting twice, which yields errors like `'NoneType' object has no attribute 'append_obj'`.)  One option is to comment out the `from simpinkscr import *` line when running the code and uncomment that line when editing.  Another is to import Simple Inkscape Scripting only if it's not already imported:
+Python scripts from the Simple Inkscape Scripting extension have all of the Simple Inkscape Scripting functions and variables preloaded.  To inform Visual Studio Code of this context without affecting the script at runtime, Python type hints can be used:
 
 ```Python
-try:
-    rect
-except NameError:
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    # Import simpinkscr functions as available when executed from the extension
     from simpinkscr import *
-```
+    # Import additional types for simpinkscr variable typing
+    from simpinkscr.simple_inkscape_scripting import SimpleCanvas
 
-Unfortunately, in the version of Visual Studio Code available at the time of this writing, IntelliSense runs in a degraded mode when encountering that construct. Specifically, name completion works, and Ctrl-Space correctly presents Simple Inskcape Scripting function prototypes, but Visual Studio Code no longer shows which function parameter you're typing as you're typing it.
+# Typing of available simpinkscr variables.
+# Extend with other available variables as needed:
+# https://github.com/spakin/SimpInkScr/wiki/Quick-reference#variables
+canvas: SimpleCanvas
+user_args: list[str]
+
+# Your script here
+# ...
+```
