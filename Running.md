@@ -153,15 +153,16 @@ To run Simple Inkscape Scripting scripts directly from the Visual Studio Code ru
 
 Be sure to edit `program` and `args` appropriately.
 
-Python scripts from the Simple Inkscape Scripting extension have all of the Simple Inkscape Scripting functions and variables preloaded.  To inform Visual Studio Code of this context without affecting the script at runtime, Python type hints can be used:
+Python scripts run from the Simple Inkscape Scripting extension have all of the Simple Inkscape Scripting functions and variables preloaded.  To inform Visual Studio Code of this context without affecting the script at runtime, Python type hints can be used:
 
 ```Python
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    # Import simpinkscr functions as available when executed from the extension
+    # Import all simpinkscr functions that are available when the script
+    # is executed from the Simple Inkscape Scripting extension.
     from simpinkscr import *
-    # Import additional types for simpinkscr variable typing
+    # Import additional types for simpinkscr variable typing.
     from simpinkscr.simple_inkscape_scripting import SimpleCanvas
 
 # Typing of available simpinkscr variables.
