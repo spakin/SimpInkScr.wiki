@@ -17,6 +17,7 @@ A [[quick reference guide|Quick reference]] summarizes all of the functions and 
 * [[Metadata]] (reading and writing document metadata such as title, creator, description, and license)
 * [[Other features]] (miscellaneous Simple Inkscape Scripting features)
 * [[Advanced usage]] (low-level SVG access)
+* [[Derived extensions]] (giving your script its own Inkscape menu item)
 * [List of examples](https://github.com/spakin/SimpInkScr/tree/master/examples)
 
 # Whetting your appetite
