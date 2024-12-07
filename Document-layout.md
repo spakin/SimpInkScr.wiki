@@ -85,7 +85,7 @@ canvas.viewbox = [0, 0, 396.850, 279.685]
 
 This method scales and translates the viewbox to fit exactly the given shape object or list of shape objects.  If no argument is provided, `resize_to_content` resizes the viewbox to fit all shape objects in the document.  Once the viewbox is translated and scaled, the method proportionally scales the viewport.
 
-As an example, suppose that the canvas originally has a viewport of 20cm×15cm and a viewbox of 0 0 1000 750.  If `resize_to_content` is invoked on a set of objects whose upper-left point lies at (100, 100) and lower-right point lies at (400, 400), the result will be a viewport of 6cm×6cm and a viewbox of 100 100 300 300.
+Suppose the canvas originally has a viewport of 20cm×15cm and a viewbox of 0 0 1000 750.  If `resize_to_content` is invoked on a set of objects whose upper-left point lies at (100, 100) and lower-right point lies at (400, 400), as in the following example, the result will be a viewport of 6cm×6cm and a viewbox of 100 100 300 300.
 
 *Example*:
 ```Python
