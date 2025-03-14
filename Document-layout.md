@@ -124,7 +124,7 @@ These properties represent the width and height of the page, i.e., `size[0]` and
 
 **Method**: `bounding_box()`
 
-The `bounding_box` method returns the pages position and size as an [`inkex.transforms.BoundingBox`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html#inkex.transforms.BoundingBox), which provides properties that name various positions on the page (left, right, horizontal center, etc.).
+The `bounding_box` method returns the page's position and size as an [`inkex.transforms.BoundingBox`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html#inkex.transforms.BoundingBox), which provides properties that name various positions on the page (left, right, horizontal center, etc.).
 
 The following example first sets the canvas to the size of an A6 sheet of paper.  It then creates a 2×2 grid of A6 pages named respectively "1", "2", "3", and "4".  The first page exactly matches the canvas.  Hence, if the resulting document is viewed in a web browser, only the first page is visible.  However, if the document is printed  from Inkscape or saved to PDF using *File* → *Save a Copy…*, all four pages will appear.
 
