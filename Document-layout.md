@@ -103,8 +103,8 @@ Unlike Inkscape's *Resize to content* button (found in the *File* → *Document 
 
 As can be seen in the example output above, edges on the viewbox border have strokes that straddle the viewbox and therefore are rendered only partially.
 
-Page creation
-=============
+Page creation and examination
+=============================
 
 As of version 1.2, Inkscape supports the creation of multi-page documents.  A page is merely a viewbox-like region that may or may not coincide with the document's viewbox.  When a multi-page Inkscape SVG file is viewed in a web browser, only the part of the image lying within the document's viewbox is visible, as normal.  However, when Inkscape is instructed to print a multi-page SVG file, it uses the page viewboxes to determine the content to print on each page.
 
@@ -141,6 +141,10 @@ for y in range(2):
         text(string.ascii_uppercase[i], (bbox.center_x, bbox.center_y + 72*pt))
 ```
 ![ABCD-pages](https://user-images.githubusercontent.com/650041/226618118-770e870d-bbb2-4b56-8919-076b2f360825.png)
+
+**Method**: `all_shapes([strict])`
+
+The `all_shapes` method returns a list of all shapes that lie on the page, including those not created using Simple Inkscape Scripting.  If `strict` is `False` (the default), all objects whose bounding box intersects the page are returned.  If `strict` is `True`, only objects whose bounding box lies entirely within the page are returned.  As a corollary, a shape that straddles multiple pages will be returned for _each_ of those pages when `strict` is `False` but will not be returned for _any_ page when `strict` is `True`.
 
 **Function**: `all_pages()`
 

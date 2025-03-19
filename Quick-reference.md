@@ -3,7 +3,7 @@ This page serves as a quick reference for all of Simple Inkscape Scripting's fun
 Functions
 ---------
 
-* [`all_pages`](Document-layout#page-creation)`()`
+* [`all_pages`](Document-layout#page-creation-and-examination)`()`
 * [`all_shapes`](Modifying-existing-objects#acquiring-lists-of-shapes)`()`
 * [`apply_action`](Other-features#inkscape-actions)`(action, [obj])`
 * [`apply_path_operation`](Path-operations#applying-path-operations)`(op, [obj, …])`
@@ -27,7 +27,7 @@ Functions
 * [`marker`](Effects#markers)`(obj, (x, y), orient, marker_units, view_box)`
 * [`mask`](Common-arguments#masks)`(obj, mask_units)`
 * [`objects_from_svg_file`](Other-features#importing-external-svg-objects)`(file, keep_layers)`
-* [`page`](Document-layout#page-creation)`(name, pos, size)`
+* [`page`](Document-layout#page-creation-and-examination)`(name, pos, size)`
 * [`path`](Shape-construction#paths)`([elt, …])`
 * [`path_effect`](Effects#live-path-effects)`(name, key=value, …)`
 * [`polygon`](Shape-construction#polygons)`([(x1, y1), (x2, y2), …, (xn, yn)])`
@@ -55,11 +55,12 @@ Methods
 * [`add`](Effects#filters)`(ftype, key=value, …)`
 * [`add_stop`](Effects#gradients)`(ofs, color, opacity)`
 * [`add_text`](Shape-construction#text)`(msg, (x, y))`
+* [`all_shapes`](Document-layout#page-creation-and-examination)`([strict])`
 * [`animate`](Animation)`(objs, duration, begin_time, key_times, repeat_count, repeat_time, keep, interpolation, path, path_rotate, at_end, attr_filter)`
 * [`append`](Path-operations#combining-paths)`(obj)`
 * [`apply_path_effect`](Effects#live-path-effects)`(lpe)`
 * [`bounding_box`](Document-layout#viewbox-access)`()`
-* [`bounding_box`](Document-layout#page-creation)`()`
+* [`bounding_box`](Document-layout#page-creation-and-examination)`()`
 * [`bounding_box`](Other-features#object-bounding-boxes)`()`
 * [`get_inkex_object`](Advanced-usage#arbitrary-svg-objects)`()`
 * [`get_parent`](Object-collections#groups)`()`
@@ -108,7 +109,7 @@ Properties
 * [`date`](Metadata) (type [[`date`](Metadata)`time.datetime`](https://docs.python.org/3/library/datetime.html#datetime-objects))
 * [`description`](Metadata) (type `str`)
 * [`height`](Document-layout#viewbox-access) (type `float`)
-* [`height`](Document-layout#page-creation) (type `float`)
+* [`height`](Document-layout#page-creation-and-examination) (type `float`)
 * [`identifier`](Metadata) (type `str`)
 * [`keywords`](Metadata) (type `[str]`)
 * [`label`](Other-features#guides) (type `str`)
@@ -126,6 +127,6 @@ Properties
 * [`true_height`](Document-layout#viewport-access) (type `float` or `str`)
 * [`true_width`](Document-layout#viewport-access) (type `float` or `str`)
 * [`viewbox`](Document-layout#viewbox-access) (type `[float]`)
-* [`viewbox`](Document-layout#page-creation) (type `[float]`)
+* [`viewbox`](Document-layout#page-creation-and-examination) (type `[float]`)
 * [`width`](Document-layout#viewbox-access) (type `float`)
-* [`width`](Document-layout#page-creation) (type `float`)
+* [`width`](Document-layout#page-creation-and-examination) (type `float`)
