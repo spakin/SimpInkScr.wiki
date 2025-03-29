@@ -17,7 +17,7 @@ Functions
 * [`filter_effect`](Effects#filters)`(name, pt1, pt2, filter_units, primitive_units, auto_region)`
 * [`foreign`](Advanced-usage#foreign-xml)`((x1, y1), (x2, y2), xml)`
 * [`group`](Object-collections#groups)`([obj, …])`
-* [`guide`](Other-features#guides)`((x, y), angle, color, label)`
+* [`guide`](User-interface#guides)`((x, y), angle, color, label)`
 * [`hyperlink`](Other-features#hyperlinks)`(objs, href, title, target, mime_type)`
 * [`image`](Shape-construction#images)`(fname, (x, y), embed)`
 * [`inkex_object`](Advanced-usage#arbitrary-svg-objects)`(iobj)`
@@ -92,7 +92,8 @@ Variables
 
 * [`canvas`](Document-layout#canvas-dimensions) (type `SimpleCanvas`)
 * [`extension`](Advanced-usage#direct-svg-access) (type [`inkex.EffectExtension`](https://inkscape-extensions-guide.readthedocs.io/en/latest/inkex-modules.html#inkex.extensions.EffectExtension))
-* [`guides`](Other-features#guides) (type `list`)
+* [`gui`](User-interface#window-attributes) (type `SimpleUserInterface`)
+* [`guides`](User-interface#guides) (type `list`)
 * [`metadata`](Metadata) (type `SimpleMetadata`)
 * [`script_filename`](Other-features#source-filename) (type `str`)
 * [`svg_root`](Advanced-usage#direct-svg-access) (type [`inkex.SvgDocumentElement`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.elements._svg.html))
@@ -101,8 +102,8 @@ Variables
 Properties
 ----------
 
-* [`angle`](Other-features#guides) (type `float`)
-* [`color`](Other-features#guides) (type `str`)
+* [`angle`](User-interface#guides) (type `float`)
+* [`color`](User-interface#guides) (type `str`)
 * [`contributors`](Metadata) (type `str`)
 * [`coverage`](Metadata) (type `str`)
 * [`creator`](Metadata) (type `str`)
@@ -112,10 +113,10 @@ Properties
 * [`height`](Document-layout#page-creation-and-examination) (type `float`)
 * [`identifier`](Metadata) (type `str`)
 * [`keywords`](Metadata) (type `[str]`)
-* [`label`](Other-features#guides) (type `str`)
+* [`label`](User-interface#guides) (type `str`)
 * [`language`](Metadata) (type `str`)
 * [`license`](Metadata) (type `str` or `dict`)
-* [`position`](Other-features#guides) (type `tuple`)
+* [`position`](User-interface#guides) (type `tuple`)
 * [`publisher`](Metadata) (type `str`)
 * [`raw_date`](Metadata) (type `str`)
 * [`relation`](Metadata) (type `str`)

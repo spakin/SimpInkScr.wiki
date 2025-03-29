@@ -15,6 +15,7 @@ A [[quick reference guide|Quick reference]] summarizes all of the functions and 
 * [[Document layout]] (querying/modifying the canvas size and coordinate system and creating/accessing pages)
 * [[Animation]] (changing object properties over time)
 * [[Metadata]] (reading and writing document metadata such as title, creator, description, and license)
+* [[User interface]] (programmatic control over Inkscape's user interface)
 * [[Other features]] (miscellaneous Simple Inkscape Scripting features)
 * [[Advanced usage]] (low-level SVG access)
 * [[Derived extensions]] (giving your script its own Inkscape menu item)
