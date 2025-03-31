@@ -67,7 +67,7 @@ Objects created by `grid` support the following properties, which also can be us
 
 These grid types are illustrated below:
 
-![Image](https://github.com/user-attachments/assets/609d8494-c341-4913-ad9b-b98feb991f24)![Image](https://github.com/user-attachments/assets/5bf8aff0-9386-4133-838c-acafa720448a)![Image](https://github.com/user-attachments/assets/af326e31-9b4b-428c-bd35-ffbc494b6973)
+![xygrid](https://github.com/user-attachments/assets/31a8a96a-ed5d-4412-b927-40c3d9741316) ![axonomgrid](https://github.com/user-attachments/assets/1cb45b74-e563-479a-a1a1-def2a47a8fd9) ![modular](https://github.com/user-attachments/assets/434c192c-aa66-40e3-b6e5-eda087f4d1d3)
 
 **Property**: `spacing` (type `tuple`)
 
