@@ -16,6 +16,7 @@ Functions
 * [`ellipse`](Shape-construction#circles-and-ellipses)`((cx. cy), (rx, ry))`
 * [`filter_effect`](Effects#filters)`(name, pt1, pt2, filter_units, primitive_units, auto_region)`
 * [`foreign`](Advanced-usage#foreign-xml)`((x1, y1), (x2, y2), xml)`
+* [`grid`](User-interface#grids)`(param=value, …)`
 * [`group`](Object-collections#groups)`([obj, …])`
 * [`guide`](User-interface#guides)`((x, y), angle, color, label)`
 * [`hyperlink`](Other-features#hyperlinks)`(objs, href, title, target, mime_type)`
@@ -55,6 +56,7 @@ Methods
 * [`add`](Effects#filters)`(ftype, key=value, …)`
 * [`add_stop`](Effects#gradients)`(ofs, color, opacity)`
 * [`add_text`](Shape-construction#text)`(msg, (x, y))`
+* [`align_to_page`](User-interface#grids)`(anchor)`
 * [`all_shapes`](Document-layout#page-creation-and-examination)`([strict])`
 * [`animate`](Animation)`(objs, duration, begin_time, key_times, repeat_count, repeat_time, keep, interpolation, path, path_rotate, at_end, attr_filter)`
 * [`append`](Path-operations#combining-paths)`(obj)`
@@ -83,7 +85,7 @@ Methods
 * [`to_path`](Path-operations#converting-shapes-to-paths)`(all_curves)`
 * [`translate`](Modifying-existing-objects#applying-individual-transformations)`((x, y), first)`
 * [`translate_path`](Modifying-existing-objects#transforming-a-path)`((x, y))`
-* [`ungroup`](Object-collections#groups)`()` or [`ungroup`](Object-collections#groups)`(obj)` or [`ungroup`](Object-collections#groups)`([obj, …])`
+* [`ungroup`](Object-collections#groups)`()` or `ungroup(obj)` or `ungroup([obj, …])`
 * [`unremove`](Modifying-existing-objects#removing-an-existing-object)`()`
 * [`z_order`](Modifying-existing-objects#changing-stacking-order)`(target, n)`
 
@@ -92,6 +94,7 @@ Variables
 
 * [`canvas`](Document-layout#canvas-dimensions) (type `SimpleCanvas`)
 * [`extension`](Advanced-usage#direct-svg-access) (type [`inkex.EffectExtension`](https://inkscape-extensions-guide.readthedocs.io/en/latest/inkex-modules.html#inkex.extensions.EffectExtension))
+* [`grids`](User-interface#grids) (type `list`)
 * [`gui`](User-interface#window-attributes) (type `SimpleUserInterface`)
 * [`guides`](User-interface#guides) (type `list`)
 * [`metadata`](Metadata) (type `SimpleMetadata`)
@@ -107,8 +110,10 @@ Properties
 * [`contributors`](Metadata) (type `str`)
 * [`coverage`](Metadata) (type `str`)
 * [`creator`](Metadata) (type `str`)
-* [`date`](Metadata) (type [[`date`](Metadata)`time.datetime`](https://docs.python.org/3/library/datetime.html#datetime-objects))
+* [`date`](Metadata) (type [`datetime.datetime`](https://docs.python.org/3/library/datetime.html#datetime-objects))
 * [`description`](Metadata) (type `str`)
+* [`draw_with`](User-interface#grids) (type `str`)
+* [`enabled`](User-interface#grids) (type `bool`)
 * [`height`](Document-layout#viewbox-access) (type `float`)
 * [`height`](Document-layout#page-creation-and-examination) (type `float`)
 * [`identifier`](Metadata) (type `str`)
@@ -116,18 +121,27 @@ Properties
 * [`label`](User-interface#guides) (type `str`)
 * [`language`](Metadata) (type `str`)
 * [`license`](Metadata) (type `str` or `dict`)
+* [`major_color`](User-interface#grids) (type [`inkex.Color`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.colors.color.html#inkex.colors.color.Color))
+* [`major_freq`](User-interface#grids) (type `int`)
+* [`minor_color`](User-interface#grids) (type [`inkex.Color`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.colors.color.html#inkex.colors.color.Color))
+* [`origin`](User-interface#grids) (type `tuple`)
 * [`position`](User-interface#guides) (type `tuple`)
 * [`publisher`](Metadata) (type `str`)
 * [`raw_date`](Metadata) (type `str`)
 * [`relation`](Metadata) (type `str`)
 * [`rights`](Metadata) (type `str`)
+* [`snap`](User-interface#grids) (type `str`)
 * [`source`](Metadata) (type `str`)
+* [`spacing`](User-interface#grids) (type `tuple`)
 * [`tag`](Modifying-existing-objects#acquiring-lists-of-shapes) (type `str`)
 * [`title`](Metadata) (type `str`)
 * [`transform`](Modifying-existing-objects#replacing-the-entire-transformation) (type [`inkex.Transform`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html#inkex.transforms.Transform))
 * [`true_height`](Document-layout#viewport-access) (type `float` or `str`)
 * [`true_width`](Document-layout#viewport-access) (type `float` or `str`)
+* [`type`](User-interface#grids) (type `str`)
+* [`units`](User-interface#grids) (type `str`)
 * [`viewbox`](Document-layout#viewbox-access) (type `[float]`)
 * [`viewbox`](Document-layout#page-creation-and-examination) (type `[float]`)
+* [`visible`](User-interface#grids) (type `bool`)
 * [`width`](Document-layout#viewbox-access) (type `float`)
 * [`width`](Document-layout#page-creation-and-examination) (type `float`)
