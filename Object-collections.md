@@ -71,7 +71,11 @@ The first stanza of the preceding code draws five rows of five circles, grouping
 Layers
 ======
 
-An Inkscape layer is really just a specially designated group.  Simple Inkscape Scripting provides the following function for creating layers:
+An Inkscape layer is really just a specially designated group.  A list of all layers in the document can be retrieved using the following function:
+
+**Function**: `all_layers()`
+
+Simple Inkscape Scripting provides the following function for creating layers:
 
 **Function**: `layer(name, [obj, …])`
 

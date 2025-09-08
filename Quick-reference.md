@@ -3,6 +3,7 @@ This page serves as a quick reference for all of Simple Inkscape Scripting's fun
 Functions
 ---------
 
+* [`all_layers`](Object-collections#layers)`()`
 * [`all_pages`](Document-layout#page-creation-and-examination)`()`
 * [`all_shapes`](Modifying-existing-objects#acquiring-lists-of-shapes)`()`
 * [`apply_action`](Other-features#inkscape-actions)`(action, [obj])`
