@@ -90,6 +90,13 @@ l2 = layer('My new layer')
 c2 = circle((canvas.width/2, canvas.height/4), 100, fill='blue')
 l2.append(c2)
 ```
-![layer](https://user-images.githubusercontent.com/650041/153736232-283b195b-df25-47b2-86c2-ab6c756b4900.png)
+<img src="images/layer.png">
+
+Layer 2:
+![layer](../../blob/master/images/layer.png)
+
+Layer 3:
+![layer](images/layer.png)
+
 
 The preceding code draws a red circle on the default layer then creates a new layer called "My new layer" and adds a blue circle to it.
