@@ -73,7 +73,7 @@ metadata.description = 'Painting of a tobacco pipe on a solid' \
     ' "Ce n\'est pas non plus un tuyau" handwritten beneath it'
 metadata.contributors = 'Fred Nerk'
 ```
-![metadata-dialog](https://user-images.githubusercontent.com/650041/229259550-a32125e7-cf59-4cd8-9d74-958e56b0575f.png)
+![metadata-dialog](images/metadata-dialog.png)
 
 License
 =======
@@ -122,4 +122,4 @@ then `metadata.license` will appear as the following `dict` when read:
 
 The license metadata appears in the GUI as merely a radio-button selection and a URI, but in fact the full license information is embedded in the SVG file.
 
-![license-dialog](https://user-images.githubusercontent.com/650041/229259780-3fe85041-7dfa-4a54-8959-0284f55714d0.png)
+![license-dialog](images/license-dialog.png)
