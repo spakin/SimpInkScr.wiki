@@ -298,7 +298,7 @@ The methods described thus far associate transformations with an arbitrary, unmo
 
 **Method**: `skew_path((sx, sy), anchor)`
 
-Each of those methods returns the transformed path object itself.  This enables chaining of transformations, e.g., with `p = path(…).rotate_path(…).scale_path(…)`.  See the descriptions of `translate`, `rotate`, `scale`, and `skew` in [Applying individual transformations](#Applying-individual-transformations) for explanations of the various arguments.
+Each of those methods returns the transformed path object itself.  This enables chaining of transformations, e.g., with `p = path(…).rotate_path(…).scale_path(…)`.  See the descriptions of `translate`, `rotate`, `scale`, and `skew` in [Applying individual transformations](#applying-individual-transformations) for explanations of the various arguments.
 
 We demonstrate usage of the path-transforming methods using the following base path:
 
