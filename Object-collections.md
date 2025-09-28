@@ -23,7 +23,7 @@ for i in range(8):
     else:
         odds.append(p)
 ```
-![group](https://user-images.githubusercontent.com/650041/153736228-0df8b3ef-a690-462b-b2b6-0d016967045b.png)
+![group](images/group.png)
 
 The preceding code draws regular polygons of an increasing number of sides.  All polygons with an even number of sides are grouped together, and all polygons with an odd number of sides are grouped together.
 
@@ -63,7 +63,7 @@ for c in diag:
     diag_gr.append(c)
 diag_gr.translate((120, 0))
 ```
-![get_parent](https://github.com/spakin/SimpInkScr/assets/650041/14ae1581-dbbc-49ad-918e-543f52c73fff)
+![get_parent](images/get_parent.png)
 
 The first stanza of the preceding code draws five rows of five circles, grouping the circles in each row.  The second stanza uses `get_parent` to acquire the group of each circle on the main diagonal then transfers those circles from their original group to a new group.  The new group is then shifted to the right of all the row groups.
 
@@ -90,13 +90,6 @@ l2 = layer('My new layer')
 c2 = circle((canvas.width/2, canvas.height/4), 100, fill='blue')
 l2.append(c2)
 ```
-<img src="images/layer.png">
-
-Layer 2:
-![layer](../../blob/master/images/layer.png)
-
-Layer 3:
 ![layer](images/layer.png)
-
 
 The preceding code draws a red circle on the default layer then creates a new layer called "My new layer" and adds a blue circle to it.
