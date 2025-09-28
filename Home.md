@@ -50,6 +50,6 @@ for y in range(30, int(canvas.height) - 30, 60):
 
 The result looks like the following:
 
-![smileys](https://user-images.githubusercontent.com/650041/153736251-3760ab4c-d71f-4168-8506-817d0f0467f0.png)
+![smileys](images/smileys.png)
 
 As you can imagine, drawing such repetitive images by hand would be extremely tedious.
