@@ -288,7 +288,7 @@ With explicit use of the `*` operator, transformations can be specified in the o
 Transforming a path
 -------------------
 
-The methods described thus far associate transformations with an arbitrary, unmodified shape.  In the specific case of path objects (e.g., those created with the [`path`](../wiki/Shape-construction#paths) command), Simple Inkscape Scripting additionally provides methods to transform the path's control points themselves:
+The methods described thus far associate transformations with an arbitrary, unmodified shape.  In the specific case of path objects (e.g., those created with the [`path`](Shape-construction#paths) command), Simple Inkscape Scripting additionally provides methods to transform the path's control points themselves:
 
 **Method**: `translate_path((x, y))`
 
