@@ -19,7 +19,7 @@ g1 = guide((0, 0), 10)
 g2 = guide((canvas.width, canvas.height), 10, color='#00ff00', label='Bottom')
 guides.extend([g1, g2])
 ```
-![guides](https://github.com/spakin/SimpInkScr/assets/650041/8deef802-c1f5-4253-b62d-6ff7368c8693)
+![guides](images/guides.png)
 
 The preceding example defines a guide `g1` that intersects the upper-right corner of the document and is oriented 10° clockwise.  It then defines a guide `g2` that intersects the lower-right corner of the document and is also oriented 10° clockwise.  While `g1` is drawn in the default color and with no label, `g2` specifies a pure-green color and a label of "Bottom".  The final line of the example adds both `g1` and `g2` to the list of guides appearing in the document.
 
@@ -67,7 +67,7 @@ Objects created by `grid` support the following properties, which also can be us
 
 These grid types are illustrated below:
 
-![xygrid](https://github.com/user-attachments/assets/31a8a96a-ed5d-4412-b927-40c3d9741316) ![axonomgrid](https://github.com/user-attachments/assets/1cb45b74-e563-479a-a1a1-def2a47a8fd9) ![modular](https://github.com/user-attachments/assets/434c192c-aa66-40e3-b6e5-eda087f4d1d3)
+![xygrid](images/xygrid.png) ![axonomgrid](images/axonomgrid.png) ![modular](images/modular.png)
 
 **Property**: `spacing` (type `tuple`)
 
@@ -172,4 +172,4 @@ gui['inkscape:deskcolor'] = '#ffd0d0'
 gui['pagecolor'] = 'yellow'
 gui['bordercolor'] = 'green'
 ```
-![Image](https://github.com/user-attachments/assets/efac72a6-0bf9-43fb-b1dc-927a147a8fff)
+![recolored-gui](images/recolored-gui.png)
