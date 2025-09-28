@@ -1,6 +1,7 @@
 All of the following functions return a Simple Inkscape Scripting object, which can be passed to the `connector` and `group` functions.
 
-## Circles and ellipses
+Circles and ellipses
+====================
 
 **Function**: `circle((cx, cy), radius)`
 
@@ -22,7 +23,8 @@ ellipse((canvas.width/2, canvas.height/2), (75, 50))
 ```
 ![ellipse](https://user-images.githubusercontent.com/650041/153736216-3d694994-903b-4c43-912d-d522823faf22.png)
 
-## Rectangles
+Rectangles
+==========
 
 **Function**: `rect((x1, y1), (x2, y2), round)`
 
@@ -34,7 +36,8 @@ rect((canvas.width/2 - 50, canvas.height/2 - 30), (canvas.width/2 + 50, canvas.h
 ```
 ![rect](https://user-images.githubusercontent.com/650041/153736246-a915a831-7632-4da6-9354-57d0e9758533.png)
 
-## Lines
+Lines
+=====
 
 **Function**: `line((x1, y1), (x2, y2))`
 
@@ -56,7 +59,8 @@ polyline([(0, 300), (150, 0), (300, 300), (150, 200)])
 ```
 ![polyline](https://user-images.githubusercontent.com/650041/153736244-ddf30f83-27af-477d-934a-3d5c0fc86467.png)
 
-## Polygons
+Polygons
+========
 
 **Function**: `polygon([(x1, y1), (x2, y2), …, (xn, yn)])`
 
@@ -88,7 +92,8 @@ star(5, (100, 100), (80, 30))
 ```
 ![star](https://user-images.githubusercontent.com/650041/153736252-4a7b7437-be38-45b1-8ae5-64975f22eb22.png)
 
-## Arcs
+Arcs
+====
 
 **Function**: `arc((cx, cy), (rx, ry), (ang1, ang2), arc_type)`
 
@@ -100,7 +105,8 @@ arc((canvas.width/2, canvas.height/2), 100, (pi/5, 9*pi/5), 'slice', fill='yello
 ```
 ![arc](https://user-images.githubusercontent.com/650041/153736207-5db99e92-5cdd-4e25-863a-b69e855e2bf7.png)
 
-## Paths
+Paths
+=====
 
 **Function**: `path([elt, …])`
 
@@ -122,7 +128,8 @@ path([Move(226, 34),
 ```
 ![path](https://user-images.githubusercontent.com/650041/153736239-1a788cdf-31c7-4a07-a32a-932a5204f4d5.png)
 
-## Connectors
+Connectors
+==========
 
 **Function**: `connector(obj1, obj2, ctype, curve)`
 
@@ -136,7 +143,8 @@ connector(r, c, ctype='orthogonal', curve=15)
 ```
 ![connector](https://user-images.githubusercontent.com/650041/153736214-c833eb31-82bd-48c6-9d78-674fc7729962.png)
 
-## Text
+Text
+====
 
 **Function**: `text(msg, (x, y), obj)`
 
@@ -160,7 +168,8 @@ t.add_text('!!!')
 ```
 ![add_text](https://user-images.githubusercontent.com/650041/153736238-4e89198f-daa9-40f3-a95b-271edf575569.png)
 
-## Images
+Images
+======
 
 **Function**: `image(fname, (x, y), embed)`
 
