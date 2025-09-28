@@ -1,7 +1,7 @@
 This page serves as a quick reference for all of Simple Inkscape Scripting's functions, object methods, variables, and properties.  Each is shown with its arguments or data type and is formatted as a hyperlink to a page providing details and examples.
 
 Functions
----------
+=========
 
 * [`all_layers`](Object-collections#layers)`()`
 * [`all_pages`](Document-layout#page-creation-and-examination)`()`
@@ -52,7 +52,7 @@ Functions
 While not listed in the above, all shape-creation functions also accept a `transform` argument, which takes either a string or an `inkex` `Transform` object; a `conn_avoid` Boolean argument; and a `clip_path` object argument.  Any trailing *key=value* arguments update the object's style.  Underscores in *key* are converted to dashes.  See [[Common arguments]] for details.
 
 Methods
--------
+=======
 
 * [`add`](Effects#filters)`(ftype, key=value, …)`
 * [`add_stop`](Effects#gradients)`(ofs, color, opacity)`
@@ -91,7 +91,7 @@ Methods
 * [`z_order`](Modifying-existing-objects#changing-stacking-order)`(target, n)`
 
 Variables
----------
+=========
 
 * [`canvas`](Document-layout#canvas-dimensions) (type `SimpleCanvas`)
 * [`extension`](Advanced-usage#direct-svg-access) (type [`inkex.EffectExtension`](https://inkscape-extensions-guide.readthedocs.io/en/latest/inkex-modules.html#inkex.extensions.EffectExtension))
@@ -104,7 +104,7 @@ Variables
 * [`user_args`](Running#command-line-execution) (type `[string]`)
 
 Properties
-----------
+==========
 
 * [`angle`](User-interface#guides) (type `float`)
 * [`color`](User-interface#guides) (type `str`)
