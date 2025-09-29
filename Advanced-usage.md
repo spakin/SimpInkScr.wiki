@@ -64,7 +64,7 @@ The preceding example draws two identical wavy paths, one purple and one magenta
 Foreign XML
 ===========
 
-SVG supports the ability to embed "foreign" (non-SVG) XML within a rectangular region of the image.  While Inkscape currently does not display foreign XML—or even acknowledge its existence in the GUI—other SVG renders may.
+SVG supports the ability to embed "foreign" (non-SVG) XML within a rectangular region of the image.  While Inkscape currently does not display foreign XML—or even acknowledge its existence in the GUI—other SVG renderers may.
 
 **Function**: `foreign((x1, y1), (x2, y2), xml)`
 

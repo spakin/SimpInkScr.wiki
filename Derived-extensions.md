@@ -60,7 +60,7 @@ The following is a description of the interesting components of that XML.  Every
 It is possible to use Simple Inkscape Scripting as a library.  This enables other Inkscape extensions to invoke Simple Inkscape Scripting functions.  For example, an extension might rely primarily on the lower-level
 [`inkex`](https://inkscape.gitlab.io/extensions/documentation/) routines but benefit occasionally from the simplicity provided by Simple Inkscape Scripting.
 
-The recommended approach is to derive an [`EffectExtension`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.extensions.html#inkex.extensions.EffectExtension) from the SimpleInkscapeScripting class.  The following is the minimal code needed to implement such an extension:
+The recommended approach is to derive an [`EffectExtension`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.extensions.html#inkex.extensions.EffectExtension) from the `SimpleInkscapeScripting` class.  The following is the minimal code needed to implement such an extension:
 
 ```Python
 from simple_inkscape_scripting.simpinkscr import *

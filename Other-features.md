@@ -62,17 +62,17 @@ rough_dilate.add('Composite',
 ```
 
 Given that definition, `print(rough_dilate.svg())` outputs the following string:
-```
+```SVG
 <filter inkscape:label="Rough and Dilate" x="-0.0029433708" y="-0.0049473915" width="1.005771" height="1.009846" style="color-interpolation-filters:sRGB"><feMorphology result="morphology1" in="SourceGraphic" radius="7" operator="dilate"/><feComposite result="composite1" in="SourceGraphic" in2="morphology1" operator="arithmetic" k1="0.5" k3="0.5"/><feTurbulence result="turbulence1" type="fractalNoise" numOctaves="3" baseFrequency="0.07"/><feDisplacementMap result="displacementmap1" in="composite1" in2="turbulence1" xChannelSelector="R" scale="10"/><feComposite result="composite2" in="SourceGraphic" in2="displacementmap1" operator="arithmetic" k1="0.25" k2="0.25" k3="0.75"/></filter>
 ```
 
 `print(rough_dilate.svg(xmlns=True))` includes the appropriate XML namespaces on the top-level `<filter>` element:
-```
+```SVG
 <filter xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:svg="http://www.w3.org/2000/svg" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" inkscape:label="Rough and Dilate" x="-0.0029433708" y="-0.0049473915" width="1.005771" height="1.009846" style="color-interpolation-filters:sRGB"><feMorphology result="morphology1" in="SourceGraphic" radius="7" operator="dilate"/><feComposite result="composite1" in="SourceGraphic" in2="morphology1" operator="arithmetic" k1="0.5" k3="0.5"/><feTurbulence result="turbulence1" type="fractalNoise" numOctaves="3" baseFrequency="0.07"/><feDisplacementMap result="displacementmap1" in="composite1" in2="turbulence1" xChannelSelector="R" scale="10"/><feComposite result="composite2" in="SourceGraphic" in2="displacementmap1" operator="arithmetic" k1="0.25" k2="0.25" k3="0.75"/></filter>
 ```
 
 `print(rough_dilate.svg(pretty_print=True))` breaks lines before child elements and indents them:
-```
+```SVG
 <filter xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:svg="http://www.w3.org/2000/svg" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" inkscape:label="Rough and Dilate" x="-0.0029433708" y="-0.0049473915" width="1.005771" height="1.009846" style="color-interpolation-filters:sRGB">
   <feMorphology result="morphology1" in="SourceGraphic" radius="7" operator="dilate"/>
   <feComposite result="composite1" in="SourceGraphic" in2="morphology1" operator="arithmetic" k1="0.5" k3="0.5"/>
