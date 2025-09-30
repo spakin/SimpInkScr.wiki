@@ -31,7 +31,7 @@ for i in range(5):
     grad.add_stop(i/4.0, '#%02X%02X%02X' % (r, g, b))
 ellipse((200, 150), (200, 150), fill=grad)
 ```
-![linear_gradient](images/linear_gradient.png)
+![A ellipse colored with a linear gradient](images/linear_gradient.png)
 
 The preceding code defines a gradient that transitions among five random colors from top to bottom.  It then creates an ellipse filled with that gradient.
 
@@ -64,7 +64,7 @@ line((20, 20), (120, 20), stroke='orange', stroke_width=4, stroke_linecap='round
 blue_arrowhead = marker(arrowhead, (1, 2), fill='blue')
 line((120, 40), (20, 40), stroke='blue', stroke_width=4, stroke_linecap='round', marker_end=blue_arrowhead)
 ```
-![marker](images/marker.png)
+![Lines with arrowhead markers](images/marker.png)
 
 The preceding example first defines a right-facing arrowhead shape with its upper-left corner at (0, 0), its point at (4, 2), its lower-left corner at (0, 4), and the center of its bowl at (1, 2).  It is drawn with the "best practice" of setting its fill and stroke colors to `None` to enable multiple markers of different colors to reuse the same basic shape.  (In SVG, shape styles override marker styles.  Setting shape styles to `None` allows the marker styles to take effect.)
 
@@ -108,7 +108,7 @@ blur.add('GaussianBlur', stdDeviation=10, edgeMode='duplicate')
 circle((canvas.width/2, canvas.height/2), 100, fill='yellow', stroke='black',
        stroke_width=5, filter=blur)
 ```
-![filter-blur](images/filter-blur.png)
+![A circle with a Gaussian blur filter applied](images/filter-blur.png)
 
 The preceding example defines `blur` as a filter that applies an SVG Gaussian-blur primitive then applies this to a yellow circle.
 
@@ -157,7 +157,7 @@ path([Move(0, 0), Line(0, 128), Line(192, 128), Line(192, 0), Line(0, 0), ZoneCl
      stroke_width=4,
      filter=jelly)
 ```
-![matte-jelly](images/matte-jelly.png)
+![A rectangular path with a complex filter applied](images/matte-jelly.png)
 
 The preceding example mimics Inkscape's *Filters* → *Bevels* → *Matte Jelly…* filter.  It starts by creating a filter-effect variable called `jelly` then adds a number of filter-primitives variables—called `color`, `blur`, `specular`, and `composite` in the code—to it.  Of note is the `specular` variable, representing an [`<feSpecularLighting>`](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feSpecularLighting) primitive, which itself contains an [`<feDistantLight>`](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/feDistantLight) primitive.
 
@@ -212,6 +212,6 @@ e = ellipse((150, 100), (150, 100), stroke='#7f2aff', stroke_width=2)
 p = e.to_path()
 p.apply_path_effect(roughen)
 ```
-![path-effect](images/path-effect.png)
+![An elliptical path with the "Roughen" Live Path Effect applied](images/path-effect.png)
 
 The preceding code instantiates the *Roughen* LPE with a few non-default arguments and assigns it to a variable called `roughen`.  The code then creates an ellipse, `e`, to which to apply the LPE.  Because `apply_path_effect` is defined only on paths, the code first converts `e` to a path, `p`, by invoking `e`'s `to_path` method.  (See [[Converting shapes to paths|Path operations#Converting shapes to paths]].)  Finally, `apply_path_effect` is invoked on `p` to apply the `roughen` path effect.

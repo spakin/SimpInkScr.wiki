@@ -50,6 +50,6 @@ for y in range(30, int(canvas.height) - 30, 60):
 
 The result looks like the following:
 
-![smileys](images/smileys.png)
+![Randomized smiley faces](images/smileys.png)
 
 As you can imagine, drawing such repetitive images by hand would be extremely tedious.

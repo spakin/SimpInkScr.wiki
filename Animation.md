@@ -43,7 +43,7 @@ r3 = make_rect((canvas.width - 50, canvas.height - 50), '#d35f5f')
 
 r1.animate([r2, r3], duration='3s')
 ```
-![animate](images/animate.png)
+![Illustration of an animated rectangle that changes color and position](images/animate.png)
 
 The preceding example moves a rectangle from the upper-left corner of the page to the center to the lower-right corner, changing its color as it moves.
 
@@ -93,4 +93,4 @@ r4 = make_rect((0, 0), '#5599ff')
 r4.transform = 'translate(%.5f, %.5f) rotate(200) scale(2)' % (canvas.width/2, canvas.height/2)
 r1.animate(r4, duration='3s')
 ```
-![animate-transform](images/animate-transform.png)
+![Illustration of an animated rectangle that changes color, size, and rotation](images/animate-transform.png)

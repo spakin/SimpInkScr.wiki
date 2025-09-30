@@ -43,7 +43,7 @@ Objects created directly using Inkscape's [`inkex` API](https://inkscape.gitlab.
 c = inkex.Circle(cx="200", cy="200", r="50")
 inkex_object(c)
 ```
-![inkex_object](images/inkex_object.png)
+![A circle created by inkex and converted to Simple Inkscape Scripting](images/inkex_object.png)
 
 Simple Inkscape Scripting supports the complementary operation as well: retrieving the `inkex` object that underlies any of the objects created using Simple Inkscape Scripting's [[shape API|Shape construction]]:
 
@@ -57,7 +57,7 @@ p2 = duplicate(p1, stroke='magenta')
 obj = p2.get_inkex_object()
 obj.set('d', obj.path.rotate(15, inkex.Vector2d(61, 196)))
 ```
-![get_inkex_object](images/get_inkex_object.png)
+![Extracting an inkex object from a Simple Inkscape Scripting object and modifying it](images/get_inkex_object.png)
 
 The preceding example draws two identical wavy paths, one purple and one magenta.  It extracts the [`inkex.PathElement`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.elements._polygons.html#inkex.elements._polygons.PathElement) from the latter and invokes [`rotate`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.paths.html#inkex.paths.Path.rotate) on its `path` member.  Doing so modifies all of the path commands—in contrast to attaching a rotation transform to an unmodified path.
 
@@ -89,7 +89,7 @@ foreign((20, 20), (380, 200), '''\
 </div>
 ''')
 ```
-![foreign](images/foreign.png)
+![Embedding an HTML table within an SVG rounded rectangle](images/foreign.png)
 
 Note that
 

@@ -23,7 +23,7 @@ for i in range(8):
     else:
         odds.append(p)
 ```
-![group](images/group.png)
+![Separately grouping cyan and yellow objects](images/group.png)
 
 The preceding code draws regular polygons of an increasing number of sides.  All polygons with an even number of sides are grouped together, and all polygons with an odd number of sides are grouped together.
 
@@ -63,7 +63,7 @@ for c in diag:
     diag_gr.append(c)
 diag_gr.translate((120, 0))
 ```
-![get_parent](images/get_parent.png)
+![Ungrouping shapes from their parent, adding them to a new group, and translating the new group](images/get_parent.png)
 
 The first stanza of the preceding code draws five rows of five circles, grouping the circles in each row.  The second stanza uses `get_parent` to acquire the group of each circle on the main diagonal then transfers those circles from their original group to a new group.  The new group is then shifted to the right of all the row groups.
 
@@ -90,6 +90,6 @@ l2 = layer('My new layer')
 c2 = circle((canvas.width/2, canvas.height/4), 100, fill='blue')
 l2.append(c2)
 ```
-![layer](images/layer.png)
+![Adding shapes to different Inkscape layers](images/layer.png)
 
 The preceding code draws a red circle on the default layer then creates a new layer called "My new layer" and adds a blue circle to it.

@@ -129,7 +129,7 @@ for i in range(0, n_ticks):
              font_family=['DejaVu Sans', 'Calibri', 'sans-serif'],
              font_height=font_size, text_anchor='middle')
 ```
-![ruler](images/ruler.png)
+![A ruler with labeled tick marks](images/ruler.png)
 
 Although the ruler is specified in terms of absolute units, there unfortunately is no guarantee that Inkscape, your web browser, or any other viewing application will honor those when displaying the image.
 
@@ -153,7 +153,7 @@ scribble = polyline(pts, stroke='#008000', stroke_width=2)
 bb = scribble.bounding_box()
 rect(bb.minimum, bb.maximum, stroke='#ff4040', stroke_width=4)
 ```
-![bounding_box](images/bounding_box.png)
+![Drawing a tight bounding_box around an object](images/bounding_box.png)
 
 The preceding code draws a random polyline with 100 segments in green.  It then computes the polyline's bounding box and renders it as a red rectangle.
 
@@ -183,7 +183,7 @@ for y in range(10):
         rect((x*edge, y*edge), ((x + 1)*edge, (y + 1)*edge), stroke='none',
              fill=randcolor())
 ```
-![randcolor](images/randcolor.png)
+![A 10×10 grid of random colors](images/randcolor.png)
 
 `randcolor` can be instructed as follows to select from a list of named colors:
 
@@ -195,7 +195,7 @@ for y in range(10):
         rect((x*edge, y*edge), ((x + 1)*edge, (y + 1)*edge), stroke='none',
              fill=randcolor(['blueviolet', 'moccasin', 'lightseagreen', 'skyblue', 'crimson'], space='named'))
 ```
-![randcolor-named](images/randcolor-named.png)
+![A 10×10 grid of colors taken from a palette of named colors](images/randcolor-named.png)
 
 Colors can be limited to ["web-safe" colors](https://en.wikipedia.org/wiki/Web_colors#Web-safe_colors) by restricting the three RGB channels to certain values:
 
@@ -207,7 +207,7 @@ for y in range(10):
         rect((x*edge, y*edge), ((x + 1)*edge, (y + 1)*edge), stroke='none',
              fill=randcolor(range(0, 256, 51)))
 ```
-![randcolor-web-safe](images/randcolor-web-safe.png)
+![A 10×10 grid of "web-safe" colors](images/randcolor-web-safe.png)
 
 Colors can be limited to pastels by requiring each color channel to have a value of at least 128:
 
@@ -219,7 +219,7 @@ for y in range(10):
         rect((x*edge, y*edge), ((x + 1)*edge, (y + 1)*edge), stroke='none',
              fill=randcolor(range(128, 256)))
 ```
-![randcolor-pastels](images/randcolor-pastels.png)
+![A 10×10 grid of pastel colors](images/randcolor-pastels.png)
 
 Separately specifying per-channel RGB values enables colors to be drawn from different palettes:
 
@@ -231,7 +231,7 @@ for y in range(10):
         rect((x*edge, y*edge), ((x + 1)*edge, (y + 1)*edge), stroke='none',
              fill=randcolor(range(256), range(128), [0]))
 ```
-![randcolor-autumn](images/randcolor-autumn.png)
+![A 10×10 grid of autumnal colors](images/randcolor-autumn.png)
 
 Hyperlinks
 ==========
@@ -248,7 +248,7 @@ house = rect((32, 64), (96, 112), fill='#ff0000', stroke_width=2)
 roof = polygon([(16, 64), (64, 16), (112, 64)], fill='#008000', stroke_width=2)
 hyperlink([house, roof], 'https://www.pakin.org/', title='My home page')
 ```
-[![hyperlink](images/hyperlink.png)](https://www.pakin.org/)
+[![An image that hyperlinks to a web page](images/hyperlink.png)](https://www.pakin.org/)
 
 The preceding example creates a hyperlink that wraps a picture of a house.
 
@@ -322,7 +322,7 @@ apply_action([
     'export-do'
 ])
 ```
-![apply_action](images/apply_action.png)
+![Applying an Inkscape "Stroke to Path" action](images/apply_action.png)
 
 The `r = rect(…)` line creates a rectangle `r` containing a thick, dark-blue stroke and filled with light blue.  The following line spawns another instance of Inkscape, instructing it to apply to `r` the `object-stroke-to-path` action (which corresponds to the *Path* → *Stroke to Path* function in the GUI).  `apply_action` returns _three_ objects from this call: the filled rectangle (as a path) with no stroke, a path representing the stroke, and a group containing those two paths.  `r` itself is invalidated by the call.
 

@@ -13,7 +13,7 @@ text('Transform', (canvas.width/2, canvas.height/2),
      text_anchor='middle',
      fill='#003380')
 ```
-![xform-text](images/xform-text.png)
+![Original object](images/xform-text.png)
 
 *Example* (rotated then translated):
 ```Python
@@ -26,7 +26,7 @@ text('Transform', (canvas.width/2, canvas.height/2),
      text_anchor='middle',
      fill='#003380')
 ```
-![xform-text-xl-rot](images/xform-text-xl-rot.png)
+![Object after rotation and translation](images/xform-text-xl-rot.png)
 
 *Example* (same as above but using an `inkex.Transform` instead of a string):
 ```Python
@@ -55,7 +55,7 @@ r2 = rect((200, 400), (250, 450), fill='#fff6d5')
 connector(r1, r2, ctype='orthogonal', curve=100)
 circle((225, 225), 25, fill='red', conn_avoid=True)
 ```
-![conn_avoid](images/conn_avoid.png)
+![Connecting two squares while avoiding a circle](images/conn_avoid.png)
 
 Clipping paths
 ==============
@@ -72,7 +72,7 @@ c = circle((200, 200), 225)
 cp = clip_path(c)
 rect((0, 0), (400, 400), clip_path=cp, stroke_width=20, fill='#ffcc00')
 ```
-![clip_path](images/clip_path.png)
+![Imposing a circular clipping path on a square object](images/clip_path.png)
 
 The preceding example clips a rectangle to a circular clipping path.  The first line defines a circle, `c`.  The second line converts `c` to a clipping path, `cp`.  The third line draws a rectangle, specifying `cp` as its clipping path.  As a result, only the parts of the rectangle that lie within `c` are visible.
 
@@ -98,7 +98,7 @@ c3 = circle((200, 200), 100, stroke='none', fill='black')
 circle_mask = mask(group([c1, c2, c3]))
 rect((0, 0), (400, 400), mask=circle_mask, stroke_width=20, fill='#ffcc00')
 ```
-![mask](images/mask.png)
+![Masking a yellow rectangle using different circle opacities ](images/mask.png)
 
 The preceding example first draws an ordinary cyan rectangle in the background.  It then constructs a mask composed of three circles.  The outer circle is white, indicating full opacity.  The middle circle is 50% gray, implying half transparency.  The inner circle is black, indicating full transparency.  Finally, a yellow rectangle using this mask and partially overlapping the cyan rectangle is created.
 
@@ -120,6 +120,6 @@ polyline([(64,128), (320,64), (384,128), (640, 64)],
          stroke_linejoin='round',
          stroke_dasharray=[32, 32, 64, 32])
 ```
-![style-args](images/style-args.png)
+![A polyline with a thick, irregularly dashed line style](images/style-args.png)
 
 Simple Inkscape Scripting is smart about converting Python data types to strings, which are the required type for SVG attributes.  For example, in the preceding code, the integer `32` is converted automatically to the SVG string `"32"`, and the list `[32, 32, 64, 32]` is converted automatically to the SVG string `"32 32 64 32"`.

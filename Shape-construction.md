@@ -11,7 +11,7 @@ Draw a circle with center `(cx, cy)` and radius `radius`.
 ```Python
 circle((canvas.width/2, canvas.height/2), 50)
 ```
-![circle](images/circle.png)
+![A circle](images/circle.png)
 
 **Function**: `ellipse((cx. cy), (rx, ry))`
 
@@ -21,7 +21,7 @@ Draw an ellipse with center `(cx, cy)` and radii `rx` and `ry`.
 ```Python
 ellipse((canvas.width/2, canvas.height/2), (75, 50))
 ```
-![ellipse](images/ellipse.png)
+![An ellipse](images/ellipse.png)
 
 Rectangles
 ==========
@@ -34,7 +34,7 @@ Draw a rectangle from `(x1, y1)` to `(x2, y2)`.  If `round` is provided, produce
 ```Python
 rect((canvas.width/2 - 50, canvas.height/2 - 30), (canvas.width/2 + 50, canvas.height/2 + 30))
 ```
-![rect](images/rect.png)
+![A rectangle](images/rect.png)
 
 Lines
 =====
@@ -47,7 +47,7 @@ Draw a line from `(x1, y1)` to `(x2, y2)`.
 ```Python
 line((canvas.width, 0), (0, canvas.height))
 ```
-![line](images/line.png)
+![A line](images/line.png)
 
 **Function**: `polyline([(x1, y1), (x2, y2), …, (xn, yn)])`
 
@@ -57,7 +57,7 @@ Draw a polyline (open polygon) from the given coordinates.
 ```Python
 polyline([(0, 300), (150, 0), (300, 300), (150, 200)])
 ```
-![polyline](images/polyline.png)
+![A polyline](images/polyline.png)
 
 Polygons
 ========
@@ -70,7 +70,7 @@ Draw an arbitrary polygon from the given coordinates.
 ```Python
 polygon([(0, 300), (150, 0), (300, 300), (150, 200)])
 ```
-![polygon](images/polygon.png)
+![A polygon](images/polygon.png)
 
 **Function**: `regular_polygon(sides, (cx, cy), radius, angle, round, random)`
 
@@ -80,7 +80,7 @@ Draw a `sides`-sided regular polygon centered at `(cx, cy)` with radius `radius`
 ```Python
 regular_polygon(5, (100, 100), 80)
 ```
-![regular_polygon](images/regular_polygon.png)
+![A regular polygon](images/regular_polygon.png)
 
 **Function**: `star(sides, (cx, cy), (rt, rb), (angt, angb), round, random)`
 
@@ -90,7 +90,7 @@ Draw a `sides`-sided star centered at `(cx, cy)` with tip radius `rt` and base r
 ```Python
 star(5, (100, 100), (80, 30))
 ```
-![star](images/star.png)
+![A star](images/star.png)
 
 Arcs
 ====
@@ -103,7 +103,7 @@ Draw an arc as a segment of an ellipse with center `(cx, cy)` and radii `rx` and
 ```Python
 arc((canvas.width/2, canvas.height/2), 100, (pi/5, 9*pi/5), 'slice', fill='yellow', stroke_width=2)
 ```
-![arc](images/arc.png)
+![An arc](images/arc.png)
 
 Paths
 =====
@@ -126,7 +126,7 @@ path([Move(226, 34),
       Curve(32, 185, 45, -9, 226, 34),
       ZoneClose()])
 ```
-![path](images/path.png)
+![A path](images/path.png)
 
 Connectors
 ==========
@@ -141,7 +141,7 @@ r = rect((50, 50), (100, 100))
 c = circle((200, 200), 25)
 connector(r, c, ctype='orthogonal', curve=15)
 ```
-![connector](images/connector.png)
+![A connector](images/connector.png)
 
 Text
 ====
@@ -154,7 +154,7 @@ Draw a piece of text starting at coordinates `(x, y)`.  The text can be aligned 
 ```Python
 text('Simple Inkscape Scripting', (0, canvas.height), font_size='36pt')
 ```
-![text](images/text.png)
+![Basic text](images/text.png)
 
 **Method**: `add_text(msg, (x, y))`
 
@@ -166,7 +166,7 @@ t = text('Hello, ', (canvas.width/2, canvas.height/2), font_size='24pt', text_an
 t.add_text('Inkscape', font_weight='bold', fill='#800000')
 t.add_text('!!!')
 ```
-![add_text](images/add_text.png)
+![Text with different fonts and colors](images/add_text.png)
 
 Images
 ======
@@ -179,4 +179,4 @@ Include an image.  `fname` is the name of the file to include and can be either 
 ```Python
 image('https://media.inkscape.org/static/images/inkscape-logo.png', (0, 0), embed=False)
 ```
-![image](images/image.png)
+![An included image](images/image.png)

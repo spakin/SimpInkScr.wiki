@@ -73,7 +73,7 @@ metadata.description = 'Painting of a tobacco pipe on a solid' \
     ' "Ce n\'est pas non plus un tuyau" handwritten beneath it'
 metadata.contributors = 'Fred Nerk'
 ```
-![metadata-dialog](images/metadata-dialog.png)
+![A fully populated Inkscape Metadata dialog box](images/metadata-dialog.png)
 
 License
 =======
@@ -122,4 +122,4 @@ then `metadata.license` will appear as the following `dict` when read:
 
 The license metadata appears in the GUI as merely a radio-button selection and a URI, but in fact the full license information is embedded in the SVG file.
 
-![license-dialog](images/license-dialog.png)
+![Inkscape's License dialog box indicating a CC BY-SA 4.0 license](images/license-dialog.png)

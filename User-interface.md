@@ -19,7 +19,7 @@ g1 = guide((0, 0), 10)
 g2 = guide((canvas.width, canvas.height), 10, color='#00ff00', label='Bottom')
 guides.extend([g1, g2])
 ```
-![guides](images/guides.png)
+![Two diagonal guides added to a canvas](images/guides.png)
 
 The preceding example defines a guide `g1` that intersects the upper-right corner of the document and is oriented 10° clockwise.  It then defines a guide `g2` that intersects the lower-right corner of the document and is also oriented 10° clockwise.  While `g1` is drawn in the default color and with no label, `g2` specifies a pure-green color and a label of "Bottom".  The final line of the example adds both `g1` and `g2` to the list of guides appearing in the document.
 
@@ -67,7 +67,7 @@ Objects created by `grid` support the following properties, which also can be us
 
 These grid types are illustrated below:
 
-![xygrid](images/xygrid.png) ![axonomgrid](images/axonomgrid.png) ![modular](images/modular.png)
+![Rectangular (X/Y) grid](images/xygrid.png) ![Axonometric grid](images/axonomgrid.png) ![Modular grid](images/modular.png)
 
 **Property**: `spacing` (type `tuple`)
 
@@ -172,4 +172,4 @@ gui['inkscape:deskcolor'] = '#ffd0d0'
 gui['pagecolor'] = 'yellow'
 gui['bordercolor'] = 'green'
 ```
-![recolored-gui](images/recolored-gui.png)
+![The Inkscape user interface recolored by Simple Inkscape Scripting](images/recolored-gui.png)

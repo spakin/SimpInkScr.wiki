@@ -12,7 +12,7 @@ Modifications made in the Inkscape GUI to either the original or duplicate objec
 p1 = regular_polygon(5, (100, 100), 50, 360/5, fill='#6600ff', stroke_width=3)
 p2 = duplicate(p1, transform='translate(150, 0)', fill='#00ff66')
 ```
-![duplicate](images/duplicate.png)
+![Duplicating an object, assigning the duplicate a different color](images/duplicate.png)
 
 Clones
 ======
@@ -28,7 +28,7 @@ Return a linked clone of an object.  Modifications made in the Inkscape GUI to t
 r1 = rect((100, 100), (200, 200), fill='#668000')
 r2 = clone(r1, transform='translate(200, 0)')
 ```
-![clone](images/clone.png)
+![Cloning an object](images/clone.png)
 
 The following method is defined on all shape objects.  It converts the object to an object definition, essentially a template that can be cloned and transformed:
 
@@ -48,6 +48,6 @@ for y in range(5):
         clone(tmpl, transform=tr)
         rot -= 360/25
 ```
-![to_def](images/to_def.png)
+![Defining an object then cloning it using different translations and rotations](images/to_def.png)
 
 The first line of the above defines a template rectangle.  Note that `to_def` returns the object, which enables an object to be defined, converted to a definition, and assigned to a variable in a single line.  The rest of the code draws a 5×5 grid of rectangles, each with a different rotation.

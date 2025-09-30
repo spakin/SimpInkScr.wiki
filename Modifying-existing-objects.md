@@ -54,7 +54,7 @@ We demonstrate usage of these methods using the following base shapes:
 blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 ```
-![xform-base](images/xform-base.png)
+![Two rectangles with no transformations applied](images/xform-base.png)
 
 Dashed lines were added to the above to serve as a visual reference point for the transformations.
 
@@ -72,7 +72,7 @@ Dashed lines were added to the above to serve as a visual reference point for th
 
 Note that all of those positions are computed using the shape's bounding box, not necessarily points on the shape itself:
 
-![anchors](images/anchors.png)
+![Named anchors on a shape's bounding box](images/anchors.png)
 
 At the time of this writing, Inkscape does not compute proper bounding boxes for text objects.
 
@@ -88,7 +88,7 @@ blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 red.translate((50, 30))
 ```
-![xform-xlate](images/xform-xlate.png)
+![Translating the red rectangle](images/xform-xlate.png)
 
 The `rotate` method rotates the shape clockwise by a given number of degrees.
 
@@ -98,7 +98,7 @@ blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 red.rotate(30)
 ```
-![xform-rot-c](images/xform-rot-c.png)
+![Rotating the red rectangle around its center](images/xform-rot-c.png)
 
 *Example* (rotation around an arbitrary point):
 ```Python
@@ -106,7 +106,7 @@ blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 red.rotate(30, (85, 25))
 ```
-![xform-rot-pt](images/xform-rot-pt.png)
+![Rotating the red rectangle around an arbitrary point](images/xform-rot-pt.png)
 
 A dot was added to the above to label the center of rotation.
 
@@ -116,7 +116,7 @@ blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 red.rotate(30, 'll')
 ```
-![xform-rot-ll](images/xform-rot-ll.png)
+![Rotating the red rectangle around its lower-left corner](images/xform-rot-ll.png)
 
 The `scale` method multiplies the shape's size by a given factor, `factor`.  If `factor` is a 2-tuple, it scales horizontally and vertically by different factors.
 
@@ -126,7 +126,7 @@ blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 red.scale(1.5)
 ```
-![xform-scale-unif](images/xform-scale-unif.png)
+![Scaling the red rectangle uniformly from its center](images/xform-scale-unif.png)
 
 *Example* (nonuniform scaling):
 ```Python
@@ -134,7 +134,7 @@ blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 red.scale((0.75, 1.5))
 ```
-![xform-scale-xy](images/xform-scale-xy.png)
+![Scaling the red rectangle non-uniformly](images/xform-scale-xy.png)
 
 *Example* (uniform scaling relative to the shape's upper-right corner):
 ```Python
@@ -142,7 +142,7 @@ blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 red.scale(1.5, 'ur')
 ```
-![xform-scale-unif-ur](images/xform-scale-unif-ur.png)
+![Scaling the red rectangle uniformly from its upper-right corner](images/xform-scale-unif-ur.png)
 
 The `skew` method skews the shape by a given number of degrees along the *x* axis and a given number of degrees along the *y* axis.
 
@@ -152,7 +152,7 @@ blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 red.skew((10, 0))
 ```
-![xform-skew-x](images/xform-skew-x.png)
+![Skewing the red rectangle horizontally from its center](images/xform-skew-x.png)
 
 *Example* (skew *y* only):
 ```Python
@@ -160,7 +160,7 @@ blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 red.skew((0, 10))
 ```
-![xform-skew-y](images/xform-skew-y.png)
+![Skewing the red rectangle vertically from its center](images/xform-skew-y.png)
 
 *Example* (skew *y* only, with the skewing anchored at the shape's lower-right corner):
 ```Python
@@ -168,7 +168,7 @@ blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 red.skew((0, 10), 'lr')
 ```
-![xform-skew-y-lr](images/xform-skew-y-lr.png)
+![Skewing the red rectangle vertically from its lower-right corner](images/xform-skew-y-lr.png)
 
 The `translate`, `rotate`, `scale`, and `skew` methods can be chained, as in the following example.
 
@@ -178,7 +178,7 @@ blue = rect((90, 0), (170, 50), fill='#55ddff')
 red = rect((0, 0), (80, 50), fill='#ff5555')
 red.scale(1.5, 'ul').rotate(14, 'ul')
 ```
-![xform-scale-unif-ul-rot-ul](images/xform-scale-unif-ul-rot-ul.png)
+![Scaling then rotating the red rectangle](images/xform-scale-unif-ul-rot-ul.png)
 
 ### Advice for the use of `first`
 
@@ -192,7 +192,7 @@ The following are some general guidelines for the use of the optional `first` pa
 ```Python
 p = polygon([(0, 0), (-100, 0), (-80, -55), (-20, -55)], fill='#37abc8', opacity=0.8)
 ```
-![first-false-base](images/first-false-base.png)
+![A polygon with no transformations applied](images/first-false-base.png)
 
 (A grid was added to the above to clarify the polygon's position.)
 
@@ -201,7 +201,7 @@ For our set of transformations, we first scale the shape by a factor of 0.75:
 p = polygon([(0, 0), (-100, 0), (-80, -55), (-20, -55)], fill='#37abc8', opacity=0.8)
 p.scale(0.75)
 ```
-![first-false-sc](images/first-false-sc.png)
+![A polygon scaled to 75% of its original size](images/first-false-sc.png)
 
 Then we rotate the scaled shape by 60°:
 ```Python
@@ -209,7 +209,7 @@ p = polygon([(0, 0), (-100, 0), (-80, -55), (-20, -55)], fill='#37abc8', opacity
 p.scale(0.75)
 p.rotate(60)
 ```
-![first-false-sc-rot](images/first-false-sc-rot.png)
+![A polygon first scaled then rotated](images/first-false-sc-rot.png)
 
 Finally, we translate the scaled, rotated shape by (150, 130) units:
 ```Python
@@ -218,7 +218,7 @@ p.scale(0.75)
 p.rotate(60)
 p.translate((150, 130))
 ```
-![first-false-sc-rot-tr](images/first-false-sc-rot-tr.png)
+![A polygon scaled then rotated then translated](images/first-false-sc-rot-tr.png)
 
 The above are all based on the default of `first=False`.  Had we instead specified `first=True` for each transformation, the shape would have wound up in a very different location:
 ```Python
@@ -227,21 +227,21 @@ p.scale(0.75, first=True)
 p.rotate(60, first=True)
 p.translate((150, 130), first=True)
 ```
-![first-true-sc-rot-tr](images/first-true-sc-rot-tr.png)
+![A polygon scaled, rotated, and translated with first=True, thereby reversing the order these transformations are applied](images/first-true-sc-rot-tr.png)
 
 This is because the `first=True` flags cause the transformations to be applied in the reverse of program order: `translate` is applied first, then `rotate` (around the translated origin), and finally `scale`.
 
 **Modifying**.  As an example of modifying an existing object, assume we are given the following shape, which has an arbitrary tranformation applied to it.  (It happens to be `matrix(0.919785 0.978952 -0.865874 0.448312 198.685 220.311)`, but that's not important to this example.)
 
-![first-true-base](images/first-true-base.png)
+![A shape with a pre-existing transformation applied](images/first-true-base.png)
 
 Now suppose we want to rotate that shape counterclockwise by 20° around its center.  `rotate(-20, 'center')` (or, equivalently, `rotate(-20, 'center', first=False)`) does not behave as one might expect:
 
-![first-true-false](images/first-true-false.png)
+![Rotating a shape after its pre-existing transformation](images/first-true-false.png)
 
 This is because the rotation is being applied in a transformed coordinate system.  Applying the rotation with `rotate(-20, 'center', first=True)` ensures the rotation is applied in the original coordinate system:
 
-![first-true-true](images/first-true-true.png)
+![Rotating a shape before its pre-existing transformation](images/first-true-true.png)
 
 All of the previously applied transformations are reapplied *after* the rotation.
 
@@ -260,7 +260,7 @@ For convenience, a string assigned to `transform` will be converted automaticall
 rect((-200, -200), (200, 200), fill='#d7f4ee',
      transform='translate(%g, %g) rotate(30)' % (canvas.width/2, canvas.height/2))
 ```
-![transform-property](images/transform-property.png)
+![Specifying a complete transformation as a string](images/transform-property.png)
 
 *Example* (assigning a string to the `transform` property):
 ```Python
@@ -336,7 +336,7 @@ S = path([Move(57, 13),
           ZoneClose()],
          fill='#decd87', stroke_width=5)
 ```
-![path-xform-base](images/path-xform-base.png)
+![A complex path with no transformation applied](images/path-xform-base.png)
 
 The `translate_path` method moves the adjusts the path's control points `x` units to the right and `y` units down.
 
@@ -346,7 +346,7 @@ The `rotate_path` method rotates the path's control points clockwise by a given 
 ```Python
 S.rotate_path(-22)
 ```
-![path-xform-rotate](images/path-xform-rotate.png)
+![A complex path with path coordinates rotated](images/path-xform-rotate.png)
 
 
 The `scale_path` method multiplies the path's control-point coordinates by a given factor, `factor`.  If `factor` is a 2-tuple, it scales horizontally and vertically by different factors.
@@ -355,7 +355,7 @@ The `scale_path` method multiplies the path's control-point coordinates by a giv
 ```Python
 S.scale_path((3, 1), 'ul')
 ```
-![path-xform-scale](images/path-xform-scale.png)
+![A complex path with path coordinates scaled non-uniformly](images/path-xform-scale.png)
 
 Scaling a path provides a clear contrast with applying a scale transformation:
 
@@ -363,7 +363,7 @@ Scaling a path provides a clear contrast with applying a scale transformation:
 ```Python
 S.scale((3, 1), 'ul')
 ```
-![path-xform-scale-alt](images/path-xform-scale-alt.png)
+![A complex path scaled non-uniformly as a complete object, not as individual coordinates ](images/path-xform-scale-alt.png)
 
 With (3, 1) path scaling, the stroke retains its constant thickness throughout the object.  Applying a (3, 1) scale transformation, however, makes the stroke three times as wide as it is tall.  A distinction can also be observed in the generated SVG code:
 
@@ -399,7 +399,7 @@ The `skew_path` method skews the coordinate of the path's control points by a gi
 ```Python
 S.skew_path((-30, 0), 'll')
 ```
-![path-xform-skew](images/path-xform-skew.png)
+![A complex path with path coordinates skewed horizontally](images/path-xform-skew.png)
 
 Altering a shape's style
 ========================
@@ -417,7 +417,7 @@ The following examples present equivalent means of applying a style to a shape o
 polygon([(16, 16), (16, 112), (64, 80), (112, 112), (112, 16), (64, 48)],
         fill='#c8377a', stroke_width=3)
 ```
-![style-method](images/style-method.png)
+![A shape with its style specified upon creation](images/style-method.png)
 
 *Example* (specifying the complete style after creating the object):
 ```Python
@@ -448,7 +448,7 @@ path([Move(224, 112),
       ZoneClose()],
      **a.style())
 ```
-![style-copy](images/style-copy.png)
+![Copying one object's style to another object](images/style-copy.png)
 
 Because the `style` method returns a `dict`, it is easy to alter the style before applying it:
 
@@ -469,7 +469,7 @@ path([Move(224, 112),
       ZoneClose()],
      **sty)
 ```
-![style-modify](images/style-modify.png)
+![Extracting an object's style and applying a modified version to another object](images/style-modify.png)
 
 Removing an existing object
 ===========================
@@ -489,7 +489,7 @@ rect((0, 0), (75, 75), fill='aquamarine', stroke_width=2)
 c.remove()
 c.unremove()
 ```
-![unremove](images/unremove.png)
+![Removing a circle then unremoving it, which puts it on top](images/unremove.png)
 
 The preceding example draws a circle with a square on top of it.  It then removes the circle from the image, leaving only the square.  Finally, it un-removes the circle, placing it back in the image as if it had just been created.  The resulting image is therefore the same as if the script had been,
 ```Python
@@ -553,7 +553,7 @@ for c in ['beige', 'maroon', 'mediumslateblue', 'mediumseagreen', 'tan']:
     boxes.append(rect(ul, ul + (100, 60), fill=c, opacity=0.9))
     ul += (10, 10)
 ```
-![z-order-orig](images/z-order-orig.png)
+![Original stacking order](images/z-order-orig.png)
 
 By invoking the `z_order` method we can hoist the bottom rectangle to the top:
 
@@ -566,7 +566,7 @@ for c in ['beige', 'maroon', 'mediumslateblue', 'mediumseagreen', 'tan']:
     ul += (10, 10)
 boxes[0].z_order('top')
 ```
-![z-order-0-top](images/z-order-0-top.png)
+![Beige rectangle raised to the top](images/z-order-0-top.png)
 
 We can lower the top rectangle to the bottom:
 
@@ -579,7 +579,7 @@ for c in ['beige', 'maroon', 'mediumslateblue', 'mediumseagreen', 'tan']:
     ul += (10, 10)
 boxes[-1].z_order('bottom')
 ```
-![z-order-4-bottom](images/z-order-4-bottom.png)
+![Tan rectangle lowered to the bottom](images/z-order-4-bottom.png)
 
 We can raise the medium slate blue rectangle by one position:
 
@@ -592,7 +592,7 @@ for c in ['beige', 'maroon', 'mediumslateblue', 'mediumseagreen', 'tan']:
     ul += (10, 10)
 boxes[2].z_order('raise')
 ```
-![z-order-2-raise](images/z-order-2-raise.png)
+![Slate-blue rectangle raised by one position](images/z-order-2-raise.png)
 
 We can lower the medium sea green rectangle by two positions:
 
@@ -605,7 +605,7 @@ for c in ['beige', 'maroon', 'mediumslateblue', 'mediumseagreen', 'tan']:
     ul += (10, 10)
 boxes[3].z_order('lower', 2)
 ```
-![z-order-3-lower-2](images/z-order-3-lower-2.png)
+![Green rectangle lowered by two positions](images/z-order-3-lower-2.png)
 
 We can put the maroon rectangle in position 3 so that three other rectangles are beneath it:
 
@@ -618,7 +618,7 @@ for c in ['beige', 'maroon', 'mediumslateblue', 'mediumseagreen', 'tan']:
     ul += (10, 10)
 boxes[1].z_order('to', 3)
 ```
-![z-order-1-to-3](images/z-order-1-to-3.png)
+![Maroon rectangle moved to position 3](images/z-order-1-to-3.png)
 
 SVG objects do not maintain an absolute [z-index](https://en.wikipedia.org/wiki/Z-order#z-index).  Rather, the Z-order is defined hierarchically: layers are drawn from bottom to top, with all items in one layer appearing above the items in all preceding layers; within a layer, groups are drawn from bottom to top, with all shapes in one group appearing above the shapes in all preceding groups; within a group, shapes are drawn from bottom to top, with each shape appearing above all preceding shapes.  Groups containing other groups or mixtures of shapes and groups follow the same pattern: the last thing drawn at some level appears atop everything preceding it at the same level.
 
@@ -639,4 +639,4 @@ shuffle(boxes)    # Demonstrate that z_sort really is sorting by Z-order.
 for box in z_sort(boxes):
     box.z_order('bottom')
 ```
-![z-order-reverse](images/z-order-reverse.png)
+![Rectangles after sequential, reversed-order lowering to the bottom](images/z-order-reverse.png)

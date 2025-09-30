@@ -14,7 +14,7 @@ for i in range(5):
     rect((i*100 + 10, 10), (i*100 + 40, 40))
     circle((i*100 + 75, 25), 15)
 ```
-![transform-command](images/transform-command.png)
+![Globally translating and skewing objects](images/transform-command.png)
 
 The above first specifies that all future shapes be skewed to the right by 15° and moved 100 units to the right and 200 units down.  It then draws a number of shapes, which will have those transformations applied to them.  The following is an equivalent formulation using `Transform` objects:
 
@@ -49,7 +49,7 @@ for d in range(200, 20, -20):
     shade = '#%02x%02x%02x' % (gray, gray, gray)
     rect((cx - d, cy - d), (cx + d, cy + d), fill=shade)
 ```
-![style](images/style.png)
+![Setting a global style of red, dashed lines](images/style.png)
 
 In the above, the stroke style is set once and inherited by all of the rectangles, which specify only a fill color.
 
@@ -102,4 +102,4 @@ circle((600, 100), 25)
 pop_defaults()           # Undo faint cyan fill
 circle((700, 100), 25)
 ```
-![push-pop-style](images/push-pop-style.png)
+![Pushing and popping styles](images/push-pop-style.png)

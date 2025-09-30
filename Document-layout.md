@@ -94,7 +94,7 @@ r2 = rect((300, 150), (400, 250), fill='gold', stroke_width='6pt')
 r3 = rect((200, 300), (300, 400), fill='royalblue', stroke_width='6pt')
 canvas.resize_to_content([r1, r2, r3])
 ```
-![resize_to_content](images/resize_to_content.png)
+![resize_to_content overlooking stroke widths](images/resize_to_content.png)
 
 Unlike Inkscape's *Resize to content* button (found in the *File* → *Document Properties…* dialog), `resize_to_content` does not
 
@@ -140,7 +140,7 @@ for y in range(2):
         bbox = pg.bounding_box()
         text(string.ascii_uppercase[i], (bbox.center_x, bbox.center_y + 72*pt))
 ```
-![ABCD-pages](images/ABCD-pages.png)
+![Grid of four A6-sized pages](images/ABCD-pages.png)
 
 **Method**: `all_shapes([strict])`
 

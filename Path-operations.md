@@ -13,7 +13,7 @@ The following method on all [[shape objects|Shape construction]] is the Simple I
 ```Python
 circle((100, 100), 25, stroke='brown', stroke_width=5)
 ```
-![to-path](images/to-path.png)
+![A circle that will be converted to a path](images/to-path.png)
 
 The above is an ordinary circle.  The generated SVG code represents it with a `<circle>`:
 ```SVG
@@ -67,7 +67,7 @@ c1 = circle((50, 50), 50, fill='#005500', fill_rule='evenodd').to_path()
 c2 = circle((100, 50), 50).to_path()
 c1.append(c2)
 ```
-![path-append-1](images/path-append-1.png)
+![Appending two circles with the even-odd fill rule](images/path-append-1.png)
 
 An alternative to using the even-odd fill rule is to draw outer paths in one direction (e.g., clockwise) and inner paths (holes) in the opposite direction (e.g., counterclockwise).  If a path was drawn the wrong direction it can be reversed with
 
@@ -82,7 +82,7 @@ hole1 = rect((25, 25), (75, 75)).to_path()
 hole2 = rect((125, 25), (175, 75)).to_path()
 box.append([hole1.reverse(), hole2.reverse()])
 ```
-![path-append-2](images/path-append-2.png)
+![Reversing appended paths so they act as holes](images/path-append-2.png)
 
 Applying path operations
 ========================
@@ -125,7 +125,7 @@ For example, consider a pair of overlapping circles:
 c1 = circle((60, 60), 50, fill='magenta', stroke_width=4).to_path()
 c2 = circle((90, 60), 50, fill='cyan', stroke_width=4).to_path()
 ```
-![path-difference-input](images/path-difference-input.png)
+![A cyan circle overlapping a magenta circle](images/path-difference-input.png)
 
 In the following code, `apply_path_operation` is used to subtract the cyan circle from the magenta circle.  The result is a magenta crescent.  The code then recolors the crescent yellow.
 
@@ -137,7 +137,7 @@ objs = apply_path_operation('difference', [c1, c2])
 for o in objs:
     o.style(fill='yellow')
 ```
-![path-difference](images/path-difference.png)
+![Subtracting the cyan circle from the magenta circle and recoloring the result](images/path-difference.png)
 
 As indicated by Caveat 1 above, the original objects, `c1` and `c2`, are invalid after `apply_path_operation` completes and should no longer be used.
 
@@ -154,7 +154,7 @@ For convenience, Simple Inkscape Scripting provides operator overloads for certa
 
 These operators correspond to the keyboard shortcuts in Inkscape's *Path* menu:
 
-![path-menu](images/path-menu.png)
+![Path operators in Inkscape's *Path* menu](images/path-menu.png)
 
 Each operator takes two paths as arguments and performs the following steps:
 
@@ -176,4 +176,4 @@ c2 = circle((90, 60), 50, fill='cyan', stroke_width=4).to_path()
 moon = c1 - c2
 moon.style(fill='yellow')
 ```
-![path-difference](images/path-difference.png)
+![Using overloaded operators to compute a path difference](images/path-difference.png)
