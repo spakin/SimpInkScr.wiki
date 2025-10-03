@@ -61,6 +61,19 @@ obj.set('d', obj.path.rotate(15, inkex.Vector2d(61, 196)))
 
 The preceding example draws two identical wavy paths, one purple and one magenta.  It extracts the [`inkex.PathElement`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.elements._polygons.html#inkex.elements._polygons.PathElement) from the latter and invokes [`rotate`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.paths.html#inkex.paths.Path.rotate) on its `path` member.  Doing so modifies all of the path commands—in contrast to attaching a rotation transform to an unmodified path.
 
+As a shortcut for `get_inkex_object().get_id()`, Simple Inkscape Scripting provides the following method:
+
+**Method**: `get_id()`
+
+This returns a unique identifier for the object as a string.  The `inkex` library currently names objects by their SVG type and a number.  Consider, for example, the following code:
+
+*Example*
+```Python
+c = circle((100, 100), 100, fill='#123456')
+print(c.get_id())
+```
+This should output something like "`circle2520`".
+
 Foreign XML
 ===========
 

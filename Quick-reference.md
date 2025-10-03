@@ -65,6 +65,7 @@ Methods
 * [`bounding_box`](Document-layout#viewbox-access)`()`
 * [`bounding_box`](Document-layout#page-creation-and-examination)`()`
 * [`bounding_box`](Other-features#object-bounding-boxes)`()`
+* [`get_id`](Advanced-usage#arbitrary-svg-objects)`()`
 * [`get_inkex_object`](Advanced-usage#arbitrary-svg-objects)`()`
 * [`get_parent`](Object-collections#groups)`()`
 * [`get_size_by_name`](Document-layout#viewport-access)`(name, landscape)`
