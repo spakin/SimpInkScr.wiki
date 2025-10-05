@@ -30,7 +30,7 @@ The width and height in user coordinates of the canvas can be retrieved and modi
 
 **Property**: `viewbox` (type `[float]`)
 
-The `viewbox` property represents the canvas's viewbox as a list of four `float`s:  `[` *left*, *top*, *width*, *height* `]`.  When `viewbox` is read, it will always take that form.  When `viewbox` is written, it must be given either a list of four `float`s, a string of four space-separated `float`s, or an [`inkex.transforms.BoundingBox`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html#inkex.transforms.BoundingBox).
+The `viewbox` property represents the canvas's viewbox as a list of four `float`s:  `[` *left*, *top*, *width*, *height* `]`.  When `viewbox` is read, it will always take that form.  When `viewbox` is written, it must be given either a list of four `float`s, a string of four space-separated `float`s, or an [`inkex.BoundingBox`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html#inkex.transforms.BoundingBox).
 
 **Method**: `bounding_box()`
 

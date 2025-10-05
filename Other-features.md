@@ -140,7 +140,7 @@ All of the shapes created by functions described in the [[Shape construction]] s
 
 **Method**: `bounding_box()`
 
-This returns an [`inkex.transforms.BoundingBox`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html#inkex.transforms.BoundingBox) object, which provides a number of useful properties, including `width`, `height`, `top`, `left`, `bottom`, `right`, `center_x`, and `center_y`, all with their expected interpretation.
+This returns an [`inkex.BoundingBox`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html#inkex.transforms.BoundingBox) object, which provides a number of useful properties, including `width`, `height`, `top`, `left`, `bottom`, `right`, `center_x`, and `center_y`, all with their expected interpretation.
 
 Computing the bounding box of a piece of text is challenging because the bounding box cannot be inferred solely from the contents of the SVG file.  Rather, a particular font needs to be loaded, and the text needs to be rendered using that font.  When asked to take the bounding box of a piece of text—or a group containing text—Simple Inkscape Scripting writes the object to a separate, temporary SVG file, runs `inkscape -X -Y -W -H` on that file, parses the output into a bounding box, and removes the temporary file.  This approach is not only slow but also fragile.  It requires Inkscape 1.2+ and does not appear to work from AppImage builds of Inkscape.  If anything goes wrong, a best-effort bounding box is returned, but this may indicate zero width and/or height.
 
