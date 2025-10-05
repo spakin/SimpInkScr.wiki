@@ -3,6 +3,7 @@ This page serves as a quick reference for all of Simple Inkscape Scripting's fun
 Functions
 =========
 
+* [`align`](Modifying-existing-objects#aligning-shapes)`([obj, …], alignment, anchor)`
 * [`all_layers`](Object-collections#layers)`()`
 * [`all_pages`](Document-layout#page-creation-and-examination)`()`
 * [`all_shapes`](Modifying-existing-objects#acquiring-lists-of-shapes)`()`

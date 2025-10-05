@@ -401,6 +401,115 @@ S.skew_path((-30, 0), 'll')
 ```
 ![A complex path with path coordinates skewed horizontally](images/path-xform-skew.png)
 
+Aligning shapes
+===============
+
+A Simple Inkscape Scripting script can mimic the alignment operations from Inkscape's *Object* → *Align and Distribute…* dialog box using the methods presented in [Applying individual transformations](#applying-individual-transformations), the per-object [`bounding_box`](Other-features#object-bounding-boxes) method, and some distance calculations.  However, for greater convenience, Simple Inkscape Scripting provides the following function for aligning a collection of shapes:
+
+**Function**: `align([obj, …], alignment, anchor)`
+
+where `[obj, …]` is a list of shape objects to align (or, less commonly, a single shape object), `alignment` specifies the desired horizontal and/or vertical alignment, and `anchor` indicates the anchor relative to which the shape objects in the list should be aligned.
+
+The following strings are valid values for `alignment`:
+
+| Direction  | String     | Synonym    | Meaning                                     |
+| :--------  | :--------- | :--------- | :------------------------------------------ |
+| horizontal | `left`     | `w`        | Align left (west) sides.                    |
+| horizontal | `right`    | `e`        | Align right (east) sides.                   |
+| vertical   | `top`      | `n`        | Align top (north) sides.                    |
+| vertical   | `bottom`   | `s`        | Align bottom (south) sides.                 |
+| horizontal | `center`   | `center_x` | Align horizontal centers.                   |
+| vertical   | `middle`   | `center_y` | Align vertical centers.                     |
+| both       | `ul`       | `nw`       | Align upper-left (northwest) corners.       |
+| both       | `ur`       | `ne`       | Align upper-right (northeast) corners.      |
+| both       | `ll`       | `sw`       | Align lower-left (southwest) corners.       |
+| both       | `lr`       | `se`       | Align lower-right (southeast) corners.      |
+| both       | `centroid` |            | Align both horizontal and vertical centers. |
+
+While not commonly needed, a pair of strings can be provided for `alignment`, specifying one horizontal alignment and one vertical alignment.  For example, `alignment=('center', 'bottom')` aligns all shapes' horizontal centers and bottom edges.
+
+The `anchor` argument accepts a variety of types.  It can be any of
+
+* a Simple Inkscape Scripting shape object—either a member of `[obj, …]` or not,
+* a collection of shape objects,
+* an [`inkex.BoundingBox`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html#inkex.transforms.BoundingBox),
+* a single coordinate, expressed as a tuple of two numbers,
+* a single coordinate, expressed as an [`inkex.Vector2d`](https://inkscape.gitlab.io/extensions/documentation/source/inkex.transforms.html), or
+* one of the strings from the following table:
+
+| String      | Synonym    | Aligns to the bounding box surrounding…        |
+| :---------- | :--------- | :--------------------------------------------- |
+| `page`      |            | the page's [viewbox](Document-layout)          |
+| `drawing`   |            | all objects on the page                        |
+| `selection` |            | all selected objects                           |
+| `objects`   | `shapes`   | all objects in `[obj, …]`                      |
+| `biggest`   | `largest`  | the object in `[obj, …]` whose bounding box encloses the greatest area |
+| `littlest`  | `smallest` | the object in `[obj, …]` whose bounding box encloses the least area    |
+
+`align` works by applying a shape transformation (viz. [`translate`](#applying-individual-transformations)) individually to each object in `[obj, …]`.
+
+To demonstrate the `align` function, we start by placing a set of arbitrary objects on the page:
+
+*Example*:
+```Python
+style(stroke='none')
+my_rect = rect((315, 200), (450, 275), fill='#800080').rotate(-27)
+my_ellipse = ellipse((160, 525), (40, 75), fill='#d40000')
+my_star = star(5, (584.28571, 350), (46.860626, 20.800316), angles=(0.65569563, 1.2924963), transform='translate(-10, 30)', stroke='none', fill='#668000', stroke_width=2, stroke_linecap='round', stroke_linejoin='round')
+my_path = path([
+    Move(440, 540),
+    Curve(415, 540, 393, 546, 418, 571),
+    Curve(458, 611, 448, 601, 418, 641),
+    Curve(388, 681, 438, 691, 488, 691),
+    Curve(496, 691, 504, 687, 511, 682),
+    Curve(502, 669, 494, 654, 488, 641),
+    Curve(471, 607, 468, 602, 514, 572),
+    Curve(506, 559, 494, 549, 478, 541),
+    Curve(470, 541, 454, 539, 440, 540),
+    ZoneClose()
+], fill='#006680')
+my_text = text('', (311, 750), font_size='24px', line_height=1, font_family='FreeSerif', font_weight='bold', fill='#44aa00', text_align='center', text_anchor='middle')
+my_text.add_text('Simple Inkscape', (311, 750))
+my_text.add_text('Scripting', (311, 775))
+```
+![Initial set of shapes to align](images/shapes-to-align.png)
+
+Starting with that code, we can align the bottom of all shapes to the bottom of the page by appending the following:
+
+*Example*:
+```Python
+shapes = [my_rect, my_ellipse, my_star, my_path, my_text]
+align(shapes, 'bottom', 'page')
+```
+![Aligning shapes to the bottom of the page](images/align-bottom-page.png)
+
+Starting again from the original code, we can align all shapes in a vertical line with their right sides aligned with the path shape's right side:
+
+*Example*:
+```Python
+shapes = [my_rect, my_ellipse, my_star, my_path, my_text]
+align(shapes, 'right', my_path)
+```
+![Aligning shapes to the right of the path object](images/align-right-path.png)
+
+Here we translate a single object (the star) to the horizontal and vertical center of all the other objects:
+
+*Example*:
+```Python
+align(my_star, 'centroid', [my_rect, my_ellipse, my_path, my_text])
+```
+![Aligning the star to the centroid of the bounding box surrounding all other objects](images/align-star-centroid.png)
+
+Finally, we translate each object's upper-right corner to coordinates (300, 200):
+
+*Example*:
+```Python
+shapes = [my_rect, my_ellipse, my_star, my_path, my_text]
+align(shapes, 'ur', (300, 200))
+```
+![Aligning shapes's upper-right corner with the point (300, 200)](images/align-ur-coords.png)
+
+
 Altering a shape's style
 ========================
 
