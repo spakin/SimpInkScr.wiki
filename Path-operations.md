@@ -91,7 +91,7 @@ Simple Inkscape Scripting can automate the application of Boolean path operation
 
 **Function**: `apply_path_operation(op, [obj, …])`
 
-where `op` is the operation to perform and `[obj, …]` is a list of path objects to which to apply the operation.  `apply_path_operation` returns a list of objects that were created or modified by the operation.
+In the above, `op` is the operation to perform and `[obj, …]` is a list of path objects to which to apply the operation.  `apply_path_operation` returns a list of objects that were created or modified by the operation.
 
 _Caveat 1_: The original objects in the `[obj, …])` list are invalidated by `apply_path_operation` and subsequently should not be used.
 
