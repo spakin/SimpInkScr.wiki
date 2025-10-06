@@ -5,10 +5,18 @@ This represents ordinary Simple Inkscape Scripting usage.  Launch the Simple Ink
 
 ![The Simple Inkscape Scripting dialog box](images/sis-dialog.png)
 
-These options are not mutually exclusive; if both are used, the Python code in the file will be executed first, followed by the Python code in the text box.  This enables one, for example, to define functions in a file and invoke them with different parameters from the text box.
+The filename and direct-code options are not mutually exclusive; if both are used, the Python code in the file will be executed first, followed by the Python code in the text box.  This enables one, for example, to define functions in a file and invoke them with different parameters from the text box.
 
-If Python complains about bad bytes in the input, this may imply that your script was written using a different character encoding from your operating system's native encoding.  The _input encoding_ combo box can be used to tell Simple Inkscape Scripting explicitly what character encoding to use.
+If Python complains about bad bytes in the input, this may imply that your script was written using a different character encoding from your operating system's native encoding.  The "Input encoding" combo box can be used to tell Simple Inkscape Scripting explicitly what character encoding to use.
 
+Simple Inkscape Scripting imports two common Python packages that are neither provided by Inkscape nor are Python base packages: [NumPy](https://numpy.org/) and [Pillow](https://python-pillow.github.io/).  If Simple Inkscape Scripting complains about import errors, these packages should be installed with [`pip`](https://pip.pypa.io/).  The following are typical installation commands:
+```bash
+python -m pip uninstall PIL
+python -m pip install --upgrade numpy pillow
+```
+(The PIL package is obsolete.  Pillow is a drop-in replacement and is even imported as "PIL".)  If you have more than one version of Python installed, be sure to run the same `python` executable that Inkscape uses!
+
+As a last resort, marking the "Ignore missing/broken Python packages" checkbox instructs Simple Inkscape Scripting to issue only a warning message upon failure to import NumPy and/or Pillow.  Simple Inkscape Scripting features that require NumPy (e.g., transformations) or Pillow (e.g., images) will throw an exception when used, but other features remain available.
 
 Inkscape to Python code
 =======================
@@ -25,7 +33,10 @@ Simple Inkscape Scripting, like any Inkscape extension, can be run from the comm
 $ python ./simpinkscr/simple_inkscape_scripting.py --help
 usage: simple_inkscape_scripting.py [-h] [--output OUTPUT] [--tab TAB]
                                     [--program PROGRAM]
-                                    [--py-source PY_SOURCE] [--id IDS]
+                                    [--py-source PY_SOURCE]
+                                    [--encoding ENCODING]
+                                    [--import-workaround IMPORT_WORKAROUND]
+                                    [--id IDS]
                                     [--selected-nodes SELECTED_NODES]
                                     [INPUT_FILE] [USER_ARGS ...]
 
@@ -45,6 +56,9 @@ options:
   --program PROGRAM     Python code to execute
   --py-source PY_SOURCE
                         Python source file to execute
+  --encoding ENCODING   Character encoding for input code
+  --import-workaround IMPORT_WORKAROUND
+                        Ignore numpy and PIL import errors
   --id IDS              id attribute of object to manipulate
   --selected-nodes SELECTED_NODES
                         id:subpath:position of selected nodes, if any
