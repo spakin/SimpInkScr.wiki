@@ -39,7 +39,7 @@ Applying individual transformations
 
 Individual transformations operations can be applied using the following methods:
 
-**Method**: `translate((x, y), first)`
+**Method**: `translate((x, y), first, relocate)`
 
 **Method**: `rotate(angle, anchor, first)`
 
@@ -89,6 +89,54 @@ red = rect((0, 0), (80, 50), fill='#ff5555')
 red.translate((50, 30))
 ```
 ![Translating the red rectangle](images/xform-xlate.png)
+
+Unlike the other three transformation methods, `translate` additionally takes an optional `relocate` parameter.  If `relocate` is `False` (the default), a transformation is applied to the otherwise unmodified object.  If `relocate` is `True`, the object's coordinates are rewritten to translate the object to a new location.  In essence, this operation is like a "super" `first=True` in that the translation occurs before *any* transformations are applied.
+
+To contrast `relocate=False` and `relocate=True`, consider the SVG corresponding to the original, blue rectangle:
+
+```SVG
+<rect
+   x="90"
+   y="0"
+   width="80"
+   height="50"
+   id="rect1509" />
+```
+
+Moving the rectangle 100 pixels to the right with
+```Python
+blue.translate((100, 0), relocate=False)
+```
+(where the `relocate=False` can be omitted) leaves the rectangle's upper-left corner at (90, 0) but adds a transformation to render the rectangle 100 pixels to the right of its natural location:
+
+
+```SVG
+<rect
+   x="90"
+   y="0"
+   width="80"
+   height="50"
+   style="stroke:black;fill:#55ddff"
+   id="rect1509"
+   transform="translate(100, 0)" />
+```
+
+Moving the rectangle 100 pixels to the right instead with
+```Python
+blue.translate((100, 0), relocate=True)
+```
+actually changes the rectangle's upper-left corner from (90, 0) to (190, 0):
+
+```SVG
+<rect
+   x="190"
+   y="0"
+   width="80"
+   height="50"
+   id="rect1509" />
+```
+
+Any transformations subsequently applied will translate, rotate, scale, or skew the rectangle relative to these new coordinates.
 
 The `rotate` method rotates the shape clockwise by a given number of degrees.
 
