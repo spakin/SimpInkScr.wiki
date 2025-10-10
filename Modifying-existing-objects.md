@@ -454,9 +454,9 @@ Aligning shapes
 
 A Simple Inkscape Scripting script can mimic the alignment operations from Inkscape's *Object* → *Align and Distribute…* dialog box using the methods presented in [Applying individual transformations](#applying-individual-transformations), the per-object [`bounding_box`](Other-features#object-bounding-boxes) method, and some distance calculations.  However, for greater convenience, Simple Inkscape Scripting provides the following function for aligning a collection of shapes:
 
-**Function**: `align([obj, …], alignment, anchor)`
+**Function**: `align([obj, …], alignment, anchor, transform)`
 
-where `[obj, …]` is a list of shape objects to align (or, less commonly, a single shape object), `alignment` specifies the desired horizontal and/or vertical alignment, and `anchor` indicates the anchor relative to which the shape objects in the list should be aligned.
+where `[obj, …]` is a list of shape objects to align (or, less commonly, a single shape object), `alignment` specifies the desired horizontal and/or vertical alignment, `anchor` indicates the anchor relative to which the shape objects in the list should be aligned, and transform causes Simple Inkscape Scripting to align objects by applying `translate` transformations instead of by modifying each object's coordinates.
 
 The following strings are valid values for `alignment`:
 
@@ -494,7 +494,7 @@ The `anchor` argument accepts a variety of types.  It can be any of
 | `biggest`   | `largest`  | the object in `[obj, …]` whose bounding box encloses the greatest area |
 | `littlest`  | `smallest` | the object in `[obj, …]` whose bounding box encloses the least area    |
 
-`align` works by applying a shape transformation (viz. [`translate`](#applying-individual-transformations)) individually to each object in `[obj, …]`.
+While Inkscape always aligns objects by altering their coordinates, the `align` function gives the caller a choice.  If `transform` is `False` (the default) then `align` behaves like Inkscape.  If `transform` is `True` then `align` applies a shape transformation (viz. [`translate`](#applying-individual-transformations)) individually to each object in `[obj, …]`.  Alignments are visually identical whether `transform` is `False` or `True`; the differences lie in the generated SVG code.  See the discussion of the `translate` method's `relocate` option under [[Applying individual transformations]] for an example of coordinate modification versus transform application.
 
 To demonstrate the `align` function, we start by placing a set of arbitrary objects on the page:
 
