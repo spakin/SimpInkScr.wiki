@@ -3,7 +3,7 @@ This page serves as a quick reference for all of Simple Inkscape Scripting's fun
 Functions
 =========
 
-* [`align`](Modifying-existing-objects#aligning-shapes)`([obj, …], alignment, anchor)`
+* [`align`](Modifying-existing-objects#aligning-shapes)`([obj, …], alignment, anchor, transform)`
 * [`all_layers`](Object-collections#layers)`()`
 * [`all_pages`](Document-layout#page-creation-and-examination)`()`
 * [`all_shapes`](Modifying-existing-objects#acquiring-lists-of-shapes)`()`
@@ -86,7 +86,7 @@ Methods
 * [`svg_set`](Modifying-existing-objects#svg-level-attribute-modifications)`(attr, val)`
 * [`to_def`](Copying-objects#clones)`()`
 * [`to_path`](Path-operations#converting-shapes-to-paths)`(all_curves)`
-* [`translate`](Modifying-existing-objects#applying-individual-transformations)`((x, y), first)`
+* [`translate`](Modifying-existing-objects#applying-individual-transformations)`((x, y), first, relocate)`
 * [`translate_path`](Modifying-existing-objects#transforming-a-path)`((x, y))`
 * [`ungroup`](Object-collections#groups)`()` or `ungroup(obj)` or `ungroup([obj, …])`
 * [`unremove`](Modifying-existing-objects#removing-an-existing-object)`()`
