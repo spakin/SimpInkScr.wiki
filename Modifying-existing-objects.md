@@ -494,7 +494,7 @@ The `anchor` argument accepts a variety of types.  It can be any of
 | `biggest`   | `largest`  | the object in `[obj, …]` whose bounding box encloses the greatest area |
 | `littlest`  | `smallest` | the object in `[obj, …]` whose bounding box encloses the least area    |
 
-While Inkscape always aligns objects by altering their coordinates, the `align` function gives the caller a choice.  If `transform` is `False` (the default) then `align` behaves like Inkscape.  If `transform` is `True` then `align` applies a shape transformation (viz. [`translate`](#applying-individual-transformations)) individually to each object in `[obj, …]`.  Alignments are visually identical whether `transform` is `False` or `True`; the differences lie in the generated SVG code.  See the discussion of the `translate` method's `relocate` option under [[Applying individual transformations]] for an example of coordinate modification versus transform application.
+While Inkscape always aligns objects by altering their coordinates, the `align` function gives the caller a choice.  If `transform` is `False` (the default) then `align` behaves like Inkscape.  If `transform` is `True` then `align` applies a shape transformation (viz. [`translate`](#applying-individual-transformations)) individually to each object in `[obj, …]`.  Alignments are visually identical whether `transform` is `False` or `True`; the differences lie in the generated SVG code.  See the discussion of the `translate` method's `relocate` option under [Applying individual transformations](#applying-individual-transformations) for an example of coordinate modification versus transform application.
 
 To demonstrate the `align` function, we start by placing a set of arbitrary objects on the page:
 
